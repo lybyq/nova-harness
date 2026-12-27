@@ -1,0 +1,2235 @@
+{
+  "checkedOn": "2026-10-14",
+  "status": "research-candidates-not-installed-or-security-certified",
+  "skills": [
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/create-prd/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "create-prd",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/create-prd/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/create-prd",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/user-stories/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "user-stories",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/user-stories/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/user-stories",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/job-stories/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "job-stories",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/job-stories/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/job-stories",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-product-discovery/skills/interview-script/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "interview-script",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-product-discovery/skills/interview-script/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/interview-script",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-product-discovery/skills/summarize-interview/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "summarize-interview",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-product-discovery/skills/summarize-interview/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/summarize-interview",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-product-discovery/skills/analyze-feature-requests/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "analyze-feature-requests",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-product-discovery/skills/analyze-feature-requests/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/analyze-feature-requests",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-product-discovery/skills/prioritize-features/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "prioritize-features",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-product-discovery/skills/prioritize-features/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/prioritize-features",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-product-discovery/skills/opportunity-solution-tree/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "opportunity-solution-tree",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-product-discovery/skills/opportunity-solution-tree/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/opportunity-solution-tree",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-market-research/skills/customer-journey-map/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "customer-journey-map",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-market-research/skills/customer-journey-map/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/customer-journey-map",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-market-research/skills/user-personas/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "user-personas",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-market-research/skills/user-personas/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/user-personas",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-product-discovery/skills/metrics-dashboard/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "metrics-dashboard",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-product-discovery/skills/metrics-dashboard/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/metrics-dashboard",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/outcome-roadmap/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "outcome-roadmap",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/outcome-roadmap/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/outcome-roadmap",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/pre-mortem/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "pre-mortem",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/pre-mortem/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/pre-mortem",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/test-scenarios/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "test-scenarios",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/test-scenarios/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/test-scenarios",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "anthropics/skills",
+      "path": "skills/doc-coauthoring/SKILL.md",
+      "upstreamCommit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "name": "doc-coauthoring",
+      "entryUrl": "https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/doc-coauthoring/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/anthropics/skills/doc-coauthoring",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "github/awesome-copilot",
+      "path": "skills/prd/SKILL.md",
+      "upstreamCommit": "f25421d3f1b8b3bb217f78a7c0567cf7ec117cd8",
+      "name": "prd",
+      "entryUrl": "https://github.com/github/awesome-copilot/blob/f25421d3f1b8b3bb217f78a7c0567cf7ec117cd8/skills/prd/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/github/awesome-copilot/prd",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "vuejs-ai/skills",
+      "path": "skills/vue-best-practices/SKILL.md",
+      "upstreamCommit": "c9d355ff23f654309dd02006be671859df0a134c",
+      "name": "vue-best-practices",
+      "entryUrl": "https://github.com/vuejs-ai/skills/blob/c9d355ff23f654309dd02006be671859df0a134c/skills/vue-best-practices/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/vuejs-ai/skills/vue-best-practices",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "vuejs-ai/skills",
+      "path": "skills/vue-router-best-practices/SKILL.md",
+      "upstreamCommit": "c9d355ff23f654309dd02006be671859df0a134c",
+      "name": "vue-router-best-practices",
+      "entryUrl": "https://github.com/vuejs-ai/skills/blob/c9d355ff23f654309dd02006be671859df0a134c/skills/vue-router-best-practices/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/vuejs-ai/skills/vue-router-best-practices",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "vuejs-ai/skills",
+      "path": "skills/vue-pinia-best-practices/SKILL.md",
+      "upstreamCommit": "c9d355ff23f654309dd02006be671859df0a134c",
+      "name": "vue-pinia-best-practices",
+      "entryUrl": "https://github.com/vuejs-ai/skills/blob/c9d355ff23f654309dd02006be671859df0a134c/skills/vue-pinia-best-practices/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/vuejs-ai/skills/vue-pinia-best-practices",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "vuejs-ai/skills",
+      "path": "skills/vue-testing-best-practices/SKILL.md",
+      "upstreamCommit": "c9d355ff23f654309dd02006be671859df0a134c",
+      "name": "vue-testing-best-practices",
+      "entryUrl": "https://github.com/vuejs-ai/skills/blob/c9d355ff23f654309dd02006be671859df0a134c/skills/vue-testing-best-practices/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/vuejs-ai/skills/vue-testing-best-practices",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "vuejs-ai/skills",
+      "path": "skills/vue-debug-guides/SKILL.md",
+      "upstreamCommit": "c9d355ff23f654309dd02006be671859df0a134c",
+      "name": "vue-debug-guides",
+      "entryUrl": "https://github.com/vuejs-ai/skills/blob/c9d355ff23f654309dd02006be671859df0a134c/skills/vue-debug-guides/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/vuejs-ai/skills/vue-debug-guides",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "vuejs-ai/skills",
+      "path": "skills/create-adaptable-composable/SKILL.md",
+      "upstreamCommit": "c9d355ff23f654309dd02006be671859df0a134c",
+      "name": "create-adaptable-composable",
+      "entryUrl": "https://github.com/vuejs-ai/skills/blob/c9d355ff23f654309dd02006be671859df0a134c/skills/create-adaptable-composable/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/vuejs-ai/skills/create-adaptable-composable",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "antfu/skills",
+      "path": "skills/vite/SKILL.md",
+      "upstreamCommit": "feb0f3aba6566426f12230e7fc7a10d97c1293bb",
+      "name": "vite",
+      "entryUrl": "https://github.com/antfu/skills/blob/feb0f3aba6566426f12230e7fc7a10d97c1293bb/skills/vite/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/antfu/skills/vite",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "antfu/skills",
+      "path": "skills/vitest/SKILL.md",
+      "upstreamCommit": "feb0f3aba6566426f12230e7fc7a10d97c1293bb",
+      "name": "vitest",
+      "entryUrl": "https://github.com/antfu/skills/blob/feb0f3aba6566426f12230e7fc7a10d97c1293bb/skills/vitest/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/antfu/skills/vitest",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "antfu/skills",
+      "path": "skills/pnpm/SKILL.md",
+      "upstreamCommit": "feb0f3aba6566426f12230e7fc7a10d97c1293bb",
+      "name": "pnpm",
+      "entryUrl": "https://github.com/antfu/skills/blob/feb0f3aba6566426f12230e7fc7a10d97c1293bb/skills/pnpm/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/antfu/skills/pnpm",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "anthropics/skills",
+      "path": "skills/frontend-design/SKILL.md",
+      "upstreamCommit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "name": "frontend-design",
+      "entryUrl": "https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/anthropics/skills/frontend-design",
+      "licenseDeclaration": "Complete terms in LICENSE.txt"
+    },
+    {
+      "source": "vercel-labs/agent-skills",
+      "path": "skills/react-best-practices/SKILL.md",
+      "upstreamCommit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "name": "vercel-react-best-practices",
+      "entryUrl": "https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/skills/react-best-practices/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "vercel-labs/agent-skills",
+      "path": "skills/composition-patterns/SKILL.md",
+      "upstreamCommit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "name": "vercel-composition-patterns",
+      "entryUrl": "https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/skills/composition-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/vercel-labs/agent-skills/vercel-composition-patterns",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/nextjs-developer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "nextjs-developer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/nextjs-developer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/nextjs-developer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/typescript-pro/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "typescript-pro",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/typescript-pro/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/typescript-pro",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "typescript-advanced-types",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/typescript-advanced-types",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "tailwind-design-system",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/tailwind-design-system",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/ui-design/skills/responsive-design/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "responsive-design",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/ui-design/skills/responsive-design/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/responsive-design",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/ui-design/skills/accessibility-compliance/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "accessibility-compliance",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/ui-design/skills/accessibility-compliance/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/accessibility-compliance",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/ui-design/skills/interaction-design/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "interaction-design",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/ui-design/skills/interaction-design/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/interaction-design",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/playwright-expert/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "playwright-expert",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/playwright-expert/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/playwright-expert",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/javascript-typescript/skills/javascript-testing-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "javascript-testing-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/javascript-typescript/skills/javascript-testing-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/javascript-testing-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/ui-design/skills/web-component-design/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "web-component-design",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/ui-design/skills/web-component-design/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/web-component-design",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "nodejs-backend-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/nodejs-backend-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/nestjs-expert/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "nestjs-expert",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/nestjs-expert/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/nestjs-expert",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/backend-development/skills/api-design-principles/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "api-design-principles",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/backend-development/skills/api-design-principles/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/api-design-principles",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "auth-implementation-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/auth-implementation-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/developer-essentials/skills/error-handling-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "error-handling-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/developer-essentials/skills/error-handling-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/error-handling-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/documentation-generation/skills/openapi-spec-generation/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "openapi-spec-generation",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/documentation-generation/skills/openapi-spec-generation/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/openapi-spec-generation",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/database-design/skills/postgresql-table-design/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "postgresql-table-design",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/database-design/skills/postgresql-table-design/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/postgresql-table-design",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/developer-essentials/skills/sql-optimization-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "sql-optimization-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/developer-essentials/skills/sql-optimization-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/sql-optimization-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/developer-essentials/skills/monorepo-management/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "monorepo-management",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/developer-essentials/skills/monorepo-management/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/monorepo-management",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "e2e-testing-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/e2e-testing-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/websocket-engineer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "websocket-engineer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/websocket-engineer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/websocket-engineer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/graphql-architect/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "graphql-architect",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/graphql-architect/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/graphql-architect",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/cli-developer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "cli-developer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/cli-developer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/cli-developer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/fullstack-guardian/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "fullstack-guardian",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/fullstack-guardian/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/fullstack-guardian",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/cicd-automation/skills/gitlab-ci-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "gitlab-ci-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/cicd-automation/skills/gitlab-ci-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/gitlab-ci-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/framework-migration/skills/dependency-upgrade/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "dependency-upgrade",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/framework-migration/skills/dependency-upgrade/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/dependency-upgrade",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "github/awesome-copilot",
+      "path": "skills/java-springboot/SKILL.md",
+      "upstreamCommit": "f25421d3f1b8b3bb217f78a7c0567cf7ec117cd8",
+      "name": "java-springboot",
+      "entryUrl": "https://github.com/github/awesome-copilot/blob/f25421d3f1b8b3bb217f78a7c0567cf7ec117cd8/skills/java-springboot/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/github/awesome-copilot/java-springboot",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "affaan-m/ECC",
+      "path": "skills/java-coding-standards/SKILL.md",
+      "upstreamCommit": "b92f181b3b748d1abbc2afd94af6aa7d8c8fca29",
+      "name": "java-coding-standards",
+      "entryUrl": "https://github.com/affaan-m/ECC/blob/b92f181b3b748d1abbc2afd94af6aa7d8c8fca29/skills/java-coding-standards/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/affaan-m/ecc/java-coding-standards",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "affaan-m/ECC",
+      "path": "skills/springboot-patterns/SKILL.md",
+      "upstreamCommit": "b92f181b3b748d1abbc2afd94af6aa7d8c8fca29",
+      "name": "springboot-patterns",
+      "entryUrl": "https://github.com/affaan-m/ECC/blob/b92f181b3b748d1abbc2afd94af6aa7d8c8fca29/skills/springboot-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/affaan-m/ecc/springboot-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "affaan-m/ECC",
+      "path": "skills/springboot-security/SKILL.md",
+      "upstreamCommit": "b92f181b3b748d1abbc2afd94af6aa7d8c8fca29",
+      "name": "springboot-security",
+      "entryUrl": "https://github.com/affaan-m/ECC/blob/b92f181b3b748d1abbc2afd94af6aa7d8c8fca29/skills/springboot-security/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/affaan-m/ecc/springboot-security",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "affaan-m/ECC",
+      "path": "skills/springboot-tdd/SKILL.md",
+      "upstreamCommit": "b92f181b3b748d1abbc2afd94af6aa7d8c8fca29",
+      "name": "springboot-tdd",
+      "entryUrl": "https://github.com/affaan-m/ECC/blob/b92f181b3b748d1abbc2afd94af6aa7d8c8fca29/skills/springboot-tdd/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/affaan-m/ecc/springboot-tdd",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "affaan-m/ECC",
+      "path": "skills/jpa-patterns/SKILL.md",
+      "upstreamCommit": "b92f181b3b748d1abbc2afd94af6aa7d8c8fca29",
+      "name": "jpa-patterns",
+      "entryUrl": "https://github.com/affaan-m/ECC/blob/b92f181b3b748d1abbc2afd94af6aa7d8c8fca29/skills/jpa-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/affaan-m/ecc/jpa-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/java-architect/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "java-architect",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/java-architect/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/java-architect",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/python-pro/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "python-pro",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/python-pro/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/python-pro",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/fastapi-expert/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "fastapi-expert",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/fastapi-expert/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/fastapi-expert",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/django-expert/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "django-expert",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/django-expert/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/django-expert",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/python-development/skills/async-python-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "async-python-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/python-development/skills/async-python-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/async-python-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/python-development/skills/python-testing-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "python-testing-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/python-development/skills/python-testing-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/python-testing-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/python-development/skills/python-packaging/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "python-packaging",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/python-development/skills/python-packaging/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/python-packaging",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/python-development/skills/python-performance-optimization/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "python-performance-optimization",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/python-development/skills/python-performance-optimization/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/python-performance-optimization",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/python-development/skills/python-resilience/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "python-resilience",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/python-development/skills/python-resilience/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/python-resilience",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "supabase/agent-skills",
+      "path": "skills/supabase-postgres-best-practices/SKILL.md",
+      "upstreamCommit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "name": "supabase-postgres-best-practices",
+      "entryUrl": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/supabase/agent-skills/supabase-postgres-best-practices",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/framework-migration/skills/database-migration/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "database-migration",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/framework-migration/skills/database-migration/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/database-migration",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/secure-code-guardian/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "secure-code-guardian",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/secure-code-guardian/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/secure-code-guardian",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/backend-development/skills/microservices-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "microservices-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/backend-development/skills/microservices-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/microservices-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/observability-monitoring/skills/distributed-tracing/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "distributed-tracing",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/observability-monitoring/skills/distributed-tracing/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/distributed-tracing",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/test-master/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "test-master",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/test-master/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/test-master",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "anthropics/skills",
+      "path": "skills/webapp-testing/SKILL.md",
+      "upstreamCommit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "name": "webapp-testing",
+      "entryUrl": "https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/webapp-testing/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/anthropics/skills/webapp-testing",
+      "licenseDeclaration": "Complete terms in LICENSE.txt"
+    },
+    {
+      "source": "obra/superpowers",
+      "path": "skills/systematic-debugging/SKILL.md",
+      "upstreamCommit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "name": "systematic-debugging",
+      "entryUrl": "https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/systematic-debugging/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/obra/superpowers/systematic-debugging",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "obra/superpowers",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "upstreamCommit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "name": "verification-before-completion",
+      "entryUrl": "https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/verification-before-completion/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/obra/superpowers/verification-before-completion",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "screen-reader-testing",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/screen-reader-testing",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "wcag-audit-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/wcag-audit-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/security-reviewer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "security-reviewer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/security-reviewer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/security-reviewer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/chaos-engineer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "chaos-engineer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/chaos-engineer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/chaos-engineer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "alirezarezvani/claude-skills",
+      "path": "product-team/skills/ui-design-system/SKILL.md",
+      "upstreamCommit": "19392f7a08264ed00486a251f5b2098321771f94",
+      "name": "ui-design-system",
+      "entryUrl": "https://github.com/alirezarezvani/claude-skills/blob/19392f7a08264ed00486a251f5b2098321771f94/product-team/skills/ui-design-system/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/alirezarezvani/claude-skills/ui-design-system",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "alirezarezvani/claude-skills",
+      "path": "product-team/skills/ux-researcher-designer/SKILL.md",
+      "upstreamCommit": "19392f7a08264ed00486a251f5b2098321771f94",
+      "name": "ux-researcher-designer",
+      "entryUrl": "https://github.com/alirezarezvani/claude-skills/blob/19392f7a08264ed00486a251f5b2098321771f94/product-team/skills/ux-researcher-designer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/alirezarezvani/claude-skills/ux-researcher-designer",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "upstreamCommit": "7246805992a42b7bba37d4cac83b01416f0c6c44",
+      "name": "ui-ux-pro-max",
+      "entryUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/7246805992a42b7bba37d4cac83b01416f0c6c44/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/ui-design/skills/visual-design-foundations/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "visual-design-foundations",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/ui-design/skills/visual-design-foundations/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/visual-design-foundations",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/ui-design/skills/design-system-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "design-system-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/ui-design/skills/design-system-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/design-system-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "anthropics/skills",
+      "path": "skills/canvas-design/SKILL.md",
+      "upstreamCommit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "name": "canvas-design",
+      "entryUrl": "https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/canvas-design/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/anthropics/skills/canvas-design",
+      "licenseDeclaration": "Complete terms in LICENSE.txt"
+    },
+    {
+      "source": "anthropics/skills",
+      "path": "skills/theme-factory/SKILL.md",
+      "upstreamCommit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "name": "theme-factory",
+      "entryUrl": "https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/theme-factory/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/anthropics/skills/theme-factory",
+      "licenseDeclaration": "Complete terms in LICENSE.txt"
+    },
+    {
+      "source": "alirezarezvani/claude-skills",
+      "path": "project-management/skills/senior-pm/SKILL.md",
+      "upstreamCommit": "19392f7a08264ed00486a251f5b2098321771f94",
+      "name": "senior-pm",
+      "entryUrl": "https://github.com/alirezarezvani/claude-skills/blob/19392f7a08264ed00486a251f5b2098321771f94/project-management/skills/senior-pm/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/alirezarezvani/claude-skills/senior-pm",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "alirezarezvani/claude-skills",
+      "path": "project-management/skills/scrum-master/SKILL.md",
+      "upstreamCommit": "19392f7a08264ed00486a251f5b2098321771f94",
+      "name": "scrum-master",
+      "entryUrl": "https://github.com/alirezarezvani/claude-skills/blob/19392f7a08264ed00486a251f5b2098321771f94/project-management/skills/scrum-master/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/alirezarezvani/claude-skills/scrum-master",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "alirezarezvani/claude-skills",
+      "path": "project-management/skills/jira-expert/SKILL.md",
+      "upstreamCommit": "19392f7a08264ed00486a251f5b2098321771f94",
+      "name": "jira-expert",
+      "entryUrl": "https://github.com/alirezarezvani/claude-skills/blob/19392f7a08264ed00486a251f5b2098321771f94/project-management/skills/jira-expert/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/alirezarezvani/claude-skills/jira-expert",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "alirezarezvani/claude-skills",
+      "path": "project-management/skills/confluence-expert/SKILL.md",
+      "upstreamCommit": "19392f7a08264ed00486a251f5b2098321771f94",
+      "name": "confluence-expert",
+      "entryUrl": "https://github.com/alirezarezvani/claude-skills/blob/19392f7a08264ed00486a251f5b2098321771f94/project-management/skills/confluence-expert/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/alirezarezvani/claude-skills/confluence-expert",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "alirezarezvani/claude-skills",
+      "path": "project-management/skills/team-communications/SKILL.md",
+      "upstreamCommit": "19392f7a08264ed00486a251f5b2098321771f94",
+      "name": "team-communications",
+      "entryUrl": "https://github.com/alirezarezvani/claude-skills/blob/19392f7a08264ed00486a251f5b2098321771f94/project-management/skills/team-communications/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/alirezarezvani/claude-skills/team-communications",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/sprint-plan/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "sprint-plan",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/sprint-plan/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/sprint-plan",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/stakeholder-map/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "stakeholder-map",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/stakeholder-map/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/stakeholder-map",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/release-notes/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "release-notes",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/release-notes/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/release-notes",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/retro/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "retro",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/retro/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/retro",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "phuryn/pm-skills",
+      "path": "pm-execution/skills/summarize-meeting/SKILL.md",
+      "upstreamCommit": "c68487d721e419ec87af1ae6412a842978eab785",
+      "name": "summarize-meeting",
+      "entryUrl": "https://github.com/phuryn/pm-skills/blob/c68487d721e419ec87af1ae6412a842978eab785/pm-execution/skills/summarize-meeting/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/phuryn/pm-skills/summarize-meeting",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/documentation-generation/skills/changelog-automation/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "changelog-automation",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/documentation-generation/skills/changelog-automation/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/changelog-automation",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "anthropics/skills",
+      "path": "skills/internal-comms/SKILL.md",
+      "upstreamCommit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "name": "internal-comms",
+      "entryUrl": "https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/internal-comms/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/anthropics/skills/internal-comms",
+      "licenseDeclaration": "Complete terms in LICENSE.txt"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/architecture-designer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "architecture-designer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/architecture-designer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/architecture-designer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "architecture-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/backend-development/skills/architecture-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/architecture-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/documentation-generation/skills/architecture-decision-records/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "architecture-decision-records",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/documentation-generation/skills/architecture-decision-records/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/architecture-decision-records",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/microservices-architect/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "microservices-architect",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/microservices-architect/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/microservices-architect",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/backend-development/skills/cqrs-implementation/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "cqrs-implementation",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/backend-development/skills/cqrs-implementation/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/cqrs-implementation",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/backend-development/skills/saga-orchestration/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "saga-orchestration",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/backend-development/skills/saga-orchestration/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/saga-orchestration",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "stride-analysis-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/stride-analysis-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/security-scanning/skills/security-requirement-extraction/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "security-requirement-extraction",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/security-scanning/skills/security-requirement-extraction/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/security-requirement-extraction",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/observability-monitoring/skills/slo-implementation/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "slo-implementation",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/observability-monitoring/skills/slo-implementation/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/slo-implementation",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/legacy-modernizer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "legacy-modernizer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/legacy-modernizer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/legacy-modernizer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/database-optimizer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "database-optimizer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/database-optimizer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/database-optimizer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/mcp-developer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "mcp-developer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/mcp-developer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/mcp-developer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/llm-application-dev/skills/rag-implementation/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "rag-implementation",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/llm-application-dev/skills/rag-implementation/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/rag-implementation",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/devops-engineer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "devops-engineer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/devops-engineer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/devops-engineer",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/sre-engineer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "sre-engineer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/sre-engineer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/sre-engineer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/kubernetes-specialist/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "kubernetes-specialist",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/kubernetes-specialist/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/kubernetes-specialist",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "Jeffallan/claude-skills",
+      "path": "skills/terraform-engineer/SKILL.md",
+      "upstreamCommit": "1be15d8064f88fc25216442406d40add8fd23b53",
+      "name": "terraform-engineer",
+      "entryUrl": "https://github.com/Jeffallan/claude-skills/blob/1be15d8064f88fc25216442406d40add8fd23b53/skills/terraform-engineer/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/jeffallan/claude-skills/terraform-engineer",
+      "licenseDeclaration": "MIT"
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/cicd-automation/skills/deployment-pipeline-design/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "deployment-pipeline-design",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/cicd-automation/skills/deployment-pipeline-design/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/deployment-pipeline-design",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/kubernetes-operations/skills/k8s-manifest-generator/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "k8s-manifest-generator",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/kubernetes-operations/skills/k8s-manifest-generator/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/k8s-manifest-generator",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/kubernetes-operations/skills/helm-chart-scaffolding/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "helm-chart-scaffolding",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/kubernetes-operations/skills/helm-chart-scaffolding/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/helm-chart-scaffolding",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/kubernetes-operations/skills/k8s-security-policies/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "k8s-security-policies",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/kubernetes-operations/skills/k8s-security-policies/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/k8s-security-policies",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/observability-monitoring/skills/prometheus-configuration/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "prometheus-configuration",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/observability-monitoring/skills/prometheus-configuration/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/prometheus-configuration",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/observability-monitoring/skills/grafana-dashboards/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "grafana-dashboards",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/observability-monitoring/skills/grafana-dashboards/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/grafana-dashboards",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/incident-response/skills/incident-runbook-templates/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "incident-runbook-templates",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/incident-response/skills/incident-runbook-templates/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/incident-runbook-templates",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/incident-response/skills/postmortem-writing/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "postmortem-writing",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/incident-response/skills/postmortem-writing/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/postmortem-writing",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/incident-response/skills/on-call-handoff-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "on-call-handoff-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/incident-response/skills/on-call-handoff-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/on-call-handoff-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "bash-defensive-patterns",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/bash-defensive-patterns",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/cicd-automation/skills/secrets-management/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "secrets-management",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/cicd-automation/skills/secrets-management/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/secrets-management",
+      "licenseDeclaration": null
+    },
+    {
+      "source": "wshobson/agents",
+      "path": "plugins/kubernetes-operations/skills/gitops-workflow/SKILL.md",
+      "upstreamCommit": "46891e7e60da0e52baf1050b7b6391b64e84c6d9",
+      "name": "gitops-workflow",
+      "entryUrl": "https://github.com/wshobson/agents/blob/46891e7e60da0e52baf1050b7b6391b64e84c6d9/plugins/kubernetes-operations/skills/gitops-workflow/SKILL.md",
+      "skillsDirectoryUrl": "https://www.skills.sh/wshobson/agents/gitops-workflow",
+      "licenseDeclaration": null
+    }
+  ],
+  "schema": "nova.research.role-skill-catalog/v1",
+  "roles": [
+    {
+      "id": "product",
+      "name": "产品经理",
+      "output": "需求澄清、PRD、用户故事、验收条件、优先级与迭代范围",
+      "mcpViewSuggestion": "Jira、Wiki、YApi、Memory；必要时浏览器",
+      "skills": [
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "create-prd",
+          "use": "形成需求文档与范围",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "user-stories",
+          "use": "编写用户故事和验收条件",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "job-stories",
+          "use": "描述用户情境、动机与预期",
+          "recommendation": "按需"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "interview-script",
+          "use": "准备访谈问题",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "summarize-interview",
+          "use": "把访谈转成证据与洞察",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "analyze-feature-requests",
+          "use": "归类与分析需求池",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "prioritize-features",
+          "use": "安排需求优先级",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "opportunity-solution-tree",
+          "use": "梳理机会、方案与实验",
+          "recommendation": "按需"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "customer-journey-map",
+          "use": "整理用户旅程与触点",
+          "recommendation": "按需"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "user-personas",
+          "use": "依据输入资料整理用户画像",
+          "recommendation": "按需"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "metrics-dashboard",
+          "use": "定义业务效果指标",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "outcome-roadmap",
+          "use": "制作结果导向路线图",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "pre-mortem",
+          "use": "提前识别失败原因",
+          "recommendation": "按需"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "test-scenarios",
+          "use": "把需求转成验证场景",
+          "recommendation": "默认"
+        },
+        {
+          "source": "anthropics/skills",
+          "folder": "doc-coauthoring",
+          "use": "协同整理和评审产品文档",
+          "recommendation": "按需"
+        },
+        {
+          "source": "github/awesome-copilot",
+          "folder": "prd",
+          "use": "另一套 PRD 模板，替代而非叠加",
+          "recommendation": "备选"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "前端工程师",
+      "output": "界面、组件、状态管理、接口联调、交互与自动化测试",
+      "mcpViewSuggestion": "Nova UI Plus、YApi、Playwright、GitLab、Jira；CodeGraph 按需",
+      "skills": [
+        {
+          "source": "vuejs-ai/skills",
+          "folder": "vue-best-practices",
+          "use": "Vue 3 与 Composition API",
+          "recommendation": "默认"
+        },
+        {
+          "source": "vuejs-ai/skills",
+          "folder": "vue-router-best-practices",
+          "use": "路由、导航守卫与页面生命周期",
+          "recommendation": "默认"
+        },
+        {
+          "source": "vuejs-ai/skills",
+          "folder": "vue-pinia-best-practices",
+          "use": "Pinia 状态管理",
+          "recommendation": "默认"
+        },
+        {
+          "source": "vuejs-ai/skills",
+          "folder": "vue-testing-best-practices",
+          "use": "Vue 组件与端到端测试",
+          "recommendation": "默认"
+        },
+        {
+          "source": "vuejs-ai/skills",
+          "folder": "vue-debug-guides",
+          "use": "Vue 响应式和运行时问题排查",
+          "recommendation": "按需"
+        },
+        {
+          "source": "vuejs-ai/skills",
+          "folder": "create-adaptable-composable",
+          "use": "可复用 Composable 设计",
+          "recommendation": "按需"
+        },
+        {
+          "source": "antfu/skills",
+          "folder": "vite",
+          "use": "构建、开发服务器与插件配置",
+          "recommendation": "默认"
+        },
+        {
+          "source": "antfu/skills",
+          "folder": "vitest",
+          "use": "单元测试、Mock 与覆盖率",
+          "recommendation": "默认"
+        },
+        {
+          "source": "antfu/skills",
+          "folder": "pnpm",
+          "use": "工作区、依赖与锁文件管理",
+          "recommendation": "默认"
+        },
+        {
+          "source": "anthropics/skills",
+          "folder": "frontend-design",
+          "use": "页面和组件视觉实现",
+          "recommendation": "默认"
+        },
+        {
+          "source": "vercel-labs/agent-skills",
+          "folder": "react-best-practices",
+          "use": "React 性能与最佳实践；React 项目启用",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "vercel-labs/agent-skills",
+          "folder": "composition-patterns",
+          "use": "React 组件组合与复用",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "nextjs-developer",
+          "use": "Next.js 全栈界面开发",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "typescript-pro",
+          "use": "TypeScript 工程与类型设计",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "typescript-advanced-types",
+          "use": "复杂类型与类型抽象",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "tailwind-design-system",
+          "use": "Tailwind 组件与设计变量",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "responsive-design",
+          "use": "响应式布局与容器适配",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "accessibility-compliance",
+          "use": "键盘、语义和无障碍要求",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "interaction-design",
+          "use": "反馈、动效与交互细节",
+          "recommendation": "按需"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "playwright-expert",
+          "use": "浏览器 E2E 与稳定选择器",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "javascript-testing-patterns",
+          "use": "前端测试分层与替身模式",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "web-component-design",
+          "use": "跨框架组件设计",
+          "recommendation": "按需"
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "name": "大前端工程师（前端 + Node.js）",
+      "output": "前后端协同、BFF、Node 服务、接口契约与全链路测试",
+      "mcpViewSuggestion": "继承前端工具视图，增加 dbhub、Wiki；数据库写操作单独约束",
+      "skills": [
+        {
+          "source": "vuejs-ai/skills",
+          "folder": "vue-best-practices",
+          "use": "前端基础；React 项目切换对应装配",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "typescript-pro",
+          "use": "全链路 TypeScript 设计",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "nodejs-backend-patterns",
+          "use": "Node.js 分层、服务和中间件",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "nestjs-expert",
+          "use": "NestJS 模块、依赖注入与接口",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "api-design-principles",
+          "use": "REST 与 GraphQL 接口设计",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "auth-implementation-patterns",
+          "use": "认证、会话与授权实现",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "error-handling-patterns",
+          "use": "前后端错误分类和传播",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "openapi-spec-generation",
+          "use": "接口说明与代码保持一致",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "postgresql-table-design",
+          "use": "数据表、约束和索引",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "sql-optimization-patterns",
+          "use": "SQL 与执行计划优化",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "monorepo-management",
+          "use": "多包仓库结构与协作",
+          "recommendation": "默认"
+        },
+        {
+          "source": "antfu/skills",
+          "folder": "pnpm",
+          "use": "工作区依赖和离线安装",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "javascript-testing-patterns",
+          "use": "服务与前端的单元测试",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "e2e-testing-patterns",
+          "use": "全链路测试分层",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "websocket-engineer",
+          "use": "实时消息与连接管理",
+          "recommendation": "按需"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "graphql-architect",
+          "use": "GraphQL Schema 与解析器",
+          "recommendation": "按需"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "cli-developer",
+          "use": "内部 CLI 与脚手架",
+          "recommendation": "按需"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "fullstack-guardian",
+          "use": "端到端功能与安全校验",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "gitlab-ci-patterns",
+          "use": "内网 GitLab 流水线",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "dependency-upgrade",
+          "use": "依赖升级和兼容性排查",
+          "recommendation": "按需"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "后端工程师（Java / Python）",
+      "output": "服务、API、领域逻辑、数据、鉴权、单测与部署说明",
+      "mcpViewSuggestion": "YApi、dbhub、GitLab、Jira、Wiki、CodeGraph；按项目限制数据范围",
+      "skills": [
+        {
+          "source": "github/awesome-copilot",
+          "folder": "java-springboot",
+          "use": "Java 与 Spring Boot 开发规范",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "affaan-m/ECC",
+          "folder": "java-coding-standards",
+          "use": "Java 编码规范",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "affaan-m/ECC",
+          "folder": "springboot-patterns",
+          "use": "Spring 分层与服务实现",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "affaan-m/ECC",
+          "folder": "springboot-security",
+          "use": "Spring 安全与鉴权配置",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "affaan-m/ECC",
+          "folder": "springboot-tdd",
+          "use": "Spring 测试与 TDD",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "affaan-m/ECC",
+          "folder": "jpa-patterns",
+          "use": "JPA 实体、事务与查询",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "java-architect",
+          "use": "Java 架构与并发设计",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "python-pro",
+          "use": "Python 类型、结构与异步实践",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "fastapi-expert",
+          "use": "FastAPI 服务和校验",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "django-expert",
+          "use": "Django 服务与 ORM",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "async-python-patterns",
+          "use": "异步、任务和并发",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "python-testing-patterns",
+          "use": "pytest 与测试替身",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "python-packaging",
+          "use": "Python 打包与依赖管理",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "python-performance-optimization",
+          "use": "Python 性能分析",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "python-resilience",
+          "use": "重试、超时与容错",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "api-design-principles",
+          "use": "公共 API 设计规则",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "openapi-spec-generation",
+          "use": "OpenAPI 契约和接口文档",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "postgresql-table-design",
+          "use": "表结构与约束",
+          "recommendation": "默认"
+        },
+        {
+          "source": "supabase/agent-skills",
+          "folder": "supabase-postgres-best-practices",
+          "use": "PostgreSQL 查询与连接优化",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "sql-optimization-patterns",
+          "use": "SQL 性能与索引",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "database-migration",
+          "use": "数据库结构变更与迁移",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "auth-implementation-patterns",
+          "use": "应用认证与授权",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "secure-code-guardian",
+          "use": "安全编码检查",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "microservices-patterns",
+          "use": "微服务拆分与协同",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "error-handling-patterns",
+          "use": "错误、超时与可诊断性",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "distributed-tracing",
+          "use": "跨服务调用链追踪",
+          "recommendation": "按需"
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "测试工程师",
+      "output": "测试策略、用例、接口与 UI 自动化、缺陷复现和验收证据",
+      "mcpViewSuggestion": "Playwright、YApi、Jira、dbhub、GitLab；测试账号与测试库隔离",
+      "skills": [
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "test-master",
+          "use": "测试策略和覆盖设计",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "test-scenarios",
+          "use": "需求到测试场景",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "playwright-expert",
+          "use": "页面自动化和稳定性",
+          "recommendation": "默认"
+        },
+        {
+          "source": "anthropics/skills",
+          "folder": "webapp-testing",
+          "use": "本地 Web 验证与浏览器截图",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "e2e-testing-patterns",
+          "use": "E2E 测试结构与维护",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "javascript-testing-patterns",
+          "use": "JavaScript 单元与集成测试",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "vuejs-ai/skills",
+          "folder": "vue-testing-best-practices",
+          "use": "Vue 组件验证",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "antfu/skills",
+          "folder": "vitest",
+          "use": "前端和 Node 单元测试",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "python-testing-patterns",
+          "use": "Python 测试",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "obra/superpowers",
+          "folder": "systematic-debugging",
+          "use": "按证据复现和定位故障",
+          "recommendation": "默认"
+        },
+        {
+          "source": "obra/superpowers",
+          "folder": "verification-before-completion",
+          "use": "完成前执行验证并保留证据",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "screen-reader-testing",
+          "use": "读屏与键盘测试",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "wcag-audit-patterns",
+          "use": "无障碍检查方法",
+          "recommendation": "按需"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "security-reviewer",
+          "use": "接口和代码安全评审",
+          "recommendation": "按需"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "chaos-engineer",
+          "use": "受控故障注入与恢复验证",
+          "recommendation": "按需"
+        },
+        {
+          "source": "affaan-m/ECC",
+          "folder": "springboot-tdd",
+          "use": "Java 服务测试",
+          "recommendation": "按栈"
+        }
+      ]
+    },
+    {
+      "id": "designer",
+      "name": "UI / UE 设计师",
+      "output": "设计规范、用户流程、组件和交互说明、可运行原型",
+      "mcpViewSuggestion": "Nova UI Plus、Playwright、Wiki、Jira；公网 Figma 不作为内网前提",
+      "skills": [
+        {
+          "source": "alirezarezvani/claude-skills",
+          "folder": "ui-design-system",
+          "use": "组件、视觉变量与交付规范",
+          "recommendation": "默认"
+        },
+        {
+          "source": "alirezarezvani/claude-skills",
+          "folder": "ux-researcher-designer",
+          "use": "研究、用户旅程与交互方案",
+          "recommendation": "默认"
+        },
+        {
+          "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "folder": "ui-ux-pro-max",
+          "use": "风格、排版、色彩与设计检索",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "visual-design-foundations",
+          "use": "视觉层级、字体与颜色",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "design-system-patterns",
+          "use": "设计系统与多主题组织",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "interaction-design",
+          "use": "动效、反馈与交互状态",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "responsive-design",
+          "use": "跨尺寸布局适配",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "accessibility-compliance",
+          "use": "可操作性与无障碍设计",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "web-component-design",
+          "use": "设计到组件 API 的对应",
+          "recommendation": "按需"
+        },
+        {
+          "source": "anthropics/skills",
+          "folder": "frontend-design",
+          "use": "把设计落成可运行界面",
+          "recommendation": "默认"
+        },
+        {
+          "source": "anthropics/skills",
+          "folder": "canvas-design",
+          "use": "静态视觉和版式输出",
+          "recommendation": "按需"
+        },
+        {
+          "source": "anthropics/skills",
+          "folder": "theme-factory",
+          "use": "主题配色与字体组合",
+          "recommendation": "按需"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "customer-journey-map",
+          "use": "按业务资料整理用户旅程",
+          "recommendation": "按需"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "user-personas",
+          "use": "按实际访谈定义用户画像",
+          "recommendation": "按需"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "interview-script",
+          "use": "为可用性研究准备访谈",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "tailwind-design-system",
+          "use": "前端设计规范落地",
+          "recommendation": "按栈"
+        }
+      ]
+    },
+    {
+      "id": "delivery-manager",
+      "name": "项目交付统筹",
+      "output": "范围、排期、依赖、风险、里程碑、交付检查与状态沟通",
+      "mcpViewSuggestion": "Jira、Wiki、GitLab、Memory；发版和修改工单不默认自动执行",
+      "skills": [
+        {
+          "source": "alirezarezvani/claude-skills",
+          "folder": "senior-pm",
+          "use": "跨团队计划与风险管理",
+          "recommendation": "默认"
+        },
+        {
+          "source": "alirezarezvani/claude-skills",
+          "folder": "scrum-master",
+          "use": "迭代节奏和阻塞处理",
+          "recommendation": "默认"
+        },
+        {
+          "source": "alirezarezvani/claude-skills",
+          "folder": "jira-expert",
+          "use": "Jira 工作项与项目协作",
+          "recommendation": "默认"
+        },
+        {
+          "source": "alirezarezvani/claude-skills",
+          "folder": "confluence-expert",
+          "use": "项目文档与知识库",
+          "recommendation": "按需"
+        },
+        {
+          "source": "alirezarezvani/claude-skills",
+          "folder": "team-communications",
+          "use": "团队沟通和汇报",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "sprint-plan",
+          "use": "迭代范围、容量和目标",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "stakeholder-map",
+          "use": "责任人和干系人关系",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "pre-mortem",
+          "use": "交付前风险分析",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "release-notes",
+          "use": "编写版本交付说明",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "retro",
+          "use": "复盘问题与后续行动",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "summarize-meeting",
+          "use": "会议纪要和行动项",
+          "recommendation": "默认"
+        },
+        {
+          "source": "phuryn/pm-skills",
+          "folder": "outcome-roadmap",
+          "use": "成果导向的里程碑规划",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "changelog-automation",
+          "use": "从代码变更整理交付记录",
+          "recommendation": "按需"
+        },
+        {
+          "source": "anthropics/skills",
+          "folder": "internal-comms",
+          "use": "面向团队与管理者整理信息",
+          "recommendation": "按需"
+        }
+      ]
+    },
+    {
+      "id": "architect",
+      "name": "架构师",
+      "output": "架构选型、接口与数据边界、ADR、风险、演进与技术评审",
+      "mcpViewSuggestion": "CodeGraph、GitLab、Wiki、dbhub、YApi、Memory；优先只读分析",
+      "skills": [
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "architecture-designer",
+          "use": "架构选型、约束和权衡",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "architecture-patterns",
+          "use": "分层、六边形与领域组织",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "architecture-decision-records",
+          "use": "保存架构决策和取舍",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "microservices-architect",
+          "use": "服务划分与分布式设计",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "api-design-principles",
+          "use": "系统间接口设计",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "postgresql-table-design",
+          "use": "数据结构与持久化约束",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "cqrs-implementation",
+          "use": "读写分离；仅必要系统采用",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "saga-orchestration",
+          "use": "跨服务事务与补偿",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "stride-analysis-patterns",
+          "use": "架构安全威胁建模",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "security-requirement-extraction",
+          "use": "从业务约束提取安全要求",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "distributed-tracing",
+          "use": "跨服务观测设计",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "slo-implementation",
+          "use": "可靠性指标与错误预算",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "legacy-modernizer",
+          "use": "遗留系统演进与迁移",
+          "recommendation": "按需"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "database-optimizer",
+          "use": "数据层瓶颈分析",
+          "recommendation": "按需"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "mcp-developer",
+          "use": "企业工具集成的 MCP 设计",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "rag-implementation",
+          "use": "企业知识检索设计",
+          "recommendation": "按需"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "运维工程师",
+      "output": "部署、CI/CD、观测、故障响应、恢复说明与运维手册",
+      "mcpViewSuggestion": "GitLab、Wiki、Jira、dbhub；生产 shell / 集群凭据必须按目标单独配置",
+      "skills": [
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "devops-engineer",
+          "use": "容器、部署和交付自动化",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "sre-engineer",
+          "use": "可靠性和故障管理",
+          "recommendation": "默认"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "kubernetes-specialist",
+          "use": "集群和工作负载管理",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "Jeffallan/claude-skills",
+          "folder": "terraform-engineer",
+          "use": "基础设施即代码",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "gitlab-ci-patterns",
+          "use": "GitLab CI 配置与优化",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "deployment-pipeline-design",
+          "use": "发布、回退和环境隔离",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "k8s-manifest-generator",
+          "use": "Kubernetes 资源清单",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "helm-chart-scaffolding",
+          "use": "Helm Chart 结构",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "k8s-security-policies",
+          "use": "集群安全与访问限制",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "prometheus-configuration",
+          "use": "采集、告警和指标配置",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "grafana-dashboards",
+          "use": "可观测性看板",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "slo-implementation",
+          "use": "服务等级目标",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "incident-runbook-templates",
+          "use": "故障处置步骤和手册",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "postmortem-writing",
+          "use": "故障复盘与改进行动",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "on-call-handoff-patterns",
+          "use": "值班交接和上下文",
+          "recommendation": "按需"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "bash-defensive-patterns",
+          "use": "Linux Shell 防御性编程",
+          "recommendation": "按栈"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "secrets-management",
+          "use": "密钥管理与轮换实践",
+          "recommendation": "默认"
+        },
+        {
+          "source": "wshobson/agents",
+          "folder": "gitops-workflow",
+          "use": "GitOps 交付方式",
+          "recommendation": "按需"
+        }
+      ]
+    }
+  ]
+}

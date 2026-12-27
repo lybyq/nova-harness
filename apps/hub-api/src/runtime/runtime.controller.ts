@@ -14,7 +14,7 @@ export class RuntimeController {
   @Header('Cache-Control', 'private, max-age=60, must-revalidate')
   async marketplace(@Res({ passthrough: true }) response: Response) {
     const plugins = await this.prisma.capability.findMany({
-      where: { type: 'PLUGIN', status: 'ACTIVE', deletedAt: null },
+      where: { type: 'PLUGIN', deletedAt: null },
       include: { versions: { where: { recommended: true, deletedAt: null }, take: 1 } },
       orderBy: { id: 'asc' },
     });

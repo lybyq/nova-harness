@@ -1,0 +1,34 @@
+# Overlay on docker-compose.internal[.external-pg].yml. Do not use without the per-host directory and separate secrets.
+services:
+  hub-api:
+    env_file:
+      - ./runtime/hub.env
+    environment:
+      NOVA_HUB_AUTH_ENABLED: 'true'
+      NOVA_WORKBENCH_ROOT: /opt/nova/workbench
+      NOVA_WORKBENCH_LANXIN_ROOT: /opt/nova/lanxin
+      NOVA_WORKBENCH_DIRECTORY: /run/nova/directory.json
+      NOVA_WORKBENCH_DB: /var/lib/nova/workbench.sqlite
+    volumes:
+      - type: bind
+        source: ../compiled/nova-dev-workbench
+        target: /opt/nova/workbench
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../compiled/lanxin-mcp
+        target: /opt/nova/lanxin
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./runtime/directory.json
+        target: /run/nova/directory.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - nova-workbench:/var/lib/nova
+
+volumes:
+  nova-workbench:

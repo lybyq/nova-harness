@@ -1,0 +1,26 @@
+# 教学模板：不替换你的现有 CI。需管理员配置内部 Node 22+ 镜像变量 AI_CI_IMAGE。
+# CI 配置和检查入口必须由受信 Owner 保护；作者能修改它就可能绕过检查。
+# 在无敏感凭证、隔离且受限的 Runner 上执行未知分支；禁止挂宿主 Docker socket。
+image: "$AI_CI_IMAGE"
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - when: never
+
+stages:
+  - verify
+
+project_checks:
+  stage: verify
+  timeout: 20m
+  script:
+    - node --version
+    # 复制 run-project-checks.mjs 到该路径并由 Owner 填实际检查。
+    # 文件不存在或仍是模板时应失败，不能 allow_failure 或 echo 成功。
+    - node .ai/run-project-checks.mjs
+
+# 相关单测以外的契约、真实数据库集成和关键 E2E，按风险另设 job。
+# 使用固定内部模板版本；secret scan、漏洞与许可证检查接入现有平台策略。
+# GitLab CI Lint、分支保护、审批、合并结果验证需在目标 GitLab 单独配置并验收。

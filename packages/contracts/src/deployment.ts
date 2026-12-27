@@ -76,14 +76,12 @@ export const deploymentProfileSchema = z
       })
       .default({ schedule: '0 */30 * * * *', concurrency: 4 }),
     runtime: z.object({
-      default: identifierSchema.default('claude-code'),
+      default: identifierSchema.default('deepseek-harness'),
       mode: z.enum(['integrated', 'isolated']).default('integrated'),
       configRoot: z.string().min(1).optional(),
     }),
     trust: z.object({
-      allowUnreviewed: z.boolean().default(false),
       allowedMaintainerTeams: z.array(z.string().min(1)).default([]),
-      requireApprovalAt: z.enum(['low', 'medium', 'high', 'critical']).default('high'),
     }),
   })
   .superRefine((profile, context) => {

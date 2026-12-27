@@ -37,7 +37,7 @@
 1. 复制 `manifests/deployments/internal.example.yaml` 并替换真实地址与网络策略。
 2. 开放 Hub 删除 `hub.authRef`；鉴权 Hub 保留引用并注入 Token。
 3. 将待映射 Role 能力 ID 替换为目标 Catalog ID，运行 migration/seed/sync。
-4. 在目标 Windows/Linux/macOS 终端各执行 `nova config validate`、`nova doctor --deep` 和一次安装/回滚冒烟。
+4. 在目标 Windows/Linux/macOS 终端各执行 `harness config validate`、`harness doctor --deep` 和一次安装/回滚冒烟。
 
 ## 当前宿主机提示
 

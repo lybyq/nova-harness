@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "chapters": 29,
+  "nova": 10,
+  "vibe": 18,
+  "links": 265,
+  "leadershipExcludedFromMain": true,
+  "separateLeadershipChecked": true,
+  "oldEntries": "对应分区兼容",
+  "runtime": "offline",
+  "scope": "文件结构校验，不代表浏览器视觉与生产验收"
+}

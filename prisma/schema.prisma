@@ -8,6 +8,7 @@ datasource db {
 }
 
 enum SourceType {
+  BUNDLED
   GITLAB
   NPM
 }
@@ -70,7 +71,8 @@ model Capability {
   tags            Json             @default("[]")
   categories      Json             @default("[]")
   maintainers     Json             @default("[]")
-  status          CapabilityStatus @default(NEEDS_REVIEW)
+  /// 仅为已有内网数据库保留的历史列；业务不读写、不筛选、不向接口输出。
+  status          CapabilityStatus @default(ACTIVE)
   riskLevel       RiskLevel        @default(MEDIUM)
   sourceId        String
   sourceLocator   String
@@ -187,4 +189,32 @@ model AdminAuditLog {
 
   @@index([resourceType, resourceId, createdAt])
   @@map("admin_audit_logs")
+}
+
+/// 编辑状态与已发布内容分离。revision 是编辑和发布均须提供的比较版本。
+model WorkDesign {
+  id               String              @id
+  kind             String
+  document         Json
+  revision         Int                 @default(1)
+  publishedVersion String?
+  updatedAt        DateTime            @updatedAt
+  releases         WorkDesignRelease[]
+
+  @@map("work_designs")
+}
+
+/// 通过同一事务推进发布指针并插入记录，历史版本只读。
+model WorkDesignRelease {
+  designId    String
+  version     String
+  document    Json
+  plan        Json
+  checksum    String
+  publishedAt DateTime   @default(now())
+  design      WorkDesign @relation(fields: [designId], references: [id], onDelete: Restrict)
+
+  @@id([designId, version])
+  @@index([designId, publishedAt])
+  @@map("work_design_releases")
 }

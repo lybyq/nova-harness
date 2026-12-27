@@ -1,0 +1,9 @@
+{
+  "name": "@company/dsh-checklist",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./index.js",
+  "files": ["index.js", "nova.manifest.yaml"],
+  "dsh": {},
+  "peerDependencies": { "@deepseek-ai/dsh": ">=0.2.1-alpha.2" }
+}

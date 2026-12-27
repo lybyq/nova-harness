@@ -2,14 +2,6 @@
 import type { Capability } from '../types';
 defineProps<{ rows: Capability[]; loading: boolean }>();
 defineEmits<{ select: [capability: Capability] }>();
-
-const statusLabels: Record<string, string> = {
-  active: '可用',
-  'needs-review': '待审核',
-  disabled: '停用',
-  experimental: '实验性',
-  deprecated: '弃用',
-};
 </script>
 
 <template>
@@ -42,13 +34,6 @@ const statusLabels: Record<string, string> = {
     <el-table-column label="风险" width="100"
       ><template #default="{ row }"
         ><span :class="['risk', `risk-${row.riskLevel}`]">{{ row.riskLevel }}</span></template
-      ></el-table-column
-    >
-    <el-table-column label="状态" width="120"
-      ><template #default="{ row }"
-        ><el-tag :type="row.status === 'active' ? 'success' : 'warning'" effect="plain">{{
-          statusLabels[row.status] ?? row.status
-        }}</el-tag></template
       ></el-table-column
     >
   </el-table>

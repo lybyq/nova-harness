@@ -1,0 +1,12 @@
+{
+  "yapi": "yapi",
+  "memory": "memory",
+  "nova-ui-plus": "nova-ui-plus",
+  "markitdown": "markitdown",
+  "jira": "jira",
+  "dbhub": "dbhub",
+  "playwright": "playwright",
+  "gitlab": "gitlab",
+  "wiki": "wiki",
+  "codegraph": "codegraph"
+}

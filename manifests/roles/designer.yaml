@@ -1,8 +1,14 @@
 apiVersion: harness.nova/v1
 kind: RoleProfile
-metadata: { id: designer, displayName: 设计师, description: 交互、视觉与设计系统, version: 1.0.0 }
-extends: []
-runtime: { default: claude-code, defaultAgent: designer }
-capabilities: { required: [], recommended: [], optional: [], denied: [] }
+metadata: { id: designer, displayName: 设计师, description: 交互、视觉与设计系统, version: 1.1.0 }
+extends: [base-developer]
+runtime: { default: deepseek-harness, defaultAgent: designer }
+capabilities:
+  {
+    required: [{ id: nova-ui-plus, reason: 企业设计系统与组件事实 }],
+    recommended: [{ id: jira, reason: 设计需求上下文 }],
+    optional: [],
+    denied: [],
+  }
 permissions: []
-defaults: { mappingStatus: pending }
+defaults: { capabilityMapping: npm-default-ids }

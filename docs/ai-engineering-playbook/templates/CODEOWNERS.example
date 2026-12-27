@@ -1,0 +1,11 @@
+# 示例，不是已生效的权限配置。替换为实际用户／组、目录。
+# GitLab 具体版本、套餐和分支规则决定是否可强制 Code Owner 审批。
+# 通用规则在前，更具体的规则在后；维护者应验证实际匹配结果。
+* @your-maintainer-group
+/specs/ @your-business-owner @your-tech-owner
+/src/auth/ @your-security-owner
+/.gitlab-ci.yml @your-platform-owner
+/.ai/ @your-platform-owner
+/CODEOWNERS @your-platform-owner
+/.gitlab/CODEOWNERS @your-platform-owner
+/db/migrations/ @your-database-owner

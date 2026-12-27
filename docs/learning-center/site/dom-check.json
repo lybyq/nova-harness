@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "chapterRoutes": 29,
+  "crossSectionSearch": true,
+  "leadershipNotSearchable": true,
+  "theme": true,
+  "menu": true,
+  "scope": "Node DOM 单元验证，未做浏览器视觉／布局验收"
+}

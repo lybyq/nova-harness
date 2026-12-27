@@ -40,11 +40,10 @@ function monogram(item: Capability): string {
           <small>{{ item.description || '暂无能力说明' }}</small>
           <span class="featured-card__footer">
             <code>{{
-              item.versions.find((version) => version.recommended)?.version ?? 'unversioned'
+              item.versions.find((version) => version.recommended)?.version ??
+              item.versions[0]?.version ??
+              '暂无版本'
             }}</code>
-            <span :class="['status-dot', `status-dot--${item.status}`]">{{
-              item.status === 'active' ? '已审核' : '待治理'
-            }}</span>
           </span>
         </span>
       </button>

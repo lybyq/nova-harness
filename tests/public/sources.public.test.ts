@@ -45,7 +45,7 @@ describe('public source smoke tests', () => {
   it('reads scoped npm metadata, versions, tarball host, and integrity', async () => {
     const [result] = await new NpmSource({ config: npmConfig, secrets: noSecrets }).discover();
     expect(result?.name).toBe('@modelcontextprotocol/server-filesystem');
-    expect(result?.capability.status).toBe('needs-review');
+    expect(result?.capability).not.toHaveProperty('status');
     expect(result?.capability.versions.some((version) => Boolean(version.integrity))).toBe(true);
     expect(result?.capability.sourceMetadata.tarballHost).toBe('registry.npmjs.org');
   });

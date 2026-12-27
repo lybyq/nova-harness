@@ -2,7 +2,6 @@
 interface Filters {
   q: string;
   type: string;
-  status: string;
   tag: string;
 }
 
@@ -15,9 +14,8 @@ interface FilterOption {
 const props = withDefaults(
   defineProps<{
     typeCounts?: Record<string, number>;
-    statusCounts?: Record<string, number>;
   }>(),
-  { typeCounts: () => ({}), statusCounts: () => ({}) },
+  { typeCounts: () => ({}) },
 );
 const model = defineModel<Filters>({ required: true });
 const emit = defineEmits<{ search: [] }>();
@@ -31,12 +29,6 @@ const typeOptions: FilterOption[] = [
   { value: 'policy', label: 'Policies' },
   { value: 'pack', label: '能力包' },
 ];
-const statusOptions: FilterOption[] = [
-  { value: 'active', label: '已审核' },
-  { value: 'experimental', label: '实验性' },
-  { value: 'needs-review', label: '待审核' },
-  { value: 'disabled', label: '已停用' },
-];
 
 /** 单选式切换能力类型；重复点击当前项时恢复“全部”。 */
 function selectType(value: string): void {
@@ -44,15 +36,9 @@ function selectType(value: string): void {
   emit('search');
 }
 
-/** 单选式切换治理状态，避免多个互斥状态产生含糊的查询语义。 */
-function selectStatus(value: string): void {
-  model.value.status = model.value.status === value ? '' : value;
-  emit('search');
-}
-
 /** 清空所有筛选项并立即刷新市场列表。 */
 function clearFilters(): void {
-  Object.assign(model.value, { q: '', type: '', status: '', tag: '' });
+  Object.assign(model.value, { q: '', type: '', tag: '' });
   emit('search');
 }
 </script>
@@ -73,22 +59,8 @@ function clearFilters(): void {
       </button>
     </div>
 
-    <div class="filter-group">
-      <div class="filter-group__heading"><strong>治理状态</strong><span>STATUS</span></div>
-      <button
-        v-for="option in statusOptions"
-        :key="option.value"
-        :class="['filter-option', { active: model.status === option.value }]"
-        type="button"
-        @click="selectStatus(option.value)"
-      >
-        <span><i />{{ option.label }}</span
-        ><small>{{ props.statusCounts[option.value] ?? 0 }}</small>
-      </button>
-    </div>
-
     <button
-      v-if="model.q || model.type || model.status || model.tag"
+      v-if="model.q || model.type || model.tag"
       class="clear-filters"
       type="button"
       @click="clearFilters"

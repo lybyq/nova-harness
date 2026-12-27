@@ -1,6 +1,14 @@
-# Nova Harness
+# Harness Hub
 
-Nova Harness 是面向内网 Agent 能力的发现、治理、角色组合、安装、Runtime 配置与诊断入口。仓库采用可移植的 Deployment Profile：切换另一套内网时，不修改业务代码，只替换 Hub、GitLab、npm、网络、信任和 Runtime 配置。
+Harness Hub 是面向内网 Agent 能力的发现、角色组合、安装、资源配置与诊断入口。仓库采用可移植的 Deployment Profile：切换另一套内网时，不修改业务代码，只替换 Hub、GitLab、npm、网络、信任和 Runtime 配置。CLI 可执行命令为 `harness`；新部署默认生成 DeepSeek 资源清单，由 super-harness 桌面 Provider 接入加载。
+
+GitLab/npm 发布同步后直接进入目录，不设审批流程，也不展示待审核、已审核、实验性、停用等能力状态。旧数据兼容、内网迁移及配置边界见 [免审批发布与配置说明](docs/hub-direct-publication.md)。
+
+能力详情默认读取来源 README 并渲染 Markdown：GitLab 优先固定提交，npm 优先版本文档再回退包级文档；缺失和读取错误分别提示，支持重新读取。不向浏览器提供来源凭据。
+
+## 工作设计与场景交付
+
+从[图形化配置](apps/hub-api/GRAPH-GUIDE.md)了解角色、场景和团队。按[四类业务场景与实践定制](apps/hub-api/PRACTICE-GUIDE.md)配置产品、前端、后端和测试的 SDD、TDD、AIDD，编写入口技能并核对派单证据。模型配置与重排限制见[会话规划](apps/hub-api/AI-PLANNING.md)。
 
 ## 已落地的可运行闭环
 
@@ -18,8 +26,57 @@ Nova Harness 是面向内网 Agent 能力的发现、治理、角色组合、安
 ## 环境
 
 - Node.js >= 20.18
-- pnpm 11
+- pnpm 10.34.6（最低 10.26，使用项目构建脚本白名单）
 - PostgreSQL 17（本机可用 Docker Compose 启动）
+
+### Windows 内网离线启动
+
+Windows x64 解包到可写的短路径，确认包含 `scripts\install-offline.ps1`、`scripts\templates\pnpm.cmd` 和 `.offline`。在这份全新源码根目录使用 Windows PowerShell 5.1 或 PowerShell 7 执行下列命令。随包工具链提供 Node 和 pnpm，无需全局安装或 Corepack。
+
+```powershell
+.\scripts\install-offline.ps1
+$pnpm = (Resolve-Path .\.offline\toolchain\pnpm.cmd).Path
+& $pnpm --version
+```
+
+首次安装用 Windows `tar.exe` 展开 `.offline\pnpm-store.tar`，校验后启用 `.offline\pnpm-store\v10\files` 和 `v10\index`，两者已有内容时直接复用。脚本固定 pnpm 10.34.6，执行 `install --offline --frozen-lockfile --ignore-scripts`、`prisma:generate` 和 `build`。启动器按自身位置查找 `toolchain\node\bin\node.exe`、`toolchain\pnpm\node_modules\pnpm\bin\pnpm.cjs` 及 `assets\prisma` 下的查询引擎和迁移引擎，设置 `PRISMA_QUERY_ENGINE_LIBRARY`、`PRISMA_SCHEMA_ENGINE_BINARY`，供当前命令和子进程使用。
+
+如果源码已有 `node_modules`，脚本会停止以保护现有开发环境。成功后再次使用只需在新终端重新设置 `$pnpm` 和服务环境变量。首次安装失败时检查缺包、归档完整性、可用空间与锁文件，使用全新源码和完整材料重试，保留 `--offline`。不要将 `.offline`、生成的目录或凭据提交到代码仓库。
+
+旧版分开交付的材料目录包含 `toolchain\node\node.exe`、`toolchain\pnpm\bin\pnpm.cjs`、`assets\prisma` 和 `pnpm-store`，可指定路径。
+
+```powershell
+& D:\hub-transfer\workspace\scripts\install-offline.ps1 -MaterialsDirectory D:\hub-transfer -WorkspaceDirectory D:\hub-transfer\workspace
+Set-Location D:\hub-transfer\workspace
+$pnpm = (Resolve-Path D:\hub-transfer\toolchain\pnpm.cmd).Path
+```
+
+构建不会迁移数据库、导入角色或启动服务。下例用于本机联调，先准备独立的 PostgreSQL 开发库，由密钥管理工具注入 `DATABASE_URL`。先核对 `manifests\deployments\internal.offline.yaml` 的 Hub、GitLab 和 npm 地址。已有数据库先备份并按变更流程审核迁移。
+
+```powershell
+if (!$env:DATABASE_URL) { throw '请配置独立开发库的 DATABASE_URL' }
+$env:NOVA_DEPLOYMENT_CONFIG = (Resolve-Path .\manifests\deployments\internal.offline.yaml).Path
+$env:NOVA_HUB_HOST = '127.0.0.1'
+$env:NOVA_HUB_PROXY = 'http://127.0.0.1:3200'
+& $pnpm prisma:migrate
+if ($LASTEXITCODE) { throw '迁移失败，停止初始化' }
+& $pnpm practices:install
+if ($LASTEXITCODE) { throw '实践技能登记失败，停止启动' }
+& $pnpm dev
+```
+
+打开 [Hub 管理端](http://127.0.0.1:3210/design) 或 [API 健康检查](http://127.0.0.1:3200/api/v1/health)。`practices:install` 仅登记实践技能。需要可编辑的演示角色、四个场景和联合交付团队时，另开终端进入源码根目录，按[演示工程说明](apps/hub-admin/README.md#可选演示工程)配置可选管理令牌。以下第一条导入命令仅创建草稿，检查后再执行最后一条发布命令。
+
+```powershell
+$pnpm = (Resolve-Path .\.offline\toolchain\pnpm.cmd).Path
+& $pnpm exec node apps/hub-admin/scripts/seed-practice-demo.mjs --hub http://127.0.0.1:3200
+# 检查通过且确定要发布后，单独执行
+& $pnpm exec node apps/hub-admin/scripts/seed-practice-demo.mjs --hub http://127.0.0.1:3200 --publish
+```
+
+生产环境应开启鉴权并限制服务访问。离线材料覆盖 Windows 本地安装与构建，数据库、业务系统、内网权限以及派单执行环境由部署方提供。更多部署方式见[离线交付说明](docs/hub-offline-delivery.md)。
+
+### 已配置依赖源的开发环境
 
 ```powershell
 cd E:\ai\nova-harness
@@ -66,6 +123,10 @@ node apps/cli/dist/main.js --config $config runtime doctor
 5. Runtime 模式与风险信任策略。
 6. 把角色 Seed 中 `mappingStatus: pending` 的能力映射成目标 Catalog 的真实 ID，再执行 `pnpm prisma:seed`。
 
+构建镜像不复制本机 `.npmrc`。私有源使用 BuildKit 的 `--secret id=npmrc,src=<内网配置文件路径>`。启用个人工作台时叠加 `docker-compose.workbench.yml` 并准备 `runtime/hub.env`、`runtime/directory.json` 及上级目录的服务端构建产物。该覆盖配置开启 Hub 鉴权并使用单实例持久卷，具体配置见[受管工作台](apps/hub-api/WORK-DESIGNS.md)。
+
+Nexus npm 可用 `adapter: nexus` 和 `https://nexus.example.invalid/repository/nova-hosted/`。显式种子和静态索引优先。省略两者时至少设置 scopes 或 packagePatterns，并授予该仓库的组件列表和 npm 元数据读取权限。同步按同源 [Nexus Components API](https://help.sonatype.com/en/api-reference.html) 分页匹配包名，然后按 npm 元数据加载精确版本。非标准代理路径可用种子或同源静态索引，生产环境建议限定私有 hosted 仓库。
+
 代码不依赖固定 Group、Scope、Registry、域名或品牌路径。生产环境建议显式使用 `static-index`、`nexus`、`cnpm` 或 `npm-compatible`，不要依赖自动猜测私有源能力。
 
 ## 质量检查
@@ -83,6 +144,7 @@ pnpm release:check
 
 详细文档：
 
+- [Hub 内网离线交付](docs/hub-offline-delivery.md)：pnpm 10 store、本地开发、原始 npm 包入源与外部 PostgreSQL 镜像部署。
 - [架构](docs/architecture.md) 与 [架构决策](docs/architecture-decisions.md)
 - [Hub 部署](docs/hub-deployment.md) 与 [运维](docs/operations.md)
 - [CLI 使用](docs/cli-usage.md) 与 [故障排查](docs/troubleshooting.md)

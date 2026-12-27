@@ -1,0 +1,20 @@
+{
+  "apiVersion": "harness.nova/v1",
+  "kind": "RoleProfile",
+  "metadata": {
+    "id": "frontend",
+    "displayName": "前端工程师",
+    "description": "使用企业研发规范与知识库完成前端任务",
+    "version": "1.0.0"
+  },
+  "extends": [],
+  "runtime": { "default": "deepseek-harness" },
+  "capabilities": {
+    "required": [{ "id": "skill-company-review", "range": "^1.0.0", "reason": "统一交付证据" }],
+    "recommended": [{ "id": "wiki", "range": "^1.2.0", "reason": "获取企业知识" }],
+    "optional": [],
+    "denied": []
+  },
+  "permissions": [],
+  "defaults": {}
+}

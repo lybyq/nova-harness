@@ -1,0 +1,380 @@
+{
+  "date": "2026-10-18",
+  "status": "pass",
+  "checks": [
+    "9 章节 × 5 尺寸导航，无页面横向溢出",
+    "移动导航展开与 Escape 关闭",
+    "全文搜索、结果跳转、无结果提示",
+    "章节锚点、双主题",
+    "打印当前章节，无导航"
+  ],
+  "layoutCount": 45,
+  "layouts": [
+    {
+      "page": "start",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "明天就开始"
+    },
+    {
+      "page": "01-method-and-evidence",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "方法与大厂证据"
+    },
+    {
+      "page": "02-brownfield-and-scale",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "存量与大型项目"
+    },
+    {
+      "page": "03-git-and-ci",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "Git 与质量门禁"
+    },
+    {
+      "page": "04-sdd-tdd-example",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "SDD＋TDD 实战"
+    },
+    {
+      "page": "05-team-operating-model",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "团队运行机制"
+    },
+    {
+      "page": "06-ai-foundations-and-products",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "AI 基建与产品"
+    },
+    {
+      "page": "07-rollout-and-measurement",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "实施、验收与汇报"
+    },
+    {
+      "page": "08-sources-and-faq",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "来源与常见问题"
+    },
+    {
+      "page": "start",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "明天就开始"
+    },
+    {
+      "page": "01-method-and-evidence",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "方法与大厂证据"
+    },
+    {
+      "page": "02-brownfield-and-scale",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "存量与大型项目"
+    },
+    {
+      "page": "03-git-and-ci",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "Git 与质量门禁"
+    },
+    {
+      "page": "04-sdd-tdd-example",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "SDD＋TDD 实战"
+    },
+    {
+      "page": "05-team-operating-model",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "团队运行机制"
+    },
+    {
+      "page": "06-ai-foundations-and-products",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "AI 基建与产品"
+    },
+    {
+      "page": "07-rollout-and-measurement",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "实施、验收与汇报"
+    },
+    {
+      "page": "08-sources-and-faq",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "来源与常见问题"
+    },
+    {
+      "page": "start",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "明天就开始"
+    },
+    {
+      "page": "01-method-and-evidence",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "方法与大厂证据"
+    },
+    {
+      "page": "02-brownfield-and-scale",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "存量与大型项目"
+    },
+    {
+      "page": "03-git-and-ci",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "Git 与质量门禁"
+    },
+    {
+      "page": "04-sdd-tdd-example",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "SDD＋TDD 实战"
+    },
+    {
+      "page": "05-team-operating-model",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "团队运行机制"
+    },
+    {
+      "page": "06-ai-foundations-and-products",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "AI 基建与产品"
+    },
+    {
+      "page": "07-rollout-and-measurement",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "实施、验收与汇报"
+    },
+    {
+      "page": "08-sources-and-faq",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "来源与常见问题"
+    },
+    {
+      "page": "start",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "明天就开始"
+    },
+    {
+      "page": "01-method-and-evidence",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "方法与大厂证据"
+    },
+    {
+      "page": "02-brownfield-and-scale",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "存量与大型项目"
+    },
+    {
+      "page": "03-git-and-ci",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "Git 与质量门禁"
+    },
+    {
+      "page": "04-sdd-tdd-example",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "SDD＋TDD 实战"
+    },
+    {
+      "page": "05-team-operating-model",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "团队运行机制"
+    },
+    {
+      "page": "06-ai-foundations-and-products",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "AI 基建与产品"
+    },
+    {
+      "page": "07-rollout-and-measurement",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "实施、验收与汇报"
+    },
+    {
+      "page": "08-sources-and-faq",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "来源与常见问题"
+    },
+    {
+      "page": "start",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "明天就开始"
+    },
+    {
+      "page": "01-method-and-evidence",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "方法与大厂证据"
+    },
+    {
+      "page": "02-brownfield-and-scale",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "存量与大型项目"
+    },
+    {
+      "page": "03-git-and-ci",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "Git 与质量门禁"
+    },
+    {
+      "page": "04-sdd-tdd-example",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "SDD＋TDD 实战"
+    },
+    {
+      "page": "05-team-operating-model",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "团队运行机制"
+    },
+    {
+      "page": "06-ai-foundations-and-products",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "AI 基建与产品"
+    },
+    {
+      "page": "07-rollout-and-measurement",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "实施、验收与汇报"
+    },
+    {
+      "page": "08-sources-and-faq",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "来源与常见问题"
+    }
+  ],
+  "visualReview": "pending",
+  "limitations": [
+    "未接入业务项目和 GitLab",
+    "未验证内网模型、真实数据库或生产权限",
+    "未自动修改系统剪贴板"
+  ]
+}

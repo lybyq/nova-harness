@@ -50,7 +50,7 @@ describe('Mock GitLab/npm 集成环境', () => {
       'mock-plugin',
     ]);
     expect(discovered.every((item) => item.entryExists && item.tags.length === 1)).toBe(true);
-    expect(discovered.every((item) => item.maintainers[0]?.name === 'Nova Maintainer')).toBe(true);
+    expect(discovered.every((item) => item.maintainers[0]?.name === 'Harness Maintainer')).toBe(true);
   });
 
   it('从 npm 搜索端点发现 MCP 并保留 tarball 与 integrity', async () => {
@@ -76,7 +76,6 @@ describe('Mock GitLab/npm 集成环境', () => {
     expect(discovered[0]?.capability).toMatchObject({
       id: 'mock-mcp',
       type: 'mcp',
-      status: 'active',
     });
     expect(discovered[0]?.capability.versions[0]).toMatchObject({
       version: '1.0.0',

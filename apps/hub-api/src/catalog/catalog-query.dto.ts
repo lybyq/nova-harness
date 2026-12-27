@@ -12,10 +12,6 @@ export class CatalogQueryDto {
   type?: string;
 
   @IsOptional()
-  @IsIn(['active', 'deprecated', 'disabled', 'experimental', 'needs-review'])
-  status?: string;
-
-  @IsOptional()
   @IsString()
   role?: string;
 

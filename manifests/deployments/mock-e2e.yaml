@@ -35,9 +35,7 @@ sources:
     packagePatterns: ['@nova-cbb/*']
     seedPackages: ['@nova-cbb/mock-mcp']
 runtime:
-  default: claude-code
+  default: deepseek-harness
   mode: isolated
 trust:
-  allowUnreviewed: false
   allowedMaintainerTeams: []
-  requireApprovalAt: high

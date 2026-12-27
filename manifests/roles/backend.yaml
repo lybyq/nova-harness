@@ -1,18 +1,13 @@
 apiVersion: harness.nova/v1
 kind: RoleProfile
 metadata:
-  { id: backend, displayName: 后端工程师, description: 服务端、接口与数据开发, version: 1.0.0 }
+  { id: backend, displayName: 后端工程师, description: 服务端、接口与数据开发, version: 1.1.0 }
 extends: [base-developer]
-runtime: { default: claude-code, defaultAgent: backend-engineer }
-capabilities: { required: [], recommended: [], optional: [], denied: [] }
-permissions:
-  [
-    {
-      id: production-write,
-      effect: deny,
-      action: database.write,
-      resource: production,
-      enforced: true,
-    },
-  ]
-defaults: { mappingStatus: pending }
+runtime: { default: deepseek-harness, defaultAgent: backend-engineer }
+capabilities:
+  required: [{ id: yapi, reason: 接口定义 }]
+  recommended: [{ id: jira, reason: 工单上下文 }]
+  optional: [{ id: dbhub, reason: 按项目绑定只读数据库连接 }]
+  denied: []
+permissions: []
+defaults: { capabilityMapping: npm-default-ids }

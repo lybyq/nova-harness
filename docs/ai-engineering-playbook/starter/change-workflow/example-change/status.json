@@ -1,0 +1,12 @@
+{
+  "id": "req-20261019-purchase-mine",
+  "revision": 1,
+  "status": "draft",
+  "owner": null,
+  "baseCommit": null,
+  "approval": { "revision": null, "by": null, "at": null },
+  "blocked": null,
+  "verification": { "revision": null, "commit": null, "result": "not_run", "evidence": [] },
+  "delivery": { "mergeRequest": null, "mergedCommit": null, "releasedVersion": null },
+  "relatedChanges": []
+}

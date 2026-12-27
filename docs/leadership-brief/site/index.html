@@ -1,0 +1,532 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: file:; frame-src 'self' file:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'"><title>Nova Agent · 独立管理汇报</title><style>/* 两套离线文档共用的 Harness / VitePress 风格；变量值对齐本地 VitePress 默认主题。 */
+:root {
+  color-scheme: light;
+  --vp-c-bg: #fff;
+  --vp-c-bg-alt: #f6f6f7;
+  --vp-c-bg-elv: #fff;
+  --vp-c-bg-soft: #f6f6f7;
+  --vp-c-text-1: #3c3c43;
+  --vp-c-text-2: #67676c;
+  --vp-c-text-3: #929295;
+  --vp-c-divider: #e2e2e3;
+  --vp-c-brand-1: #3451b2;
+  --vp-c-brand-2: #3a5ccc;
+  --vp-c-brand-3: #5672cd;
+  --vp-c-brand-soft: rgba(100,108,255,.14);
+  --bg: var(--vp-c-bg);
+  --paper: var(--vp-c-bg-elv);
+  --ink: var(--vp-c-text-1);
+  --muted: var(--vp-c-text-2);
+  --line: var(--vp-c-divider);
+  --accent: var(--vp-c-brand-1);
+  --soft: var(--vp-c-bg-soft);
+  --side: 272px;
+  --header: 64px;
+  --font: 'Chinese Quotes',-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --vp-c-bg: #1b1b1f;
+  --vp-c-bg-alt: #161618;
+  --vp-c-bg-elv: #202127;
+  --vp-c-bg-soft: #202127;
+  --vp-c-text-1: #dfdfd6;
+  --vp-c-text-2: #98989f;
+  --vp-c-text-3: #6a6a71;
+  --vp-c-divider: #2e2e32;
+  --vp-c-brand-1: #a8b1ff;
+  --vp-c-brand-2: #5c73e7;
+  --vp-c-brand-3: #3e63dd;
+  --vp-c-brand-soft: rgba(100,108,255,.16);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.75 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; transition: color .18s; }
+button,input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+button,a,input { -webkit-tap-highlight-color: transparent; }
+button:focus-visible,a:focus-visible,input:focus-visible,main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: fixed; top: -100px; left: 16px; z-index: 100; background: var(--bg); padding: 8px 16px; }
+.skip:focus { top: 8px; }
+.topbar { position: fixed; inset: 0 0 auto; height: var(--header); z-index: 30; display: flex; gap: 30px; align-items: center; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.site-brand { display: inline-flex; flex: none; align-items: center; gap: 10px; color: var(--ink); line-height: 1; }
+.wordmark { font-size: 23px; font-weight: 760; letter-spacing: -.8px; }
+.release-tag { font-size: 11px; line-height: 20px; padding: 0 8px; border: 1px solid var(--vp-c-brand-soft); color: var(--accent); border-radius: 999px; }
+.search-open { height: 38px; min-width: 152px; padding: 0 10px; display: flex; align-items: center; gap: 8px; background: var(--soft); border: 1px solid transparent; border-radius: 8px; color: var(--muted); font-size: 13px; transition: border-color .2s; }
+.search-open:hover { border-color: var(--accent); }
+.search-open svg { width: 16px; height: 16px; }
+kbd { font: 11px/21px var(--font); padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; white-space: nowrap; }
+.search-open kbd { margin-left: 8px; }
+.book-nav { display: flex; align-items: center; height: 100%; margin-left: auto; gap: 26px; }
+.book-nav a { height: 100%; display: inline-flex; align-items: center; position: relative; font-size: 14px; font-weight: 500; color: var(--ink); }
+.book-nav a:hover,.book-nav a.active { color: var(--accent); }
+.book-nav a.active:after { content: ''; position: absolute; height: 2px; inset: auto 0 0; background: var(--accent); }
+.top-actions { display: flex; gap: 16px; align-items: center; border-left: 1px solid var(--line); padding-left: 22px; }
+.top-actions button { border: none; background: none; padding: 0; }
+#theme-button { width: 40px; height: 22px; border-radius: 11px; border: 1px solid var(--line); background: var(--soft); position: relative; }
+.theme-thumb { position: absolute; top: 2px; left: 2px; height: 16px; width: 16px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); box-shadow: 0 1px 2px #0002; transition: transform .2s; }
+.theme-thumb span { line-height: 0; }
+.theme-thumb svg { display: block; width: 12px; height: 12px; }
+.moon { display: none; }
+[data-theme=dark] .theme-thumb { transform: translateX(18px); }
+[data-theme=dark] .sun { display: none; }
+[data-theme=dark] .moon { display: block; }
+#print-button { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+#print-button svg { width: 17px; height: 17px; }
+.sidebar { position: fixed; inset: var(--header) auto 0 0; width: var(--side); padding: 28px 28px 24px 32px; background: var(--vp-c-bg-alt); overflow-y: auto; z-index: 20; display: flex; flex-direction: column; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.nav-caption { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 650; padding: 0 0 18px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.nav-caption span { font-size: 11px; color: var(--muted); font-weight: 400; }
+.nav-link { display: flex; align-items: center; gap: 10px; padding: 6px 0; margin: 2px 0; color: var(--muted); font-size: 14px; line-height: 24px; }
+.nav-link:hover { color: var(--ink); }
+.nav-link.active { color: var(--accent); font-weight: 600; }
+.nav-group-title { font-size: 12px; font-weight: 650; color: var(--ink); margin: 22px 0 8px; }
+.nav-group-title:first-child { margin-top: 6px; }
+.nav-number { font-size: 10px; width: 15px; color: var(--vp-c-text-3); font-variant-numeric: tabular-nums; }
+.sidebar-foot { margin-top: auto; padding-top: 24px; color: var(--muted); font-size: 11px; }
+.sidebar-foot small { display: block; margin-top: 8px; color: var(--vp-c-text-3); font-size: 11px; }
+.status-dot { display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+.mobile-nav { display: none; }
+.sidebar-scrim { display: none; }
+.main-shell { margin-left: var(--side); padding-top: var(--header); }
+.read-layout { display: grid; grid-template-columns: minmax(0,768px) 192px; max-width: 1152px; gap: 48px; padding: 44px 48px 64px; margin: 0 auto; }
+main { min-width: 0; }
+.article { animation: enter .18s ease-out; }
+.article-meta { display: flex; flex-wrap: wrap; gap: 16px; color: var(--vp-c-text-3); font-size: 11px; margin-bottom: 20px; }
+.article-meta span:first-child { color: var(--muted); font-weight: 600; }
+.prose { overflow-wrap: anywhere; }
+.prose>h1 { font: 650 32px/1.4 var(--font); letter-spacing: -.5px; margin: 0 0 24px; color: var(--ink); }
+.prose h2 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.4px; border-top: 1px solid var(--line); padding-top: 24px; margin: 48px 0 16px; }
+.prose h3 { font-size: 20px; font-weight: 600; line-height: 28px; margin: 32px 0 16px; }
+.prose p { line-height: 28px; margin: 16px 0; }
+.prose a { font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.prose a:hover { color: var(--vp-c-brand-2); }
+.prose ul,.prose ol { padding-left: 22px; margin: 16px 0; }
+.prose li { margin: 6px 0; }
+.prose strong { font-weight: 600; }
+.prose blockquote { border-left: 2px solid var(--line); padding: 0 0 0 16px; color: var(--muted); margin: 16px 0; }
+.prose blockquote p { margin: 0; font-size: 15px; }
+.prose img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 24px 0; }
+.table-scroll { overflow-x: auto; margin: 24px 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 24px; }
+.prose th,.prose td { min-width: 100px; border: 1px solid var(--line); padding: 8px 14px; text-align: left; vertical-align: top; }
+.prose th { font-weight: 600; background: var(--soft); }
+.prose tr:nth-child(2n) { background: var(--vp-c-bg-alt); }
+.prose code { border-radius: 4px; padding: 3px 6px; background: var(--soft); color: var(--accent); font: .875em/1.7 'SFMono-Regular',Consolas,'Liberation Mono',monospace; }
+.code-wrap { position: relative; margin: 16px 0; }
+.prose pre { margin: 0; padding: 24px; overflow-x: auto; border-radius: 8px; background: var(--vp-c-bg-alt); color: var(--ink); tab-size: 2; font-size: 13px; line-height: 1.8; }
+.prose pre code { padding: 0; background: none; color: inherit; white-space: pre; overflow-wrap: normal; }
+.copy-button { position: absolute; top: 8px; right: 8px; font-size: 11px; padding: 3px 8px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); background: var(--bg); opacity: 0; transition: opacity .16s; }
+.code-wrap:hover .copy-button,.copy-button:focus-visible { opacity: 1; }
+.toc { position: sticky; top: 108px; align-self: start; border-left: 1px solid var(--line); padding-left: 16px; max-height: calc(100vh - 140px); overflow-y: auto; font-size: 13px; }
+.toc-label { font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+.toc a { display: block; color: var(--muted); font-size: 12px; line-height: 1.65; padding: 5px 0; }
+.toc a:hover,.toc a.active { color: var(--accent); }
+.toc-note { color: var(--vp-c-text-3); font-size: 11px; line-height: 1.9; margin-top: 24px; }
+.article-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; margin-top: 48px; font-size: 12px; color: var(--muted); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px; }
+.pager a { border: 1px solid var(--line); padding: 13px 16px; border-radius: 8px; font-size: 13px; transition: border-color .18s; }
+.pager a:hover { border-color: var(--accent); }
+.pager a:last-child { text-align: right; }
+.site-footer { border-top: 1px solid var(--line); padding: 24px 32px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+/* 首页采用 VitePress 的 Hero + Feature 布局，阅读章保留左右目录。 */
+body[data-home=true] .sidebar,body[data-home=true] .toc { display: none; }
+body[data-home=true] .main-shell { margin-left: 0; }
+body[data-home=true] .read-layout { display: block; max-width: 1280px; padding: 0 64px 64px; }
+body[data-home=true] .article-meta { display: none; }
+body[data-home=true] .prose { max-width: 860px; margin: 64px auto 0; }
+.hero { padding: 72px 0 48px; max-width: 900px; }
+.eyebrow { color: var(--accent); font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: -1.3px; }
+.hero h1 { font: 700 52px/1.2 var(--font); letter-spacing: -1.3px; margin: 8px 0 20px; }
+.hero h1 em { font-style: normal; color: var(--ink); }
+.hero p { font-size: 21px; line-height: 34px; color: var(--muted); margin: 16px 0; max-width: 680px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.primary,.quiet { display: inline-flex; align-items: center; gap: 12px; border: 1px solid transparent; border-radius: 24px; padding: 10px 21px; font-size: 14px; font-weight: 600; line-height: 24px; transition: background .18s; }
+.primary { background: var(--vp-c-brand-3); color: #fff; }
+.primary:hover { background: var(--vp-c-brand-2); }
+.quiet { background: var(--soft); color: var(--ink); }
+.quiet:hover { border-color: var(--line); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 12px; margin-top: 24px; }
+.hero-meta span:before { content: '·'; margin-right: 6px; }
+.hero-symbol { display: none; }
+.chapter-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.chapter-card { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid transparent; border-radius: 12px; background: var(--soft); color: var(--ink); transition: border-color .18s,transform .18s; }
+.chapter-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-index { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font: 12px/1.6 Consolas,monospace; color: var(--accent); }
+.card-index small { font: 10px/1.5 var(--font); color: var(--muted); letter-spacing: .4px; }
+.chapter-card strong { font-size: 16px; font-weight: 600; line-height: 24px; }
+.chapter-card p { font-size: 14px; line-height: 24px; margin: 8px 0 20px; color: var(--muted); }
+.card-footer { display: flex; justify-content: space-between; margin-top: auto; font-size: 12px; color: var(--accent); }
+dialog { color: var(--ink); padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); width: min(720px,calc(100vw - 32px)); max-height: 80vh; box-shadow: 0 12px 60px #0004; }
+dialog::backdrop { background: #0009; }
+.search-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+.search-heading button { border: 1px solid var(--line); border-radius: 4px; background: var(--soft); font-size: 11px; padding: 2px 6px; }
+#search-input { width: 100%; border: 2px solid var(--accent); border-radius: 7px; color: var(--ink); background: var(--bg); padding: 12px 14px; font-size: 16px; }
+#search-results { margin-top: 16px; }
+#search-results a { display: block; padding: 14px; border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; color: var(--ink); }
+#search-results a:hover { border-color: var(--accent); }
+#search-results strong { font-size: 15px; }
+#search-results p { font-size: 12px; color: var(--muted); line-height: 1.8; margin: 6px 0 0; }
+.search-hint { font-size: 13px; color: var(--muted); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); border-radius: 8px; padding: 10px 20px; font-size: 13px; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .18s; }
+.toast.visible { opacity: 1; }
+body[data-standalone=true] .main-shell { margin-left: 0; }
+body[data-standalone=true] .book-nav:empty { display: none; }
+body[data-standalone=true] .top-actions { margin-left: auto; }
+body[data-standalone=true] .read-layout { display: block; max-width: 960px; }
+@keyframes enter { from { opacity: .6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media(min-width:1600px) { :root { --side: 288px; } .read-layout { padding-top: 48px; } }
+@media(max-width:1279px) { .read-layout { grid-template-columns: minmax(0,1fr); max-width: 900px; padding: 40px 48px; } .toc { display: none; } }
+@media(max-width:959px) {
+  .topbar { padding: 0 24px; gap: 18px; }
+  .search-open { min-width: 0; }
+  .search-open kbd { display: none; }
+  .book-nav { gap: 18px; }
+  .top-actions { gap: 14px; padding-left: 16px; }
+  .sidebar { transform: translateX(-100%); transition: transform .2s; top: 108px; box-shadow: 8px 0 24px #0001; }
+  .sidebar.open { transform: none; }
+  body[data-menu-open=true] { overflow: hidden; }
+  body[data-menu-open=true] .sidebar-scrim { display: block; position: fixed; inset: 108px 0 0; border: 0; background: #0006; z-index: 19; }
+  .main-shell { margin-left: 0; padding-top: 108px; }
+  .mobile-nav { display: flex; position: fixed; inset: 64px 0 auto; height: 44px; align-items: center; justify-content: space-between; gap: 16px; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0 24px; z-index: 25; }
+  .menu-button { display: flex; align-items: center; gap: 6px; border: none; background: none; font-size: 12px; padding: 4px 0; }
+  .menu-button svg { width: 16px; height: 16px; }
+  .breadcrumb { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body[data-home=true] .mobile-nav { display: none; }
+  body[data-home=true] .sidebar.open { display: flex; }
+  body[data-home=true] .main-shell { padding-top: 64px; }
+  body[data-home=true] .read-layout { padding: 0 40px 48px; }
+  .hero { padding-top: 56px; }
+  .eyebrow,.hero h1 { font-size: 44px; }
+  .chapter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:639px) {
+  .topbar { gap: 12px; padding: 0 20px; }
+  .wordmark { font-size: 21px; }
+  .release-tag { display: none; }
+  .search-open { padding: 6px; margin-left: auto; background: none; }
+  .search-open span,.search-open kbd { display: none; }
+  .search-open svg { width: 19px; height: 19px; }
+  .book-nav { margin-left: 0; gap: 12px; }
+  .book-nav a { font-size: 11px; }
+  .top-actions { gap: 0; padding-left: 12px; }
+  #print-button { display: none; }
+  .read-layout { padding: 28px 24px 48px; }
+  .mobile-nav { padding: 0 24px; }
+  body[data-home=true] .read-layout { padding: 0 24px 40px; }
+  .hero { padding: 40px 0 32px; }
+  .eyebrow,.hero h1 { font-size: 33px; letter-spacing: -.8px; }
+  .hero p { font-size: 17px; line-height: 28px; }
+  .hero p br { display: none; }
+  .hero-actions { margin-top: 24px; }
+  .primary,.quiet { padding: 8px 16px; font-size: 12px; }
+  .hero-meta { gap: 10px; font-size: 11px; }
+  .chapter-grid { grid-template-columns: 1fr; gap: 12px; }
+  .chapter-card { padding: 20px; }
+  .prose>h1 { font-size: 28px; }
+  .prose h2 { font-size: 22px; }
+  .article-bottom { flex-direction: column; }
+  .pager { grid-template-columns: 1fr; }
+  .copy-button { opacity: 1; }
+  .site-footer { text-align: center; gap: 4px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation: none !important; transition: none !important; } }
+@media(max-width:380px) {
+  .topbar { padding: 0 16px; gap: 8px; }
+  .book-nav { gap: 8px; }
+  .book-nav a { font-size: 10px; }
+  .search-open { padding: 4px; }
+  .top-actions { padding-left: 8px; }
+}
+@media print {
+  body { background: #fff; color: #111; font-size: 11pt; }
+  .topbar,.mobile-nav,.sidebar,.sidebar-scrim,.toc,.hero,.chapter-grid,.site-footer,.pager,.article-bottom,.copy-button,dialog,.toast { display: none !important; }
+  .main-shell { margin: 0 !important; padding: 0 !important; }
+  .read-layout,body[data-home=true] .read-layout { display: block; padding: 0; max-width: none; }
+  body[data-home=true] .prose { margin: 0; max-width: none; }
+  .article { animation: none; }
+  .prose a { color: #111; }
+  .prose pre,.prose pre code { white-space: pre-wrap; color: #111; }
+  .prose pre { background: #eee; }
+  .table-scroll { overflow: visible; }
+  .prose table { font-size: 9pt; }
+  .prose h2 { break-after: avoid; }
+  .prose tr { break-inside: avoid; }
+}
+</style></head><body data-default-page="start" data-home="false" data-book="nova" data-standalone="true"><a class="skip" href="#reading">跳至内容</a><header class="topbar"><a class="site-brand" href="#reading"><span class="wordmark">Nova</span><span class="release-tag">知识库</span></a><nav class="book-nav" aria-label="知识库分区"></nav><div class="top-actions"><button id="theme-button" aria-label="切换明暗模式" aria-pressed="false"><span class="theme-thumb"><span class="sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A9 9 0 0 1 11 3.5 9 9 0 1 0 20.5 13Z"/></svg></span></span></button><button id="print-button" aria-label="打印当前章节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4V9h16v9h-2M6 14h12v7H6z"/></svg><span>打印</span></button></div></header><div class="main-shell"><div class="read-layout"><main id="reading" tabindex="-1"><div class="prose"><h1 id="leader--0">Nova 企业 Agent 平台｜领导汇报版</h1>
+<blockquote>
+<p>把分散的企业工具、知识和工作经验，转化为可分发、可组合、可验证的岗位工作能力。</p>
+</blockquote>
+<h2 id="leader--1">一句话定位</h2>
+<p><strong>Nova Hub 提供企业能力中心，Nova Agent 提供桌面工作台，DeepSeek Harness 提供官方 Agent 执行基座。</strong> 我们重点建设的是企业接入和使用体验，不重复研发模型和 Agent 核心。</p>
+<h2 id="leader--2">1. 为什么值得做</h2>
+<table>
+<thead>
+<tr>
+<th>原有问题</th>
+<th>平台方式</th>
+<th>管理价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具和经验分散，靠人传授</td>
+<td>GitLab/npm 资源统一目录</td>
+<td>组织知识有入口、有版本</td>
+</tr>
+<tr>
+<td>每人重复配置同一工具</td>
+<td>集中适配、个人填账号</td>
+<td>减少重复接入与新人上手成本</td>
+</tr>
+<tr>
+<td>AI 缺少公司实际上下文</td>
+<td>内网 Jira、Wiki、接口、代码等 MCP</td>
+<td>用业务事实辅助研发与交付</td>
+</tr>
+<tr>
+<td>岗位提示词和能力靠个人拼</td>
+<td>共享角色、个人组合</td>
+<td>复用岗位方法，保持灵活性</td>
+</tr>
+<tr>
+<td>复杂任务职责混杂</td>
+<td>官方多 Agent 分工与任务协作</td>
+<td>明确交付与人工验收责任</td>
+</tr>
+</tbody>
+</table>
+<h2 id="leader--3">2. 一个业务场景说明全部价值</h2>
+<p>员工打开项目→选择“前端工程师”→平台准备已定义的规范 Skill、接口与需求工具→员工使用自己的账号→Agent 读取需求和接口、完成实现并输出验证结果。跨岗位任务可启动前端、后端、测试成员协作；成果仍需测试和业务负责人验收。</p>
+<p>这不是“聊天自动变研发”，而是把上下文获取、工作方法和工具接入放进可操作流程。</p>
+<h2 id="leader--4">3. 已建设的主体能力</h2>
+<ul>
+<li>企业目录：来源同步、搜索、README、版本与运行声明。</li>
+<li>桌面闭环：下载校验、安装启停、个人参数、运行状态与历史。</li>
+<li>岗位使用：角色解析、自由组合、职责注入、成员计划与团队协作。</li>
+<li>能力扩展：Skill、MCP、原生 Plugin / Bundle 适配与受控发布入口。</li>
+<li>内网产品化：部署注入、可信源、离线主题与品牌、可规划安装交付。</li>
+</ul>
+<p>“代码存在”不等于目标内网全部通过。账号权限、真实依赖、插件兼容、安装包签名和升级回退仍要按验收表验证。</p>
+<h2 id="leader--5">4. 为什么不直接装官方/社区桌面，再写几个插件</h2>
+<p>这两种路线并不对立。Nova Agent 已尽量把企业主要能力放在官方插件机制上；源码产品承载品牌、部署默认值、打包与必要应用集成。优势是交付一致性和企业体验可控，代价是持续跟踪上游接口与打包变化。</p>
+<p>若未来官方产品已支持全部企业注入点，可以把企业能力更多收敛为独立插件与 Bundle，减少源码差异。我们不以维持 fork 为目的，也不承诺升级只需覆盖文件。</p>
+<h2 id="leader--6">5. “官方不是已经有 Preset，为什么还设计角色？”</h2>
+<p><strong>Preset 已能定义 Agent 的工具、提示词和 Skill 组合，我们不应声称官方没有这类能力。</strong> 企业角色层的价值在于把公司 Hub 资源、精确版本、岗位共享配方、个人配置与组合体验组织起来，供非平台开发者使用。</p>
+<p>Preset 是可复用的官方执行机制，Role 是企业面向岗位的管理和使用层。若只有少量固定工具，直接用 Preset 就足够；我们面向的是能力持续增长、集中分发、多人使用与岗位复用。未来两者应映射并收敛，不维护两套相互矛盾的工具和人设配置。角色不替代真正的安全权限，岗位配方与官方执行应保持一致。</p>
+<h2 id="leader--7">6. 怎么证明提效，而不是只展示界面</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>如何采集</th>
+<th>禁止的说法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次可用耗时</td>
+<td>从安装到完成首个真实只读调用</td>
+<td>未测量就宣称提效 50%</td>
+</tr>
+<tr>
+<td>重复配置成本</td>
+<td>相同岗位多人配置耗时对比</td>
+<td>能力多就等于效率高</td>
+</tr>
+<tr>
+<td>任务周期</td>
+<td>同类需求的实现与验证时间</td>
+<td>只统计生成代码时间</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>测试通过、返工与人工验收</td>
+<td>模型回答成功就是业务成功</td>
+</tr>
+<tr>
+<td>复用</td>
+<td>角色与能力在真实项目的使用</td>
+<td>下载次数就是有效使用</td>
+</tr>
+</tbody>
+</table>
+<p>当前没有完成上述全部指标的自动采集，应先制定口径、试点记录再汇报结果。</p>
+<h2 id="leader--8">7. 风险与下一步投入</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正式版接口变化</td>
+<td>小范围升级分支、兼容矩阵、真实回归和数据备份</td>
+</tr>
+<tr>
+<td>多人共用数据/账号</td>
+<td>个人目录、最小权限；补企业身份和租户隔离</td>
+</tr>
+<tr>
+<td>旧 Claude 插件不兼容</td>
+<td>拆内容复用，原生适配，不伪装 Runtime</td>
+</tr>
+<tr>
+<td>内网依赖不完整</td>
+<td>固定制品与依赖清单，干净机器验收</td>
+</tr>
+<tr>
+<td>团队任务难配置</td>
+<td>改善表单和任务依赖编辑，保留可审计结果</td>
+</tr>
+</tbody>
+</table>
+<p>建议按“真实岗位场景验证→可靠性与安全补齐→组织推广”安排资源，不再堆未经验证的功能。当前来源同步锁、完整身份隔离与第三方外置适配等缺口应在目标环境验收，不回避也不包装成已完成。</p>
+<h2 id="leader--9">8. 可以直接口述的汇报稿</h2>
+<p>我们基于官方 Harness 建设了 Nova 企业 Agent 平台。Hub 统一维护公司的技能、工具和插件，员工通过 Nova Agent 桌面按岗位选择能力，用自己的业务账号在项目中工作。它解决的是工具接入分散、配置重复、经验难复用、AI 缺少内网上下文的问题。我们复用官方执行与团队机制，企业侧重点做目录、配置、角色和交付体验。下一步用真实场景衡量效率和质量，同时补齐身份隔离、可靠性、内网依赖和升级验收，而不是只追求功能数量。</p>
+</div></main></div><footer class="site-footer"><span>Nova Agent · 独立管理汇报资料</span><span>本地阅读 · 无外部加载</span></footer></div><script type="application/json" id="wiki-data">[]</script><script>/** 两套离线文档共用交互；只存外观偏好，不请求网络或执行正文命令。 */
+(() => {
+  const themeButton = document.getElementById('theme-button');
+  /** @param {string} theme 明暗主题。 @returns {void} 同步颜色与可访问开关状态。 */
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+    themeButton.setAttribute('aria-label', theme === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+  }
+  try { const saved = localStorage.getItem('nova-docs-theme'); applyTheme(saved === 'dark' ? 'dark' : 'light'); }
+  catch (_error) { applyTheme('light'); /* file:// 存储受限仍可正常切换外观。 */ }
+  themeButton.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try { localStorage.setItem('nova-docs-theme', theme); } catch (_error) { /* 不依赖持久化。 */ }
+  });
+  document.getElementById('print-button').addEventListener('click', () => window.print());
+  for (const table of document.querySelectorAll('.prose table')) { const wrapper = document.createElement('div'); wrapper.className = 'table-scroll'; table.before(wrapper); wrapper.append(table); }
+  if (document.body.dataset.standalone === 'true') return;
+  const docs = JSON.parse(document.getElementById('wiki-data').textContent);
+  const dialog = document.getElementById('search-dialog');
+  const input = document.getElementById('search-input');
+  const results = document.getElementById('search-results');
+  let active = 'start';
+  let toastTimer;
+
+  /** @param {string} text 提示文本。 @returns {void} 显示短暂的可访问状态提示。 */
+  function toast(text) {
+    const element = document.getElementById('toast');
+    element.textContent = text;
+    element.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => element.classList.remove('visible'), 2200);
+  }
+
+  /** @returns {void} 选择已知章节，不用 URL 内容拼接 HTML。 */
+  function route() {
+    const requested = location.hash.slice(1) || document.body.dataset.defaultPage || 'start';
+    const pageId = requested.split('--')[0];
+    const doc = docs.find((item) => item.id === pageId) ?? docs.find((item) => item.aliases?.includes(pageId)) ?? docs.find((item) => item.id === document.body.dataset.defaultPage) ?? docs[0];
+    const changed = active !== doc.id;
+    active = doc.id;
+    document.body.dataset.home = String(doc.id === 'start' || doc.landing === true);
+    for (const article of document.querySelectorAll('[data-article]')) article.hidden = article.dataset.article !== doc.id;
+    for (const link of document.querySelectorAll('[data-page]')) {
+      const selected = link.dataset.page === doc.id;
+      link.classList.toggle('active', selected);
+      if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+    }
+    document.getElementById('breadcrumb').textContent = doc.title;
+    const siteTitle = document.body.dataset.book === 'combined' ? 'Nova 统一学习中心' : document.body.dataset.book === 'nova' ? 'Nova Agent' : 'Vibe Coding';
+    document.title = `${doc.title} · ${siteTitle}`;
+    for (const link of document.querySelectorAll('[data-section]')) {
+      const selected = link.dataset.section === doc.group;
+      link.classList.toggle('active', selected);
+      if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+    }
+    const toc = document.getElementById('toc-links');
+    toc.replaceChildren();
+    for (const heading of doc.headings.filter((item) => item.level === 2)) {
+      const link = document.createElement('a');
+      link.href = `#${heading.anchor}`;
+      link.textContent = heading.title;
+      toc.append(link);
+    }
+    document.getElementById('sidebar').classList.remove('open');
+    document.body.dataset.menuOpen = 'false';
+    document.getElementById('menu-button').setAttribute('aria-expanded', 'false');
+    const headingId = requested.replace(pageId, doc.id);
+    if (requested.includes('--') && document.getElementById(headingId)) document.getElementById(headingId).scrollIntoView();
+    else if (changed) window.scrollTo(0, 0);
+  }
+
+  /** @returns {void} 用文本节点创建搜索结果，不把输入当 HTML。 */
+  function search() {
+    const query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) {
+      const hint = document.createElement('p'); hint.className = 'search-hint'; hint.textContent = '输入产品、能力或问题关键词，搜索全部章节正文。'; results.append(hint); return;
+    }
+    const terms = query.split(/\s+/);
+    const matches = docs.map((doc) => ({ doc, score: terms.reduce((total, term) => total + (doc.title.toLowerCase().includes(term) ? 8 : 0) + (doc.text.toLowerCase().includes(term) ? 1 : 0), 0) })).filter(({ doc }) => terms.every((term) => `${doc.title} ${doc.text}`.toLowerCase().includes(term))).sort((a, b) => b.score - a.score);
+    for (const { doc } of matches) {
+      const link = document.createElement('a'); link.href = `#${doc.id}`;
+      const title = document.createElement('strong'); title.textContent = doc.title;
+      const snippet = document.createElement('p');
+      const position = doc.text.toLowerCase().indexOf(terms[0]);
+      snippet.textContent = position >= 0 ? `…${doc.text.slice(Math.max(0, position - 28), position + 115).replace(/\s+/g, ' ')}…` : doc.description;
+      link.append(title, snippet); link.addEventListener('click', () => dialog.close()); results.append(link);
+    }
+    if (!matches.length) { const hint = document.createElement('p'); hint.className = 'search-hint'; hint.textContent = '没有找到匹配内容，请换一个关键词。'; results.append(hint); }
+  }
+
+  /** @returns {void} 打开原生模态搜索，浏览器负责焦点约束与 Escape。 */
+  function openSearch() { if (!dialog.open) dialog.showModal(); input.focus(); search(); }
+  document.getElementById('search-open').addEventListener('click', openSearch);
+  document.getElementById('search-close').addEventListener('click', () => dialog.close());
+  input.addEventListener('input', search);
+  document.addEventListener('keydown', (event) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); } });
+  document.getElementById('menu-button').addEventListener('click', (event) => {
+    const open = document.getElementById('sidebar').classList.toggle('open'); event.currentTarget.setAttribute('aria-expanded', String(open));
+    document.body.dataset.menuOpen = String(open);
+  });
+  const scrim = document.createElement('button');
+  scrim.id = 'sidebar-scrim';
+  scrim.className = 'sidebar-scrim';
+  scrim.tabIndex = -1;
+  scrim.setAttribute('aria-label', '关闭章节导航');
+  document.querySelector('.main-shell').before(scrim);
+  scrim.addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.body.dataset.menuOpen = 'false';
+    document.getElementById('menu-button').setAttribute('aria-expanded', 'false');
+    document.getElementById('menu-button').focus();
+  });
+  window.addEventListener('resize', () => {
+    if (innerWidth < 960) return;
+    document.getElementById('sidebar').classList.remove('open');
+    document.body.dataset.menuOpen = 'false';
+    document.getElementById('menu-button').setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || dialog.open) return;
+    const sidebar = document.getElementById('sidebar');
+    if (!sidebar.classList.contains('open')) return;
+    sidebar.classList.remove('open');
+    document.body.dataset.menuOpen = 'false';
+    document.getElementById('menu-button').setAttribute('aria-expanded', 'false');
+    document.getElementById('menu-button').focus();
+  });
+  for (const pre of document.querySelectorAll('.prose pre')) {
+    const wrapper = document.createElement('div'); wrapper.className = 'code-wrap'; pre.before(wrapper); wrapper.append(pre);
+    const button = document.createElement('button'); button.className = 'copy-button'; button.textContent = '复制'; button.setAttribute('aria-label', '复制代码');
+    button.addEventListener('click', async () => {
+      const value = pre.textContent;
+      try { if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable'); await navigator.clipboard.writeText(value); toast('已复制代码'); }
+      catch (_error) { const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents(pre); selection?.removeAllRanges(); selection?.addRange(range); toast('请按 Ctrl/Cmd+C 复制已选中的代码'); }
+    }); wrapper.append(button);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script></body></html>

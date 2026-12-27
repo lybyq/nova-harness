@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "bin": {
-    "nova": "./dist/main.js"
+    "harness": "./dist/main.js"
   },
   "main": "./dist/main.js",
   "files": [

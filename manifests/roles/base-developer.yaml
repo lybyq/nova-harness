@@ -5,18 +5,16 @@ metadata:
     id: base-developer,
     displayName: 基础研发,
     description: 所有研发角色的公共策略层,
-    version: 1.0.0,
+    version: 1.1.0,
   }
 extends: []
-runtime: { default: claude-code }
-capabilities: { required: [], recommended: [], optional: [], denied: [] }
-permissions:
-  - { id: file-read, effect: allow, action: file.read, resource: '*', enforced: false }
-  - {
-      id: destructive-shell,
-      effect: requireApproval,
-      action: shell.execute,
-      resource: destructive,
-      enforced: true,
-    }
-defaults: { mappingStatus: pending }
+runtime: { default: deepseek-harness }
+# ID 对应默认 npm 同步规则；内网有自定义 metadata.id 时使用角色迁移脚本显式替换。
+capabilities:
+  required: [{ id: memory, reason: 项目记忆与工作记录 }]
+  recommended: [{ id: markitdown, reason: 文档读取与转换 }]
+  optional: []
+  denied: []
+# 不设置 Hub 发布审批；终端、文件与写操作仍受官方原生权限及服务端 ACL 约束。
+permissions: []
+defaults: { capabilityMapping: npm-default-ids }

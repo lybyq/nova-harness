@@ -19,7 +19,7 @@ const server = createServer((request, response) => {
     json(response, 500, { error: error instanceof Error ? error.message : 'mock failure' });
   });
 });
-server.listen(port, '0.0.0.0', () => process.stdout.write(`Nova mock listening on ${port}\n`));
+server.listen(port, process.env.NOVA_MOCK_HOST ?? '0.0.0.0', () => process.stdout.write(`Harness mock listening on ${port}\n`));
 for (const signal of ['SIGINT', 'SIGTERM'] as const)
   process.once(signal, () => server.close(() => void rm(root, { recursive: true, force: true })));
 
@@ -69,7 +69,7 @@ async function gitProjectRoute(
     ]);
   if (suffix === '/repository/commits') return json(response, 200, [{ id: commit(id) }]);
   if (suffix === '/members/all')
-    return json(response, 200, [{ name: 'Nova Maintainer', username: 'nova-maintainer' }]);
+    return json(response, 200, [{ name: 'Harness Maintainer', username: 'nova-maintainer' }]);
   if (suffix === '/repository/archive.tar.gz')
     return binary(response, id === 202 ? fixtures.pluginArchive : fixtures.skillArchive);
   const file = /\/repository\/files\/(.+)$/.exec(suffix)?.[1];
@@ -109,7 +109,10 @@ function npmPackument() {
   return {
     name: '@nova-cbb/mock-mcp',
     description: 'Deterministic MCP fixture',
-    maintainers: [{ name: 'Nova Maintainer' }],
+    readme:
+      '# Mock MCP\n\n这是 npm 私有源返回的 README 文档。\n\n## 使用说明\n\n- 运行只读 MCP Server。\n- 参数使用 harness configure mock-mcp，凭据使用 harness secret set；桌面图形化配置在 Provider 接入后提供。\n\n```sh\nharness add mock-mcp\n```\n',
+    readmeFilename: 'README.md',
+    maintainers: [{ name: 'Harness Maintainer' }],
     'dist-tags': { latest: '1.0.0' },
     versions: {
       '1.0.0': {

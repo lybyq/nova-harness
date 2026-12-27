@@ -11,7 +11,7 @@ import type { Capability, CatalogPage } from '../types';
 const route = useRoute();
 const router = useRouter();
 const { request } = useHubApi();
-const filters = reactive({ q: '', type: '', status: '', tag: '' });
+const filters = reactive({ q: '', type: '', tag: '' });
 const page = shallowRef(1);
 const pageSize = shallowRef(24);
 const total = shallowRef(0);
@@ -20,10 +20,7 @@ const loading = shallowRef(false);
 const sortMode = shallowRef<'recommended' | 'updated'>('recommended');
 
 const typeCounts = computed(() => countBy(rows.value, (item) => item.type));
-const statusCounts = computed(() => countBy(rows.value, (item) => item.status));
-const featuredRows = computed(() =>
-  rows.value.filter((item) => item.status === 'active').slice(0, 4),
-);
+const featuredRows = computed(() => rows.value.slice(0, 4));
 const popularTags = computed(() => {
   const tags = rows.value.flatMap((item) => [...(item.categories ?? []), ...(item.tags ?? [])]);
   return Object.entries(countValues(tags))
@@ -38,13 +35,13 @@ const sortedRows = computed(() => {
     );
   }
   return [...rows.value].sort((left, right) => {
-    const statusDelta = Number(right.status === 'active') - Number(left.status === 'active');
-    return statusDelta || left.displayName.localeCompare(right.displayName, 'zh-CN');
+    const versionDelta =
+      Number(right.versions.some((version) => version.recommended)) -
+      Number(left.versions.some((version) => version.recommended));
+    return versionDelta || left.displayName.localeCompare(right.displayName, 'zh-CN');
   });
 });
-const hasFilters = computed(() =>
-  Boolean(filters.q || filters.type || filters.status || filters.tag),
-);
+const hasFilters = computed(() => Boolean(filters.q || filters.type || filters.tag));
 
 /** 读取目录分页，并把所有筛选条件显式转换为 Hub API 查询参数。 */
 async function load(reset = false): Promise<void> {
@@ -57,7 +54,6 @@ async function load(reset = false): Promise<void> {
     });
     if (filters.q) query.set('q', filters.q);
     if (filters.type) query.set('type', filters.type);
-    if (filters.status) query.set('status', filters.status);
     if (filters.tag) query.set('tag', filters.tag);
     const result = await request<CatalogPage>(`/catalog?${query}`);
     rows.value = result.data;
@@ -76,7 +72,6 @@ async function applyFilters(): Promise<void> {
   const query = {
     ...(filters.q ? { q: filters.q.trim() } : {}),
     ...(filters.type ? { type: filters.type } : {}),
-    ...(filters.status ? { status: filters.status } : {}),
     ...(filters.tag ? { tag: filters.tag } : {}),
   };
   const unchanged = JSON.stringify(query) === JSON.stringify(route.query);
@@ -123,7 +118,6 @@ watch(
   (query) => {
     filters.q = typeof query.q === 'string' ? query.q : '';
     filters.type = typeof query.type === 'string' ? query.type : '';
-    filters.status = typeof query.status === 'string' ? query.status : '';
     filters.tag = typeof query.tag === 'string' ? query.tag : '';
     void load(true);
   },
@@ -136,11 +130,11 @@ watch(
     <section class="marketplace-hero">
       <div class="marketplace-hero__orbit marketplace-hero__orbit--one"><Connection /></div>
       <div class="marketplace-hero__orbit marketplace-hero__orbit--two"><MagicStick /></div>
-      <div class="marketplace-hero__orbit marketplace-hero__orbit--three">N</div>
+      <div class="marketplace-hero__orbit marketplace-hero__orbit--three">H</div>
       <div class="marketplace-hero__content">
-        <span class="marketplace-hot"><MagicStick /> 内网能力，统一发现与治理 <ArrowRight /></span>
+        <span class="marketplace-hot"><MagicStick /> 内网能力，发布即可发现 <ArrowRight /></span>
         <h1>释放你的 Agent 潜能</h1>
-        <p>发现经过组织治理的 Skills、MCP、Plugins 与 Agents</p>
+        <p>搜索内网 Skills、MCP、Plugins 与 Agents，发布同步后直接安装</p>
         <form class="marketplace-search" role="search" @submit.prevent="applyFilters">
           <el-input
             v-model="filters.q"
@@ -158,21 +152,16 @@ watch(
     </section>
 
     <div class="marketplace-content">
-      <CatalogFilters
-        v-model="filters"
-        :type-counts="typeCounts"
-        :status-counts="statusCounts"
-        @search="applyFilters"
-      />
+      <CatalogFilters v-model="filters" :type-counts="typeCounts" @search="applyFilters" />
 
       <main class="marketplace-results">
         <section v-if="!hasFilters && featuredRows.length" class="featured-market-section">
           <div class="market-section-heading">
             <div>
-              <span>CURATED</span>
-              <h2>精选能力</h2>
+              <span>DISCOVER</span>
+              <h2>发现能力</h2>
             </div>
-            <p>管理员审核通过、适合优先采用的组织能力</p>
+            <p>来自 GitLab 与 npm 的组织能力，发布同步后即可使用</p>
           </div>
           <CapabilityList :rows="featuredRows" :loading="loading" @select="openCapability" />
         </section>
@@ -231,7 +220,7 @@ watch(
 
     <section class="marketplace-cta">
       <div>
-        <span>NOVA CREATOR</span>
+        <span>HARNESS CREATOR</span>
         <h2>把团队经验沉淀成可复用能力</h2>
         <p>通过 GitLab 或 npm 发布，Hub 同步后即可在整个组织中发现和安装。</p>
       </div>

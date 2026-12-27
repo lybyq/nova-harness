@@ -1,0 +1,15 @@
+{
+  "id": "frontend-qa-team",
+  "name": "前端交付与测试团队",
+  "kind": "team",
+  "instructions": "先确认需求和接口，按各自角色认领 ready 任务，提交实际验证证据。",
+  "roles": ["frontend", "qa"],
+  "members": [
+    { "role": "frontend", "maxTokens": 4096, "maxSteps": 20, "worktree": true },
+    { "role": "qa", "maxTokens": 4096, "maxSteps": 12, "worktree": true }
+  ],
+  "tasks": [
+    { "id": "page", "subject": "实现页面", "description": "完成需求页面并提供自测结果", "member": "frontend", "dependsOn": [], "writeScopes": ["apps/web"] },
+    { "id": "verify", "subject": "验证页面", "description": "检查前端交付结果并记录未验证项", "member": "qa", "dependsOn": ["page"], "writeScopes": ["tests"] }
+  ]
+}

@@ -14,3 +14,6 @@ apps/hub-api/prisma/dev.db
 /nova-harness.7z
 /nova-harness-docker-images-*.tgz
 .tmp-*/
+/runtime/
+/.playwright-mcp/
+/.offline/

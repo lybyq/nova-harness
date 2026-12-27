@@ -1,8 +1,12 @@
 # Nova Desktop × DeepSeek Harness 详细实施方案
 
 > 文档状态：实施基线  
+> 当前落地交接（2026-10-11）：桌面实现与逐项内网验收见 `super-harness/docs/nova-intranet-acceptance.zh.md`；Hub 侧操作入口见 [桌面内网交接](desktop-intranet-handoff.md)。本地可验证功能已实施，真实账号、发布权限和签名／离线安装仍须按清单验收，不能由外网结果替代。
+> Hub 发布规则修订（2026-10-11）：GitLab/npm 发布同步后直接入目录，无能力审批和目录状态；旧部署与数据库的迁移按 [免审批发布与配置说明](hub-direct-publication.md) 执行。本文中工具运行审批仅指原生工具执行权限，不属于 Hub 发布流程。
+> 桌面路线修订（2026-10-07）：直接在官方 DeepSeek Harness 源码 Fork 中复用并扩展原生 Desktop，不另建生产桌面壳。现有 Hub 仓库保留，内网 MCP 保留原实现；优先参见 [源码二次开发与内网 MCP 接入决策](nova-desktop-source-fork-and-intranet-mcp-integration.md)。
 > 编写日期：2026-09-19  
 > 上游选型复核：2026-10-05  
+> 仓库与开放扩展补充：2026-10-07，参见第 27 节和配套蓝图
 > Nova 仓库：`E:\ai\nova-harness`  
 > DeepSeek Harness 源码：`E:\ai\deepseek-harness`  
 > 当前本地 DeepSeek Harness 基线：`0.1.6-alpha.2` / `ddefc45fbc7f8e46dd73185e68295696d1297887`  
@@ -40,7 +44,7 @@
 - 企业部署仍可运行 Nova Hub API，作为 Desktop 背后的能力目录、角色、策略和制品服务。
 - 无 Hub 环境通过签名 Catalog Snapshot 和本地缓存提供离线能力。
 
-企业级 AI Hub、统一权限、组织角色、制品审核和集中审计必须有服务端控制面；“只交付桌面端”不等于把所有企业服务强行塞进 Electron。
+企业级 AI Hub、统一权限、组织角色、制品校验和集中审计使用服务端控制面；能力发布不要求人工审核，“只交付桌面端”不等于把所有企业服务强行塞进 Electron。
 
 ## 2. 已确认的源码事实
 
@@ -1109,7 +1113,7 @@ OIDC 用户 Token
 
 stdio MCP 仅允许：
 
-- 已审核 npm 包。
+- 已发布且完整性校验通过的 npm 包。
 - 精确版本和 SHA-256。
 - 固定 executable + args 数组。
 - 明确环境变量白名单。
@@ -1132,7 +1136,7 @@ stdio MCP 仅允许：
 分两类：
 
 1. Nova 系统插件：随 Desktop 发布，由 Nova Bundle 挂载。
-2. 企业 Extension：由管理员审核后安装到 Desktop Profile。
+2. 企业 Extension：发布同步后即可发现，安装时校验固定版本、来源和兼容性，再加载到 Desktop Profile，不要求管理员审核。
 
 普通用户添加到 Role 的 Extension 只是改变 Preset 可见性，不直接执行 `pnpm install`。缺少对应包时，先生成安装计划并完成制品安装，再发布新 RoleLock。
 
@@ -2360,7 +2364,7 @@ Source Sync
 → 固定 Commit SHA / npm Exact Version
 → Hub Materialize Artifact
 → 计算 Archive SHA-256 / npm SRI
-→ 管理员审核并发布 Catalog Version
+→ 来源同步成功后直接发布 Catalog Version，无人工审批
 → AI Hub 搜索只返回 published 版本
 → Install Plan 锁定 ArtifactCoordinate + Catalog Checksum
 → Desktop 按 digest 下载
@@ -2378,7 +2382,7 @@ GitLab/npm
 → Desktop GET /api/v2/artifacts/<digest>
 ```
 
-这样每个用户下载的是同一份已经审核的字节，不会出现同步时看到一个版本、安装时远端制品已经变化的问题。
+这样每个用户下载的是同一份已校验摘要的字节，不会出现同步时看到一个版本、安装时远端制品已经变化的问题。
 
 #### 当前实现必须修正的精准性缺口
 
@@ -3454,21 +3458,21 @@ Manifest schema version
 
 建议按以下独立提交推进：
 
-1. `chore(desktop): pin nova upstream baseline`
-2. `feat(desktop): isolate nova home and product identity`
-3. `feat(bundle): add nova desktop bundle`
-4. `feat(ui): add nova brand slots`
+1. `chore(desktop): pin harness upstream baseline`
+2. `feat(desktop): isolate harness home and product identity`
+3. `feat(bundle): add harness desktop bundle`
+4. `feat(ui): add harness brand slots`
 5. `feat(contracts): add role lock and dsh bindings`
 6. `feat(role): compile role locks to agent presets`
 7. `feat(ui): add role selection`
 8. `feat(hub): add desktop hub sdk and cache`
-9. `feat(skill): add nova hub skill provider`
+9. `feat(skill): add harness hub skill provider`
 10. `feat(ui): add ai hub panel`
 11. `feat(mcp): add credential-backed mcp binding`
 12. `feat(policy): enforce tool permissions`
 13. `feat(audit): add encrypted audit spool`
 14. `feat(artifact): delegate profile installs to dsh plugin manager`
-15. `build(desktop): package and sign nova runtime`
+15. `build(desktop): package and sign harness runtime`
 
 每个提交应能独立通过相关构建和测试，避免把品牌、Runtime、Hub、权限和发布一次性混成一个不可审查的大改动。
 
@@ -3775,3 +3779,18 @@ Nova 1.0 默认不引入：
 ### 26.12 最终一句话决策
 
 > **以官方 DeepSeek Harness `0.2.0-rc.2` 作为当前待验收 Runtime 候选，不基于社区 Desktop 做长期 Fork；Nova 自己实现并持有桌面发行层和企业层，同时系统性吸收社区版已经验证过的升级、回滚、插件兼容和工作台能力。**
+
+## 27. 仓库建设、社区功能接入与开放扩展入口
+
+2026-10-07 补充：[Nova Desktop 仓库、社区能力与开放扩展实施蓝图](nova-desktop-repository-and-extension-blueprint.md)。涉及开发目录、社区组件接入和作者入口的细节，以该蓝图为准；本方案保留已有 RoleLock、配置、制品与权限细节供实现参考。
+
+- 产品开发集中在 `E:\ai\nova-harness`，新增 `apps/nova-desktop` 和平铺 `packages/dsh-nova-*`；现有 workspace 只匹配 `packages/*`，不要直接创建未被发现的嵌套包。
+- `E:\ai\deepseek-harness` 保留官方完整源码。先验证官方发布包/SDK；桌面接线不足时使用受控源码构建，Nova 产品包仍在主仓库开发。
+- 社区功能按标准插件、Nova Bridge 和 Desktop 原生模块三种方式吸收。任务看板、Git Graph、Skill 浏览、用量、会话归档可优先；用户想要的其他能力作为可选组件评估。
+- UI/Host 插件在 Profile 层管理，Agent 工具和 Skill/MCP 在 Role/Session 层管理。切角色不会卸载全局工作台 UI。
+- 统一配置入口为“AI Hub → 已安装 → 能力 → 配置”，项目连接、角色 Binding Slot 和凭据页共享同一配置契约。无配置直接可用；必填凭据缺失时必须先完成配置。
+- 新增作者 SDK、四类模板、开发者模式、本地隔离 Profile 和制品发布入口；所有名称和命令属于待实现设计。
+- 现有 Claude Plugin 识别、字段列表配置、角色 ID 合并不能直接当作完整 DSH V2 实现，必须补齐格式识别、版本交集、有效权限和 Binding 生命周期。
+- 任意同进程 Node Host Plugin 不受 SDK 本身隔离。首期审核宿主插件；不受信任扩展需要进程/系统隔离或远程 MCP。
+
+该蓝图将“社区功能也要、插件入口开放、配置可视化、角色自由组合”纳入同一产品开发线，同时明确每一层的所有权和实际实现顺序。

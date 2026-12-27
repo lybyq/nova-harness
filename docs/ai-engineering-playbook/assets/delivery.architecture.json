@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": { "title": "AI 工程化交付体系 · 让每次变更有证据", "locale": "zh-CN", "quality_profile": "showcase", "viewBox": [1240, 760] },
+  "components": [
+    { "id": "issue", "type": "external", "label": "01 任务与风险", "sublabel": "负责人 · 目标 · 当前事实", "pos": [55, 100], "size": [245, 88] },
+    { "id": "spec", "type": "backend", "label": "02 规格与契约", "sublabel": "验收 · 非目标 · 迁移回退", "pos": [490, 100], "size": [245, 88] },
+    { "id": "workspace", "type": "backend", "label": "03 隔离工作单元", "sublabel": "分支 · worktree · 最小权限", "pos": [925, 100], "size": [245, 88] },
+    { "id": "review", "type": "external", "label": "06 独立评审", "sublabel": "维护者 · 业务验收 · 安全", "pos": [55, 350], "size": [245, 88] },
+    { "id": "ci", "type": "security", "label": "05 受信自动验证", "sublabel": "质量检查 · 合并结果 · 制品", "pos": [490, 350], "size": [245, 88] },
+    { "id": "code", "type": "backend", "label": "04 小步实现", "sublabel": "特征测试 · Red / Green · 重构", "pos": [925, 350], "size": [245, 88] },
+    { "id": "release", "type": "cloud", "label": "07 受控发布", "sublabel": "灰度 · 开关 · 迁移窗口", "pos": [55, 595], "size": [245, 88] },
+    { "id": "observe", "type": "database", "label": "08 线上证据", "sublabel": "业务结果 · 质量 · 成本", "pos": [490, 595], "size": [245, 88] },
+    { "id": "learn", "type": "backend", "label": "09 修正体系", "sublabel": "失败进测试 · 更新规格与规则", "pos": [925, 595], "size": [245, 88] }
+  ],
+  "connections": [
+    { "id": "intake", "from": "issue", "to": "spec", "label": "明确成功条件" },
+    { "id": "scope", "from": "spec", "to": "workspace", "label": "约束任务范围" },
+    { "id": "implement", "from": "workspace", "to": "code", "label": "准备后执行", "fromSide": "bottom", "toSide": "top", "labelAt": [1048, 202] },
+    { "id": "verify", "from": "code", "to": "ci", "label": "提交可验证变更" },
+    { "id": "inspect", "from": "ci", "to": "review", "label": "通过检查再评审" },
+    { "id": "ship", "from": "review", "to": "release", "label": "人工负责发布", "fromSide": "bottom", "toSide": "top", "labelAt": [178, 452] },
+    { "id": "measure", "from": "release", "to": "observe", "label": "持续观察" },
+    { "id": "improve", "from": "observe", "to": "learn", "label": "按事实改进" }
+  ]
+}

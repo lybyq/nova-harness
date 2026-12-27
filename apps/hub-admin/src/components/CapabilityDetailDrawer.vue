@@ -3,6 +3,7 @@ import { computed, shallowRef } from 'vue';
 import type { Capability } from '../types';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { useHubApi } from '../composables/useHubApi';
+import CapabilityReadme from './CapabilityReadme.vue';
 const props = defineProps<{ modelValue: boolean; capability: Capability | undefined }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
 const open = computed({
@@ -41,7 +42,6 @@ function editMetadata(): void {
     {
       displayName: props.capability.displayName,
       description: props.capability.description,
-      status: props.capability.status,
       riskLevel: props.capability.riskLevel,
     },
     null,
@@ -109,14 +109,11 @@ async function saveCompatibility(): Promise<void> {
           </dd>
         </div>
         <div>
-          <dt>状态</dt>
-          <dd>{{ capability.status }}</dd>
-        </div>
-        <div>
           <dt>风险等级</dt>
           <dd>{{ capability.riskLevel }}</dd>
         </div>
       </dl>
+      <CapabilityReadme :key="capability.id" :capability-id="capability.id" />
       <h3>可用版本</h3>
       <el-table :data="capability.versions" size="small"
         ><el-table-column prop="version" label="版本" /><el-table-column label="推荐" width="90"

@@ -1,4 +1,4 @@
-import { access, mkdir, readFile } from 'node:fs/promises';
+import { access, mkdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import {
@@ -6,8 +6,8 @@ import {
   type DeploymentProfile,
   type StateIdentity,
 } from '@nova-cbb/harness-contracts';
-import { FileStateStore } from '@nova-cbb/harness-installer';
-import { ClaudeCodeRuntimeAdapter } from '@nova-cbb/runtime-claude-code';
+import { FileStateStore, resolveMcpCommand } from '@nova-cbb/harness-installer';
+import { runtimeAdapter } from '../runtime/resource-manifest.js';
 import { GitLabSource } from '@nova-cbb/source-gitlab';
 import { NpmSource } from '@nova-cbb/source-npm';
 import type { EnvironmentSecrets } from '../config/environment-secrets.js';
@@ -149,7 +149,13 @@ export async function doctorAll(
       }
       const protocol =
         capability?.type === 'mcp'
-          ? await probeMcpProtocol(installed.storePath, protocolEnvironment, 12_000)
+          ? await probeMcpProtocol(
+              installed.storePath,
+              protocolEnvironment,
+              12_000,
+              capability?.versions.find((entry) => entry.version === installed.version)
+                ?.runtimeBindings[identity.runtimeId]?.configuration.bin,
+            )
           : {
               status: (await exists(manifest)) ? ('healthy' as const) : ('degraded' as const),
               message: (await exists(manifest))
@@ -218,7 +224,7 @@ export async function doctorAll(
     ...(identity.projectId ? { projectDirectory: identity.projectId } : {}),
     isolatedRoot: resolve(store.layout.runtime, 'claude-code', 'isolated'),
   };
-  const runtime = await new ClaudeCodeRuntimeAdapter().doctor(runtimeContext);
+  const runtime = await runtimeAdapter(identity.runtimeId).doctor(runtimeContext);
   for (const item of runtime.checks)
     checks.push({
       layer: item.id === 'binary' ? 'process' : 'runtime',
@@ -254,16 +260,12 @@ async function probeMcpProtocol(
   storePath: string,
   configuration: Record<string, unknown>,
   timeoutMs: number,
+  binName?: unknown,
 ): Promise<{ status: 'healthy' | 'degraded' | 'unavailable'; message: string }> {
   let child: ReturnType<typeof spawn> | undefined;
   try {
-    const pkg = JSON.parse(await readFile(resolve(storePath, 'package.json'), 'utf8')) as {
-      bin?: string | Record<string, string>;
-    };
-    const entry =
-      typeof pkg.bin === 'string' ? pkg.bin : pkg.bin ? Object.values(pkg.bin)[0] : undefined;
-    if (!entry) return { status: 'unavailable', message: 'package.json 未声明 MCP 可执行入口' };
-    child = spawn(process.execPath, [resolve(storePath, entry)], {
+    const command = await resolveMcpCommand(storePath, binName);
+    child = spawn(command.executable, command.arguments, {
       cwd: storePath,
       windowsHide: true,
       shell: false,

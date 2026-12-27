@@ -6,9 +6,9 @@ import {
   type DeploymentProfile,
   type StateIdentity,
 } from '@nova-cbb/harness-contracts';
-import { FileStateStore } from '@nova-cbb/harness-installer';
+import { FileStateStore, ProcessLock } from '@nova-cbb/harness-installer';
 import { checksumOf, HarnessError } from '@nova-cbb/harness-shared';
-import { ClaudeCodeRuntimeAdapter } from '@nova-cbb/runtime-claude-code';
+import { runtimeAdapter } from '../runtime/resource-manifest.js';
 import { parse, stringify } from 'yaml';
 import { createLocalPlan, revisionDetails, revisionHistory } from './local-state.js';
 
@@ -127,10 +127,14 @@ export async function verifyCache() {
           continue;
         }
         try {
+          // 多 Skill 的入口位于子目录，但完整性标记属于整个版本归档。
+          const segments = relative(store.layout.store, resolve(item.storePath)).split(sep);
+          if (segments.length < 3 || segments.includes('..')) throw new Error('非法 Store 引用');
+          const versionRoot = resolve(store.layout.store, ...segments.slice(0, 3));
           const marker = JSON.parse(
-            await readFile(resolve(item.storePath, '.nova-store.json'), 'utf8'),
+            await readFile(resolve(versionRoot, '.nova-store.json'), 'utf8'),
           ) as { checksum?: string };
-          const checksum = await directoryChecksum(item.storePath);
+          const checksum = await directoryChecksum(versionRoot);
           if (!marker.checksum || marker.checksum !== checksum)
             failures.push({ path: item.storePath, reason: 'checksum-mismatch' });
         } catch {
@@ -146,51 +150,69 @@ export async function verifyCache() {
 
 /** 清理可再生的 HTTP/Manifest 缓存和临时目录，不删除版本化 Store。 */
 export async function cleanCache() {
-  const layout = new FileStateStore().layout;
-  for (const target of [layout.cache, layout.temp]) {
-    assertInside(layout.root, target);
-    await rm(target, { recursive: true, force: true });
-    await mkdir(target, { recursive: true });
+  const store = new FileStateStore();
+  await store.initialize();
+  const layout = store.layout;
+  const lock = new ProcessLock(layout.lock);
+  await lock.acquire();
+  try {
+    for (const target of [layout.cache, layout.temp]) {
+      assertInside(layout.root, target);
+      await rm(target, { recursive: true, force: true });
+      await mkdir(target, { recursive: true });
+    }
+    return { cleaned: [layout.cache, layout.temp] };
+  } finally {
+    await lock.release();
   }
-  return { cleaned: [layout.cache, layout.temp] };
 }
 
 /** 删除所有 Actual State 均未引用的 Store 版本目录。 */
 export async function pruneStore() {
   const store = new FileStateStore();
   await store.initialize();
-  const referenced = new Set<string>();
-  for (const stateDir of await subdirectories(store.layout.state)) {
-    try {
-      const value = JSON.parse(await readFile(resolve(stateDir, 'actual.json'), 'utf8')) as {
-        installed?: Array<{ storePath: string }>;
-      };
-      for (const item of value.installed ?? []) referenced.add(resolve(item.storePath));
-    } catch {
-      /* doctor 单独处理 */
-    }
-  }
-  for (const revision of await subdirectories(store.layout.revisions))
-    for (const phase of ['before', 'after']) {
+  const lock = new ProcessLock(store.layout.lock);
+  await lock.acquire();
+  try {
+    const referenced = new Set<string>();
+    for (const stateDir of await subdirectories(store.layout.state)) {
       try {
-        const value = JSON.parse(
-          await readFile(resolve(revision, phase, 'actual.json'), 'utf8'),
-        ) as { installed?: Array<{ storePath: string }> };
+        const value = JSON.parse(await readFile(resolve(stateDir, 'actual.json'), 'utf8')) as {
+          installed?: Array<{ storePath: string }>;
+        };
         for (const item of value.installed ?? []) referenced.add(resolve(item.storePath));
       } catch {
-        /* 缺少阶段快照的失败 Revision 不增加引用；其 Journal 仍由 history 保留。 */
+        /* doctor 单独处理 */
       }
     }
-  const removed: string[] = [];
-  for (const kind of await subdirectories(store.layout.store))
-    for (const capability of await subdirectories(kind))
-      for (const version of await subdirectories(capability))
-        if (!referenced.has(resolve(version))) {
-          assertInside(store.layout.store, version);
-          await rm(version, { recursive: true, force: true });
-          removed.push(version);
+    for (const revision of await subdirectories(store.layout.revisions))
+      for (const phase of ['before', 'after']) {
+        try {
+          const value = JSON.parse(
+            await readFile(resolve(revision, phase, 'actual.json'), 'utf8'),
+          ) as { installed?: Array<{ storePath: string }> };
+          for (const item of value.installed ?? []) referenced.add(resolve(item.storePath));
+        } catch {
+          /* 缺少阶段快照的失败 Revision 不增加引用；其 Journal 仍由 history 保留。 */
         }
-  return { removed };
+      }
+    const removed: string[] = [];
+    for (const kind of await subdirectories(store.layout.store))
+      for (const capability of await subdirectories(kind))
+        for (const version of await subdirectories(capability))
+          if (
+            ![...referenced].some(
+              (path) => path === resolve(version) || path.startsWith(`${resolve(version)}${sep}`),
+            )
+          ) {
+            assertInside(store.layout.store, version);
+            await rm(version, { recursive: true, force: true });
+            removed.push(version);
+          }
+    return { removed };
+  } finally {
+    await lock.release();
+  }
 }
 
 /** 把 Revision 结果转换为本地审计记录。 */
@@ -233,7 +255,7 @@ export async function runtimeOverview(
   identity: StateIdentity,
   mode: 'detect' | 'status' | 'inspect',
 ) {
-  const adapter = new ClaudeCodeRuntimeAdapter();
+  const adapter = runtimeAdapter(identity.runtimeId);
   if (mode === 'detect') return adapter.detect();
   if (mode === 'inspect') return adapter.inspect(runtimeContext(profile, identity));
   return adapter.doctor(runtimeContext(profile, identity));
@@ -253,12 +275,12 @@ export async function exportRuntime(
 /** 生成不依赖 shell 动态查询的静态补全脚本。 */
 export function completion(shell: 'bash' | 'zsh' | 'powershell'): string {
   const commands =
-    'init hub search info versions dependencies compatibility add remove enable disable role project list status inspect plan apply diff doctor update history rollback secret runtime launch exec logs audit export import cache prune completion';
+    'init hub search info versions dependencies compatibility add configure remove delete enable disable role project list status inspect plan apply diff doctor update history rollback secret runtime launch exec logs audit export import cache prune completion';
   if (shell === 'powershell')
-    return `Register-ArgumentCompleter -Native -CommandName nova -ScriptBlock { param($wordToComplete) '${commands}'.Split(' ') | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object { [System.Management.Automation.CompletionResult]::new($_,$_, 'ParameterValue', $_) } }`;
+    return `Register-ArgumentCompleter -Native -CommandName harness -ScriptBlock { param($wordToComplete) '${commands}'.Split(' ') | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object { [System.Management.Automation.CompletionResult]::new($_,$_, 'ParameterValue', $_) } }`;
   if (shell === 'zsh')
-    return `#compdef nova\n_nova() { local -a commands; commands=(${commands}); _describe 'nova command' commands }\ncompdef _nova nova`;
-  return `_nova_completions() { local cmds="${commands}"; COMPREPLY=( $(compgen -W "$cmds" -- "${'$'}{COMP_WORDS[1]}") ); }\ncomplete -F _nova_completions nova`;
+    return `#compdef harness\n_harness() { local -a commands; commands=(${commands}); _describe 'harness command' commands }\ncompdef _harness harness`;
+  return `_harness_completions() { local cmds="${commands}"; COMPREPLY=( $(compgen -W "$cmds" -- "${'$'}{COMP_WORDS[1]}") ); }\ncomplete -F _harness_completions harness`;
 }
 
 function runtimeContext(profile: DeploymentProfile, identity: StateIdentity) {

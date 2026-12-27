@@ -12,16 +12,8 @@ export const capabilityTypeSchema = z.enum([
   'pack',
 ]);
 
-/** 校验安装审批所使用的风险等级。 */
+/** 校验能力的说明性风险等级；不作为发布或安装审批条件。 */
 export const riskLevelSchema = z.enum(['low', 'medium', 'high', 'critical']);
-/** 校验能力在目录中的审核与生命周期状态。 */
-export const reviewStatusSchema = z.enum([
-  'active',
-  'deprecated',
-  'disabled',
-  'experimental',
-  'needs-review',
-]);
 
 /** 校验可展示的维护人元数据；不接受凭证或其他敏感字段。 */
 export const maintainerSchema = z.object({
@@ -95,6 +87,7 @@ export const capabilityVersionSchema = z.object({
       kind: z.enum(['npm-tarball', 'gitlab-archive']),
       url: z.string().url(),
       entryPath: z.string().min(1).optional(),
+      manifestPath: z.string().min(1).optional(),
     })
     .optional(),
   manifestChecksum: z.string().regex(/^[a-f0-9]{64}$/i),
@@ -117,7 +110,6 @@ export const capabilitySchema = z.object({
   tags: z.array(z.string().min(1)).default([]),
   categories: z.array(z.string().min(1)).default([]),
   maintainers: z.array(maintainerSchema).default([]),
-  status: reviewStatusSchema.default('needs-review'),
   riskLevel: riskLevelSchema.default('medium'),
   source: z.object({
     sourceId: identifierSchema,
@@ -129,13 +121,28 @@ export const capabilitySchema = z.object({
   versions: z.array(capabilityVersionSchema).default([]),
   secrets: z.array(secretDefinitionSchema).default([]),
   configuration: z.array(configurationDefinitionSchema).default([]),
-  sourceMetadata: z.record(z.string(), z.unknown()).default({}),
-  adminOverrides: z.record(z.string(), z.unknown()).default({}),
+  sourceMetadata: z.record(z.string(), z.unknown()).default({}).transform(withoutCatalogStatus),
+  adminOverrides: z.record(z.string(), z.unknown()).default({}).transform(withoutCatalogStatus),
 });
+
+/** GitLab manifest 与 npm novaHarness 共享的声明，制品 URL/摘要由来源适配器提供。 */
+export const sourceManifestSchema = capabilitySchema
+  .pick({
+    tags: true,
+    categories: true,
+    riskLevel: true,
+    secrets: true,
+    configuration: true,
+  })
+  .extend({
+    dependencies: z.array(capabilityDependencySchema).default([]),
+    conflicts: z.array(capabilityConflictSchema).default([]),
+    runtimeBindings: z.record(identifierSchema, runtimeBindingSchema).default({}),
+  });
 
 /** 能力类别的静态类型。 */
 export type CapabilityType = z.infer<typeof capabilityTypeSchema>;
-/** 安装审批风险等级的静态类型。 */
+/** 能力说明性风险等级的静态类型。 */
 export type RiskLevel = z.infer<typeof riskLevelSchema>;
 /** 能力依赖声明的静态类型。 */
 export type CapabilityDependency = z.infer<typeof capabilityDependencySchema>;
@@ -145,3 +152,12 @@ export type CapabilityConflict = z.infer<typeof capabilityConflictSchema>;
 export type CapabilityVersion = z.infer<typeof capabilityVersionSchema>;
 /** Hub 目录中统一能力文档的静态类型。 */
 export type Capability = z.infer<typeof capabilitySchema>;
+
+/**
+ * 去除旧版本留下的目录状态，兼容已保存的来源元数据与管理员覆盖。
+ * @param metadata 历史或新提交的元数据。
+ * @returns 不含目录状态的元数据；技术配置字段保持不变。
+ */
+function withoutCatalogStatus(metadata: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(metadata).filter(([key]) => key !== 'status'));
+}

@@ -1,0 +1,59 @@
+apiVersion: harness.nova/v1
+kind: DeploymentProfile
+metadata:
+  id: desktop-intranet
+  displayName: Harness 内网桌面
+  description: 地址、Group、私有源索引及 CA 留给内网部署人员填写；不包含秘密。
+hub:
+  url: https://harness.example.internal/api/v1
+network:
+  noProxy:
+    - .example.internal
+  caFile: E:/harness/deployment/company-ca.pem
+  rejectUnauthorized: true
+downloads:
+  allowedHosts:
+    - gitlab.example.internal
+    - npm.example.internal
+  allowedRedirectHosts: []
+  maxArchiveBytes: 104857600
+  maxExtractedBytes: 524288000
+  maxFiles: 20000
+  allowLifecycleScripts: false
+sources:
+  - id: internal-gitlab
+    displayName: 内网 GitLab 能力库
+    type: gitlab
+    baseUrl: https://gitlab.example.internal
+    authRef: INTERNAL/GITLAB_SYNC_TOKEN
+    rootGroup: agent-assets
+    skillGroupPath: skills
+    pluginGroupPath: plugins
+    recursive: true
+    includeSharedProjects: false
+  - id: internal-npm
+    displayName: 内网 npm MCP
+    type: npm
+    registry: https://npm.example.internal
+    authRef: INTERNAL/NPM_TOKEN
+    adapter: static-index
+    scopes:
+      - '@nova-cbb'
+    seedPackages:
+      - '@nova-cbb/yapi-mcp'
+      - '@nova-cbb/memory-mcp'
+      - '@nova-cbb/nova-ui-plus-mcp'
+      - '@nova-cbb/markitdown-mcp'
+      - '@nova-cbb/jira-mcp'
+      - dbhub
+    # dbhub 是非 scoped 包，必须在私有索引与匹配列表中显式列出。
+    packagePatterns:
+      - '@nova-cbb/*-mcp'
+      - dbhub
+    staticIndexUrl: https://npm.example.internal/-/nova-harness/index.json
+runtime:
+  default: deepseek-harness
+  mode: integrated
+trust:
+  allowedMaintainerTeams:
+    - agent-platform

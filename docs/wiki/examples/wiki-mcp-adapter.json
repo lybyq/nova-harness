@@ -1,0 +1,20 @@
+{
+  "packageName": "@nova-cbb/wiki-mcp",
+  "packageVersion": "1.2.0",
+  "manifest": {
+    "id": "wiki",
+    "displayName": "企业 Wiki",
+    "description": "文档元数据示例，实际 Server 与构建产物由作者提供。",
+    "configuration": [
+      { "key": "WIKI_URL", "required": true, "secret": false, "description": "Wiki 服务根地址", "schema": { "type": "string", "format": "uri" } },
+      { "key": "WIKI_TOKEN", "required": true, "secret": true, "description": "当前用户访问令牌，不填写到源码", "schema": { "type": "string", "minLength": 1 } }
+    ],
+    "runtimeBindings": {
+      "deepseek-harness": {
+        "type": "mcp",
+        "compatibility": ">=0.2.1-alpha.2",
+        "configuration": { "transport": "stdio", "bin": "wiki-mcp", "args": [] }
+      }
+    }
+  }
+}

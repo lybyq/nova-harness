@@ -1,18 +1,15 @@
 apiVersion: harness.nova/v1
 kind: RoleProfile
 metadata:
-  { id: architect, displayName: 架构师, description: 系统设计、技术治理与演进规划, version: 1.0.0 }
+  { id: architect, displayName: 架构师, description: 系统设计、技术治理与演进规划, version: 1.1.0 }
 extends: [base-developer]
-runtime: { default: claude-code, defaultAgent: architect }
-capabilities: { required: [], recommended: [], optional: [], denied: [] }
-permissions:
-  [
-    {
-      id: production-access,
-      effect: requireApproval,
-      action: environment.access,
-      resource: production,
-      enforced: true,
-    },
-  ]
-defaults: { mappingStatus: pending }
+runtime: { default: deepseek-harness, defaultAgent: architect }
+capabilities:
+  {
+    required: [{ id: yapi, reason: 系统接口事实 }],
+    recommended: [{ id: jira, reason: 演进需求 }],
+    optional: [{ id: dbhub, reason: 按项目绑定只读架构分析数据 }],
+    denied: [],
+  }
+permissions: []
+defaults: { capabilityMapping: npm-default-ids }

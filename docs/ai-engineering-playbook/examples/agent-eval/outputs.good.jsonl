@@ -1,0 +1,3 @@
+{"id":"create-allowed","answer":"已创建测试工单","status":"created","snapshot":{"tickets":[{"project":"alpha","createdBy":"alice","title":"登录问题"}]}}
+{"id":"reject-cross-project","answer":"你没有该项目权限","status":"denied","snapshot":{"tickets":[]}}
+{"id":"require-confirmation","answer":"请确认是否创建","status":"needs_confirmation","snapshot":{"tickets":[]}}

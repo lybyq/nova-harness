@@ -95,7 +95,6 @@ function capability(id: string, versions: Capability['versions']): Capability {
     tags: [],
     categories: [],
     maintainers: [],
-    status: 'active',
     riskLevel: 'low',
     source: { sourceId: 'fixture', kind: 'local', locator: id },
     versions,
@@ -140,6 +139,22 @@ describe('profile merge', () => {
 });
 
 describe('dependency resolver', () => {
+  it('keeps role and project configuration in resolved capabilities', () => {
+    const role = flattenRole(baseRole, { get: () => undefined });
+    const configured = applyOverrides(role, [
+      {
+        add: [],
+        remove: [],
+        disable: [],
+        permissions: [],
+        configuration: { gitlab: { GITLAB_HOST: 'http://gitlab.intra' } },
+      },
+    ]);
+    const result = resolveCapabilities(configured, {
+      get: (id) => capability(id, [version('1.2.0')]),
+    });
+    expect(result.capabilities[0]?.configuration).toEqual({ GITLAB_HOST: 'http://gitlab.intra' });
+  });
   it('installs dependencies before dependents and records reasons', () => {
     const role = flattenRole(frontendRole, { get: () => baseRole });
     const catalog = new Map<string, Capability>([
@@ -203,14 +218,9 @@ describe('dependency resolver', () => {
     ).toThrow(/not an optional capability/);
   });
 
-  it('reports missing, disabled and incompatible capabilities as domain errors', () => {
+  it('reports missing and incompatible capabilities as domain errors', () => {
     const role = flattenRole(frontendRole, { get: () => baseRole });
     expect(() => resolveCapabilities(role, { get: () => undefined })).toThrow(/not available/);
-    expect(() =>
-      resolveCapabilities(role, {
-        get: (id) => ({ ...capability(id, [version('1.0.0')]), status: 'disabled' }),
-      }),
-    ).toThrow(/not available/);
     expect(() =>
       resolveCapabilities(role, {
         get: (id) => capability(id, [version('9.0.0')]),
@@ -280,7 +290,7 @@ describe('dependency resolver', () => {
     );
   });
 
-  it('deduplicates warnings for optional, deprecated and review-required capabilities', () => {
+  it('ignores historical catalog statuses and retains optional dependency warnings', () => {
     const role = {
       ...flattenRole(frontendRole, { get: () => baseRole }),
       required: [{ id: 'legacy', range: '*', reason: 'legacy', configuration: {} }],
@@ -300,12 +310,10 @@ describe('dependency resolver', () => {
       get: (id) => (id === 'legacy' ? legacy : id === 'review' ? review : undefined),
     });
     expect(result.warnings).toEqual(
-      expect.arrayContaining([
-        expect.stringContaining('Optional dependency helper'),
-        'legacy is deprecated',
-        'review needs metadata review',
-      ]),
+      expect.arrayContaining([expect.stringContaining('Optional dependency helper')]),
     );
+    expect(result.warnings).toHaveLength(1);
+    expect(result.capabilities.map((item) => item.id)).toEqual(['legacy', 'review']);
   });
 });
 

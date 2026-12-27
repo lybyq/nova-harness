@@ -40,12 +40,12 @@ export class RuntimePreferenceStore {
     }
   }
 
-  /** 原子写入选择；1.0 仅允许已实现的 Claude Code Adapter。 */
+  /** 原子选择资源清单适配器；历史 Claude 适配器仍可显式使用。 */
   async use(
     runtime: string,
     mode?: 'integrated' | 'isolated',
   ): Promise<{ runtime: string; mode?: 'integrated' | 'isolated'; selected: true }> {
-    if (runtime !== 'claude-code')
+    if (runtime !== 'claude-code' && runtime !== 'deepseek-harness')
       throw new HarnessError({ code: 'NOT_FOUND', message: `Runtime ${runtime} 尚未安装适配器` });
     await mkdir(dirname(this.path), { recursive: true });
     const temporary = `${this.path}.${process.pid}.tmp`;

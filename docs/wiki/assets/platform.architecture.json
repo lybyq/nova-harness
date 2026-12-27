@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": { "title": "Nova 企业 Agent 平台 · 两个仓库，一条能力链", "locale": "zh-CN", "quality_profile": "showcase", "viewBox": [1240, 760] },
+  "components": [
+    { "id": "sources", "type": "external", "label": "内网 GitLab / npm", "sublabel": "版本化资源与下载制品", "pos": [55, 105], "size": [245, 86] },
+    { "id": "hub", "type": "backend", "label": "Nova Hub", "sublabel": "同步 · 目录 · 角色解析", "pos": [490, 105], "size": [245, 86] },
+    { "id": "pg", "type": "database", "label": "PostgreSQL", "sublabel": "公共元数据与角色版本", "pos": [925, 105], "size": [245, 86] },
+    { "id": "ui", "type": "frontend", "label": "Desktop · AI Hub", "sublabel": "搜索安装 · 参数表单 · 角色选择", "pos": [55, 350], "size": [245, 86] },
+    { "id": "host", "type": "backend", "label": "本机企业 Host 扩展", "sublabel": "安装协调 · 凭据 · 运行适配", "pos": [490, 350], "size": [245, 86] },
+    { "id": "local", "type": "database", "label": "个人本地存储", "sublabel": "安装记录 · 配置 · 资源目录", "pos": [925, 350], "size": [245, 86] },
+    { "id": "business", "type": "external", "label": "内网业务系统", "sublabel": "Jira · Wiki · YApi · 数据库", "pos": [55, 595], "size": [245, 86] },
+    { "id": "providers", "type": "backend", "label": "官方加载机制", "sublabel": "MCP Client · Skill · Plugin", "pos": [490, 595], "size": [245, 86] },
+    { "id": "agents", "type": "backend", "label": "官方 Agent / Team", "sublabel": "会话执行 · 工具调用 · 成员协作", "pos": [925, 595], "size": [245, 86] }
+  ],
+  "connections": [
+    { "id": "sync", "from": "sources", "to": "hub", "label": "发现并标准化" },
+    { "id": "persist", "from": "hub", "to": "pg", "label": "目录与角色读写" },
+    { "id": "ui-host", "from": "ui", "to": "host", "label": "本机请求" },
+    { "id": "host-hub", "from": "host", "to": "hub", "label": "目录查询 / 解析", "fromSide": "top", "toSide": "bottom" },
+    { "id": "host-local", "from": "host", "to": "local", "label": "本地状态与配置" },
+    { "id": "activate", "from": "host", "to": "providers", "label": "准备并加载", "fromSide": "bottom", "toSide": "top", "labelAt": [613, 450] },
+    { "id": "register", "from": "providers", "to": "agents", "label": "注册可用能力" },
+    { "id": "mcp-business", "from": "providers", "to": "business", "label": "MCP 访问业务" }
+  ]
+}

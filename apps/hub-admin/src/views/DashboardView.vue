@@ -24,9 +24,9 @@ const metrics = computed(() => {
   return [
     { label: '目录能力', value: catalog.value?.total ?? '—', detail: '跨 GitLab 与 npm 聚合' },
     {
-      label: '已审核',
-      value: items.filter((item) => item.status === 'active').length,
-      detail: '可直接进入角色组合',
+      label: '可用版本',
+      value: items.reduce((count, item) => count + item.versions.length, 0),
+      detail: '发布同步后直接进入目录',
     },
     {
       label: '能力类型',
@@ -39,7 +39,6 @@ const metrics = computed(() => {
 
 const featured = computed(() =>
   (catalog.value?.data ?? [])
-    .filter((item) => item.status === 'active')
     .sort((left, right) => Number(hasRecommended(right)) - Number(hasRecommended(left)))
     .slice(0, 6),
 );
@@ -137,7 +136,7 @@ onMounted(load);
         <span class="section-kicker">QUICK START</span>
         <h2>从角色开始，而不是逐个安装。</h2>
         <p>一条命令解析前端角色所需能力、生成 Plan，并安全编译到 Claude Code。</p>
-        <pre><code><span>$</span> nova init --role frontend</code></pre>
+        <pre><code><span>$</span> harness init --role frontend</code></pre>
         <RouterLink to="/roles">查看 7 个内置角色 →</RouterLink>
       </article>
     </section>

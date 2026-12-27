@@ -24,6 +24,12 @@ export interface ResolvedRuntimeCapability {
   storePath: string;
   command?: { executable: string; arguments: string[] };
   environment: Record<string, string>;
+  /** 原始非敏感参数，保留数字、布尔和对象类型供 Provider 使用。 */
+  configuration?: Record<string, unknown>;
+  /** 安装版本面向目标 Runtime 的插件/MCP 声明。 */
+  binding?: Record<string, unknown>;
+  /** 配置字段与凭据引用声明，供 Provider 判断就绪状态和生成配置表单。 */
+  requirements?: { configuration: unknown[]; secrets: unknown[] };
 }
 /** Runtime 编译输入，是 Desired State 与本地 Store 的无关运行时表示。 */
 export interface RuntimeCompileInput {

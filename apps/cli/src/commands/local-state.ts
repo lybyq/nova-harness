@@ -10,6 +10,8 @@ import {
   type DesiredState,
   type ExecutionPlan,
   type StateIdentity,
+  type ProfileOverrides,
+  type ProjectProfile,
 } from '@nova-cbb/harness-contracts';
 import { createExecutionPlan } from '@nova-cbb/harness-core';
 import {
@@ -17,11 +19,12 @@ import {
   ArtifactInstaller,
   FileStateStore,
   ProcessLock,
+  resolveMcpCommand,
   type OperationExecutor,
   type OperationReceipt,
 } from '@nova-cbb/harness-installer';
 import { checksumOf, HarnessError } from '@nova-cbb/harness-shared';
-import { ClaudeCodeRuntimeAdapter } from '@nova-cbb/runtime-claude-code';
+import { runtimeAdapter } from '../runtime/resource-manifest.js';
 import type { DeploymentProfile } from '@nova-cbb/harness-contracts';
 import type { EnvironmentSecrets } from '../config/environment-secrets.js';
 import type { HubClient } from '../hub/hub-client.js';
@@ -130,20 +133,40 @@ export async function localStatus(identity: StateIdentity) {
  * 根据持久化 Desired/Actual 生成并保存防漂移 Plan。
  * @throws 尚未初始化时抛出 CONFIG_INVALID。
  */
-export async function createLocalPlan(identity: StateIdentity): Promise<ExecutionPlan> {
+export async function createLocalPlan(
+  identity: StateIdentity,
+  candidate?: DesiredState,
+  preview = false,
+  hub?: HubClient,
+): Promise<ExecutionPlan> {
   const store = new FileStateStore();
-  const desired = await store.readDesired(identity);
+  const previous = await store.readDesired(identity);
+  const desired = candidate ?? previous;
   if (!desired)
     throw new HarnessError({
       code: 'CONFIG_INVALID',
       message: 'Harness is not initialized for this scope',
-      hint: 'Run nova init first.',
+      hint: 'Run harness init first.',
     });
   const actual = await store.readActual(identity);
   const plan = createExecutionPlan(desired, actual, {
     catalogChecksum: checksumOf(desired.capabilities),
   });
-  await persistPlan(store, identity, plan);
+  if (candidate) {
+    plan.desired = candidate;
+    plan.baseDesiredChecksum = previous?.checksum;
+  }
+  if (hub) {
+    const catalog = new Map<string, Capability>();
+    for (const item of desired.capabilities)
+      catalog.set(
+        item.id,
+        (await new LocalCatalogStore().get(item.id)) ??
+          capabilitySchema.parse(await hub.capability(item.id)),
+      );
+    plan.catalogFingerprint = selectedCatalogFingerprint(desired, catalog);
+  }
+  if (!preview) await persistPlan(store, identity, plan);
   return plan;
 }
 
@@ -167,19 +190,25 @@ async function persistPlan(
  * @param hub 已配置鉴权、缓存和脱敏的 Hub 客户端。
  * @returns 基于新 Desired 生成的预览 Plan。
  */
-export async function setRoleDesired(identity: StateIdentity, roleId: string, hub: HubClient) {
+export async function setRoleDesired(
+  identity: StateIdentity,
+  roleId: string,
+  hub: HubClient,
+  options: { roles?: string[]; overrides?: ProfileOverrides; preview?: boolean } = {},
+) {
   const store = new FileStateStore();
   const current = await store.readDesired(identity);
-  const overrides = current?.overrides ?? {
-    add: [],
-    remove: [],
-    disable: [],
-    configuration: {},
-    permissions: [],
-  };
+  const overrides = options.overrides ??
+    current?.overrides ?? {
+      add: [],
+      remove: [],
+      disable: [],
+      configuration: {},
+      permissions: [],
+    };
   const localIds = new Set((await new LocalCatalogStore().list()).map((item) => item.id));
   const resolved = await hub.resolve<{
-    role: { metadata: { version: string } };
+    role: { metadata: { id: string; version: string } };
     capabilities: DesiredState['capabilities'];
     permissions: DesiredState['permissions'];
     requiredSecrets: string[];
@@ -188,8 +217,9 @@ export async function setRoleDesired(identity: StateIdentity, roleId: string, hu
   }>({
     runtime: identity.runtimeId,
     role: roleId,
+    ...(options.roles ? { roles: options.roles } : {}),
     scope: identity.scope,
-    add: overrides.add.filter((item) => !localIds.has(item.id)).map((item) => item.id),
+    add: overrides.add.filter((item) => !localIds.has(item.id)),
     remove: overrides.remove,
     disable: overrides.disable,
     configuration: overrides.configuration,
@@ -197,7 +227,7 @@ export async function setRoleDesired(identity: StateIdentity, roleId: string, hu
   });
   const desired = desiredStateSchema.parse({
     identity,
-    roleId,
+    roleId: options.roles ? resolved.role.metadata.id : roleId,
     roleVersion: resolved.role.metadata.version,
     capabilities: [
       ...resolved.capabilities,
@@ -207,21 +237,48 @@ export async function setRoleDesired(identity: StateIdentity, roleId: string, hu
     overrides,
     checksum: resolved.checksum,
   });
-  await store.writeDesired(desired);
   const actual = await store.readActual(identity);
   const plan = createExecutionPlan(desired, actual, {
     catalogChecksum: checksumOf(resolved.capabilities),
     requiredSecrets: resolved.requiredSecrets,
     warnings: resolved.warnings,
   });
-  await persistPlan(store, identity, plan);
+  plan.desired = desired;
+  plan.baseDesiredChecksum = current?.checksum;
+  const catalog = new Map<string, Capability>();
+  for (const item of desired.capabilities)
+    catalog.set(
+      item.id,
+      (await new LocalCatalogStore().get(item.id)) ??
+        capabilitySchema.parse(await hub.capability(item.id)),
+    );
+  plan.catalogFingerprint = selectedCatalogFingerprint(desired, catalog);
+  if (!options.preview) await persistPlan(store, identity, plan);
   return plan;
+}
+
+/** 应用项目中全部角色与能力覆盖，不静默忽略组合或版本要求。 */
+export function setProjectDesired(
+  identity: StateIdentity,
+  project: ProjectProfile,
+  hub: HubClient,
+) {
+  if (project.runtime.default !== identity.runtimeId)
+    throw new HarnessError({
+      code: 'COMPATIBILITY_ERROR',
+      message: `项目 Runtime ${project.runtime.default} 与当前 Runtime ${identity.runtimeId} 不一致`,
+    });
+  const roles = project.extends.map((id) => id.replace(/^roles\//, ''));
+  return setRoleDesired(identity, roles[0]!, hub, {
+    roles,
+    overrides: { ...project.capabilities, permissions: [] },
+  });
 }
 
 /**
  * 在进程锁、Revision 和 Runtime 备份保护下应用最近一次 Plan。
  * Secret 仅在 Runtime 编译/启动边界按引用解析，不写入 Desired、Lock 或 Revision。
- * @throws Plan 漂移、完整性失败、未审批来源或运行时写入失败时抛出 HarnessError；
+ * @throws Plan 漂移、完整性失败、不可信本地来源或运行时写入失败时抛出 HarnessError；
  *         ApplyEngine 会逆序撤销已完成操作并将 Revision 标记为 rolled-back。
  */
 export async function applyLocalPlan(
@@ -231,17 +288,21 @@ export async function applyLocalPlan(
   secrets: EnvironmentSecrets,
 ) {
   const store = new FileStateStore();
-  const desired = await store.readDesired(identity);
-  if (!desired)
-    throw new HarnessError({ code: 'CONFIG_INVALID', message: 'Desired state is missing' });
   const plan = executionPlanSchema.parse(
     JSON.parse(
       await readFile(resolve(store.stateDirectory(identity), 'plan.json'), 'utf8'),
     ) as unknown,
   );
+  const previousDesired = await store.readDesired(identity);
+  const desired = plan.desired ?? previousDesired;
+  if (!desired)
+    throw new HarnessError({ code: 'CONFIG_INVALID', message: 'Desired state is missing' });
   let actual = await store.readActual(identity);
   if (plan.desiredChecksum !== desired.checksum || plan.actualChecksum !== checksumOf(actual))
-    throw new HarnessError({ code: 'PLAN_STALE', message: 'Plan is stale; run nova plan again' });
+    throw new HarnessError({
+      code: 'PLAN_STALE',
+      message: 'Plan is stale; run harness plan again',
+    });
   const capabilities = new Map<string, Capability>();
   for (const item of desired.capabilities) {
     const local = await new LocalCatalogStore().get(item.id);
@@ -250,141 +311,190 @@ export async function applyLocalPlan(
       throw new HarnessError({
         code: 'UNTRUSTED_SOURCE',
         message: `${capability.id} 来自本地目录，需要本次会话显式批准`,
-        hint: '重新执行 nova add <path> --type <type> --allow-untrusted --yes。',
+        hint: '重新执行 harness add <path> --type <type> --allow-untrusted --yes。',
       });
-    if (capability.status === 'needs-review' && !profile.trust.allowUnreviewed)
-      throw new HarnessError({
-        code: 'UNTRUSTED_SOURCE',
-        message: `${capability.id} 尚未通过 Hub 审核`,
-        hint: '请让管理员审核，或在受控 Deployment Profile 中显式允许未审核能力。',
-      });
+    // Hub 发布即进入目录；风险说明与历史状态均不触发人工审批。
+    capabilities.set(item.id, capability);
     if (
-      riskAtLeast(capability.riskLevel, profile.trust.requireApprovalAt) &&
-      process.env.NOVA_APPROVE_HIGH_RISK !== 'yes'
+      identity.runtimeId === 'deepseek-harness' &&
+      capability.type === 'plugin' &&
+      item.enabled &&
+      !capability.versions.find((version) => version.version === item.version)?.runtimeBindings[
+        identity.runtimeId
+      ]
     )
       throw new HarnessError({
-        code: 'PERMISSION_DENIED',
-        message: `${capability.id} 风险等级为 ${capability.riskLevel}，需要显式审批`,
-        hint: '检查来源和维护人后使用全局 --yes 再次执行。',
+        code: 'COMPATIBILITY_ERROR',
+        message: `${item.id} 没有 DeepSeek Harness 原生插件绑定，不能直接加载 Claude 插件`,
+        hint: '请发布包含 package.json/dsh 的原生插件版本。',
       });
-    capabilities.set(item.id, capability);
+    const sensitiveKeys = [
+      ...capability.secrets.map((definition) => definition.key),
+      ...capability.configuration
+        .filter((definition) => definition.secret)
+        .map((definition) => definition.key),
+    ];
+    if (sensitiveKeys.some((key) => item.configuration[key] !== undefined))
+      throw new HarnessError({
+        code: 'CONFIG_INVALID',
+        message: `${item.id} 的普通配置包含敏感字段，请改用 harness secret set`,
+      });
   }
   const requiredSecrets = [
     ...new Set(
-      [...capabilities.values()].flatMap((capability) =>
-        capability.secrets.filter((item) => item.required).map((item) => item.key),
-      ),
+      [...capabilities.values()]
+        .filter((capability) =>
+          desired.capabilities.some((item) => item.id === capability.id && item.enabled),
+        )
+        .flatMap((capability) =>
+          capability.secrets.filter((item) => item.required).map((item) => item.key),
+        ),
     ),
   ];
+  if (
+    plan.catalogFingerprint &&
+    plan.catalogFingerprint !== selectedCatalogFingerprint(desired, capabilities)
+  )
+    throw new HarnessError({
+      code: 'PLAN_STALE',
+      message: 'Hub 中的来源或版本声明已改变，请重新执行原命令生成计划',
+    });
   const missingSecrets: string[] = [];
   for (const reference of requiredSecrets)
     if (!(await secrets.has(reference))) missingSecrets.push(reference);
-  for (const reference of missingSecrets) {
+  for (const reference of identity.runtimeId === 'deepseek-harness' ? [] : missingSecrets) {
     if (process.env.NOVA_NON_INTERACTIVE === 'yes')
       throw new HarnessError({
         code: 'AUTH_REQUIRED',
         message: `非交互模式缺少必需 Secret：${missingSecrets.join(', ')}`,
-        hint: `先执行 nova secret set ${reference}`,
+        hint: `先执行 harness secret set ${reference}`,
         details: { missing: missingSecrets },
       });
     const input = await readSecretInput(reference);
     await secrets.set(reference, input.value);
   }
   const installer = new ArtifactInstaller(store.layout, profile, secrets);
-  const runtime = new ClaudeCodeRuntimeAdapter();
+  const runtime = runtimeAdapter(identity.runtimeId);
   const executor: OperationExecutor = {
     async execute(operation): Promise<OperationReceipt> {
       const before = structuredClone(actual);
       let runtimeBackups: Array<{ path: string; backup: string }> = [];
-      if (operation.type === 'install-capability' || operation.type === 'update-capability') {
-        const capability = capabilities.get(operation.capabilityId!);
-        const version = capability?.versions.find((item) => item.version === operation.toVersion);
-        if (!capability || !version)
-          throw new HarnessError({
-            code: 'NOT_FOUND',
-            message: `Capability version was not found: ${operation.target}`,
-          });
-        const receipt = await installer.install(capability, version);
-        actual = {
-          ...actual,
-          installed: [
-            ...actual.installed.filter((item) => item.id !== capability.id),
-            {
-              id: capability.id,
-              version: version.version,
-              enabled: true,
-              sourceId: capability.source.sourceId,
-              ...(receipt.integrity ? { integrity: receipt.integrity } : {}),
-              installedAt: new Date().toISOString(),
-              storePath: receipt.storePath,
-            },
-          ],
-          observedAt: new Date().toISOString(),
-        };
-      } else if (operation.type === 'remove-capability')
-        actual = {
-          ...actual,
-          installed: actual.installed.filter((item) => item.id !== operation.capabilityId),
-          observedAt: new Date().toISOString(),
-        };
-      else if (operation.type === 'enable-capability' || operation.type === 'disable-capability')
-        actual = {
-          ...actual,
-          installed: actual.installed.map((item) =>
-            item.id === operation.capabilityId
-              ? { ...item, enabled: operation.type === 'enable-capability' }
-              : item,
-          ),
-          observedAt: new Date().toISOString(),
-        };
-      else if (operation.type === 'write-runtime-config') {
-        const compiled = await runtime.compile(
-          {
-            roleId: desired.roleId,
-            permissions: desired.permissions,
-            capabilities: await Promise.all(
-              actual.installed.map(async (item) => {
-                const capability = capabilities.get(item.id);
-                const configuredEnvironment = Object.fromEntries(
-                  Object.entries(
-                    desired.capabilities.find((entry) => entry.id === item.id)?.configuration ?? {},
-                  ).filter((entry): entry is [string, string] => typeof entry[1] === 'string'),
-                );
-                const secretEnvironment: Record<string, string> = {};
-                for (const definition of capability?.secrets ?? []) {
-                  const configured = await secrets.has(definition.key);
-                  if (configured) secretEnvironment[definition.key] = `\${${definition.key}}`;
-                  else if (definition.required)
-                    throw new HarnessError({
-                      code: 'AUTH_REQUIRED',
-                      message: `${item.id} 缺少 Secret：${definition.key}`,
-                      hint: `执行 nova secret set ${definition.key}`,
-                    });
-                }
-                return {
-                  id: item.id,
-                  type: capability?.type ?? 'unknown',
-                  enabled: item.enabled,
-                  storePath: item.storePath,
-                  ...(capability?.type === 'mcp'
-                    ? { command: await npmCommand(item.storePath) }
-                    : {}),
-                  environment: { ...configuredEnvironment, ...secretEnvironment },
-                };
-              }),
+      try {
+        if (operation.type === 'install-capability' || operation.type === 'update-capability') {
+          const capability = capabilities.get(operation.capabilityId!);
+          const version = capability?.versions.find((item) => item.version === operation.toVersion);
+          if (!capability || !version)
+            throw new HarnessError({
+              code: 'NOT_FOUND',
+              message: `Capability version was not found: ${operation.target}`,
+            });
+          const receipt = await installer.install(capability, version);
+          actual = {
+            ...actual,
+            installed: [
+              ...actual.installed.filter((item) => item.id !== capability.id),
+              {
+                id: capability.id,
+                version: version.version,
+                enabled:
+                  desired.capabilities.find((item) => item.id === capability.id)?.enabled ?? true,
+                sourceId: capability.source.sourceId,
+                ...(receipt.integrity ? { integrity: receipt.integrity } : {}),
+                installedAt: new Date().toISOString(),
+                storePath: receipt.storePath,
+              },
+            ],
+            observedAt: new Date().toISOString(),
+          };
+        } else if (operation.type === 'remove-capability')
+          actual = {
+            ...actual,
+            installed: actual.installed.filter((item) => item.id !== operation.capabilityId),
+            observedAt: new Date().toISOString(),
+          };
+        else if (operation.type === 'enable-capability' || operation.type === 'disable-capability')
+          actual = {
+            ...actual,
+            installed: actual.installed.map((item) =>
+              item.id === operation.capabilityId
+                ? { ...item, enabled: operation.type === 'enable-capability' }
+                : item,
             ),
-          },
-          runtimeContext(profile, identity),
-        );
-        const inspected = await runtime.inspect(runtimeContext(profile, identity));
-        const applied = await runtime.apply(await runtime.plan(compiled, inspected));
-        runtimeBackups = applied.changedFiles.map((path, index) => ({
-          path,
-          backup: applied.backups[index] ?? '',
-        }));
+            observedAt: new Date().toISOString(),
+          };
+        else if (operation.type === 'write-runtime-config') {
+          const compiled = await runtime.compile(
+            {
+              roleId: desired.roleId,
+              permissions: desired.permissions,
+              capabilities: await Promise.all(
+                actual.installed.map(async (item) => {
+                  const capability = capabilities.get(item.id);
+                  const configuredEnvironment = Object.fromEntries(
+                    Object.entries(
+                      desired.capabilities.find((entry) => entry.id === item.id)?.configuration ??
+                        {},
+                    ).filter((entry): entry is [string, string] => typeof entry[1] === 'string'),
+                  );
+                  const secretEnvironment: Record<string, string> = {};
+                  for (const definition of capability?.secrets ?? []) {
+                    const configured = await secrets.has(definition.key);
+                    if (configured || identity.runtimeId === 'deepseek-harness')
+                      secretEnvironment[definition.key] = `\${${definition.key}}`;
+                    else if (definition.required && item.enabled)
+                      throw new HarnessError({
+                        code: 'AUTH_REQUIRED',
+                        message: `${item.id} 缺少 Secret：${definition.key}`,
+                        hint: `执行 harness secret set ${definition.key}`,
+                      });
+                  }
+                  return {
+                    id: item.id,
+                    type: capability?.type ?? 'unknown',
+                    enabled: item.enabled,
+                    storePath: item.storePath,
+                    requirements: {
+                      configuration: capability?.configuration ?? [],
+                      secrets: capability?.secrets ?? [],
+                    },
+                    configuration:
+                      desired.capabilities.find((entry) => entry.id === item.id)?.configuration ??
+                      {},
+                    binding:
+                      capability?.versions.find((entry) => entry.version === item.version)
+                        ?.runtimeBindings[identity.runtimeId]?.configuration ?? {},
+                    ...(capability?.type === 'mcp'
+                      ? {
+                          command: await npmCommand(
+                            item.storePath,
+                            capability?.versions.find((entry) => entry.version === item.version)
+                              ?.runtimeBindings[identity.runtimeId]?.configuration.bin,
+                          ),
+                        }
+                      : {}),
+                    environment: { ...configuredEnvironment, ...secretEnvironment },
+                  };
+                }),
+              ),
+            },
+            runtimeContext(profile, identity),
+          );
+          const inspected = await runtime.inspect(runtimeContext(profile, identity));
+          const applied = await runtime.apply(await runtime.plan(compiled, inspected));
+          runtimeBackups = applied.changedFiles.map((path, index) => ({
+            path,
+            backup: applied.backups[index] ?? '',
+          }));
+        }
+        await store.writeActual(actual);
+        return { operationId: operation.id, rollbackData: { actual: before, runtimeBackups } };
+      } catch (error) {
+        // 当前步骤尚未返回收据时也要撤销其写入，否则引擎只能回滚之前的步骤。
+        for (const item of runtimeBackups) await restoreRuntimeBackup(item);
+        actual = before;
+        await store.writeActual(before);
+        throw error;
       }
-      await store.writeActual(actual);
-      return { operationId: operation.id, rollbackData: { actual: before, runtimeBackups } };
     },
     async rollback(_operation, receipt) {
       const data = receipt.rollbackData as {
@@ -396,61 +506,81 @@ export async function applyLocalPlan(
       for (const item of data.runtimeBackups ?? []) await restoreRuntimeBackup(item);
     },
   };
-  const result = await new ApplyEngine(store, executor).apply(plan);
-  const runtimeState = await runtime.inspect(runtimeContext(profile, identity));
-  actual = {
-    ...actual,
-    appliedDesiredChecksum: desired.checksum,
-    runtimeConfigurationChecksum: checksumOf(runtimeState.files),
-    managedFiles: runtimeState.files
-      .filter((file) => file.exists && file.content !== undefined)
-      .map((file) => ({ path: file.path, checksum: checksumOf(file.content) })),
-    observedAt: new Date().toISOString(),
-  };
-  await store.writeActual(actual);
-  await store.writeOwnership(identity, {
-    runtime: identity.runtimeId,
-    managed: {
-      userMcpServers:
-        identity.scope === 'user'
-          ? desired.capabilities
-              .filter((item) => catalogType(capabilities, item.id) === 'mcp')
-              .map((item) => item.id)
-          : [],
-      projectMcpServers:
-        identity.scope !== 'user'
-          ? desired.capabilities
-              .filter((item) => catalogType(capabilities, item.id) === 'mcp')
-              .map((item) => item.id)
-          : [],
-      plugins: desired.capabilities
-        .filter((item) => catalogType(capabilities, item.id) === 'plugin')
-        .map((item) => item.id),
-      skills: desired.capabilities
-        .filter((item) => catalogType(capabilities, item.id) === 'skill')
-        .map((item) => item.id),
-      agents: desired.capabilities
-        .filter((item) => catalogType(capabilities, item.id) === 'agent')
-        .map((item) => item.id),
-      settingsPaths: runtimeState.files.filter((file) => file.exists).map((file) => file.path),
-      managedBlocks: ['CLAUDE.md#nova-harness'],
+  let lockPath = '';
+  const result = await new ApplyEngine(store, executor).apply(plan, {
+    async validate() {
+      const latest = await store.readDesired(identity);
+      const observed = await store.readActual(identity);
+      if (
+        plan.actualChecksum !== checksumOf(observed) ||
+        (plan.baseDesiredChecksum ?? plan.desiredChecksum) !== latest?.checksum
+      )
+        throw new HarnessError({
+          code: 'PLAN_STALE',
+          message: '本地状态已变化，请重新执行 harness plan 或原命令',
+        });
+    },
+    async prepare() {
+      await store.writeDesired(desired);
+    },
+    async commit() {
+      const runtimeState = await runtime.inspect(runtimeContext(profile, identity));
+      actual = {
+        ...actual,
+        appliedDesiredChecksum: desired.checksum,
+        runtimeConfigurationChecksum: checksumOf(runtimeState.files),
+        managedFiles: runtimeState.files
+          .filter((file) => file.exists && file.content !== undefined)
+          .map((file) => ({ path: file.path, checksum: checksumOf(file.content) })),
+        observedAt: new Date().toISOString(),
+      };
+      await store.writeActual(actual);
+      await store.writeOwnership(identity, {
+        runtime: identity.runtimeId,
+        managed: {
+          userMcpServers:
+            identity.scope === 'user'
+              ? desired.capabilities
+                  .filter((item) => catalogType(capabilities, item.id) === 'mcp')
+                  .map((item) => item.id)
+              : [],
+          projectMcpServers:
+            identity.scope !== 'user'
+              ? desired.capabilities
+                  .filter((item) => catalogType(capabilities, item.id) === 'mcp')
+                  .map((item) => item.id)
+              : [],
+          plugins: desired.capabilities
+            .filter((item) => catalogType(capabilities, item.id) === 'plugin')
+            .map((item) => item.id),
+          skills: desired.capabilities
+            .filter((item) => catalogType(capabilities, item.id) === 'skill')
+            .map((item) => item.id),
+          agents: desired.capabilities
+            .filter((item) => catalogType(capabilities, item.id) === 'agent')
+            .map((item) => item.id),
+          settingsPaths: runtimeState.files.filter((file) => file.exists).map((file) => file.path),
+          managedBlocks: identity.runtimeId === 'claude-code' ? ['CLAUDE.md#nova-harness'] : [],
+        },
+      });
+      lockPath = await store.writeHarnessLock(
+        identity,
+        createHarnessLock(desired, actual, capabilities),
+      );
     },
   });
-  const lockPath = await store.writeHarnessLock(
-    identity,
-    createHarnessLock(desired, actual, capabilities),
-  );
-  await store.snapshotRevisionState(
-    resolve(store.layout.revisions, result.revisionId),
-    'after',
-    identity,
-  );
-  return { ...result, lockPath };
+  return {
+    ...result,
+    lockPath,
+    activation: identity.runtimeId === 'deepseek-harness' ? 'provider-required' : 'configured',
+    missingSecrets,
+    configure: desired.capabilities.map((item) => `harness configure ${item.id}`),
+  };
 }
 
-/** 对当前 Claude Code 编译产物执行只读 Runtime 专项诊断。 */
+/** 对当前所选 Runtime 的编译产物执行只读诊断。 */
 export async function runtimeDoctor(profile: DeploymentProfile, identity: StateIdentity) {
-  return new ClaudeCodeRuntimeAdapter().doctor(runtimeContext(profile, identity));
+  return runtimeAdapter(identity.runtimeId).doctor(runtimeContext(profile, identity));
 }
 /**
  * 启动 Runtime，并且只把配置实际引用的 Secret 注入子进程环境。
@@ -464,7 +594,7 @@ export async function launchRuntime(
   secrets?: EnvironmentSecrets,
 ) {
   const environment: Record<string, string> = {};
-  const adapter = new ClaudeCodeRuntimeAdapter();
+  const adapter = runtimeAdapter(identity.runtimeId);
   const context = runtimeContext(profile, identity);
   const inspected = await adapter.inspect(context);
   const references = new Set<string>();
@@ -546,21 +676,15 @@ function runtimeContext(profile: DeploymentProfile, identity: StateIdentity) {
     mode: profile.runtime.mode,
     userHome: homedir(),
     ...(identity.projectId ? { projectDirectory: identity.projectId } : {}),
-    isolatedRoot: resolve(new FileStateStore().layout.runtime, 'claude-code', 'isolated'),
+    isolatedRoot: resolve(new FileStateStore().layout.runtime, identity.runtimeId, 'isolated'),
   };
 }
-async function npmCommand(storePath: string): Promise<{ executable: string; arguments: string[] }> {
-  const pkg = JSON.parse(await readFile(resolve(storePath, 'package.json'), 'utf8')) as {
-    bin?: string | Record<string, string>;
-  };
-  const entry =
-    typeof pkg.bin === 'string' ? pkg.bin : pkg.bin ? Object.values(pkg.bin)[0] : undefined;
-  if (!entry)
-    throw new HarnessError({
-      code: 'INTEGRITY_FAILED',
-      message: `No executable entry in ${storePath}`,
-    });
-  return { executable: process.execPath, arguments: [resolve(storePath, entry)] };
+/** 与下载校验共用相同的 bin 选择规则，禁止加载阶段改变入口。 */
+async function npmCommand(
+  storePath: string,
+  binName?: unknown,
+): Promise<{ executable: string; arguments: string[] }> {
+  return resolveMcpCommand(storePath, binName);
 }
 
 /**
@@ -580,15 +704,6 @@ function pathExists(path: string): Promise<boolean> {
     () => true,
     () => false,
   );
-}
-
-/** 比较风险等级是否达到 Deployment 要求的人工审批阈值。 */
-function riskAtLeast(
-  actual: 'low' | 'medium' | 'high' | 'critical',
-  threshold: 'low' | 'medium' | 'high' | 'critical',
-): boolean {
-  const rank = { low: 0, medium: 1, high: 2, critical: 3 } as const;
-  return rank[actual] >= rank[threshold];
 }
 
 /**
@@ -632,4 +747,25 @@ function createHarnessLock(
 
 function catalogType(catalog: Map<string, Capability>, id: string): string | undefined {
   return catalog.get(id)?.type;
+}
+
+/** 仅对选定版本及配置声明签名；新增无关版本不会使当前计划失效。 */
+function selectedCatalogFingerprint(
+  desired: DesiredState,
+  catalog: Map<string, Capability>,
+): string {
+  return checksumOf(
+    [...desired.capabilities]
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .map((item) => {
+        const capability = catalog.get(item.id);
+        return {
+          id: item.id,
+          source: capability?.source,
+          version: capability?.versions.find((entry) => entry.version === item.version),
+          configuration: capability?.configuration,
+          secrets: capability?.secrets,
+        };
+      }),
+  );
 }

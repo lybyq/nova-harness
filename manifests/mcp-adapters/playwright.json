@@ -1,0 +1,61 @@
+{
+  "packageName": "@playwright/mcp",
+  "packageVersion": "0.0.80",
+  "manifest": {
+    "id": "playwright",
+    "displayName": "Playwright 浏览器工具",
+    "description": "固定版本 stdio MCP，独立无头浏览器；浏览器二进制与依赖必须内网预置。不与官方 Session 浏览器 Provider 同时启用。",
+    "configuration": [
+      {
+        "key": "BROWSER_EXECUTABLE_PATH",
+        "required": true,
+        "description": "目标机已安装 Chromium/Edge 的绝对可执行路径。不要依赖启动时从公网下载浏览器。",
+        "schema": { "type": "string", "minLength": 1 }
+      },
+      {
+        "key": "ALLOWED_ORIGINS",
+        "required": true,
+        "description": "允许的内网页面 origin，以英文分号分隔。上游此选项不限制重定向、不是安全边界；最终出站权限仍由防火墙控制。",
+        "schema": { "type": "string", "minLength": 1 }
+      }
+    ],
+    "secrets": [],
+    "runtimeBindings": {
+      "deepseek-harness": {
+        "type": "mcp",
+        "compatibility": ">=0.2.1-alpha.2",
+        "configuration": {
+          "transport": "stdio",
+          "bin": "playwright-mcp",
+          "args": [
+            "--browser",
+            "chromium",
+            "--isolated",
+            "--headless",
+            "--executable-path",
+            "${BROWSER_EXECUTABLE_PATH}",
+            "--allowed-origins",
+            "${ALLOWED_ORIGINS}",
+            "--output-dir",
+            "${INSTANCE_HOME}/browser-output"
+          ],
+          "env": {
+            "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+            "PLAYWRIGHT_MCP_PORT": "",
+            "PLAYWRIGHT_MCP_HOST": "",
+            "PLAYWRIGHT_MCP_SHARED_BROWSER_CONTEXT": "",
+            "PLAYWRIGHT_MCP_CDP_ENDPOINT": "",
+            "PLAYWRIGHT_MCP_EXTENSION": "",
+            "PLAYWRIGHT_MCP_STORAGE_STATE": "",
+            "PLAYWRIGHT_MCP_USER_DATA_DIR": "",
+            "PLAYWRIGHT_MCP_INIT_PAGE": "",
+            "PLAYWRIGHT_MCP_INIT_SCRIPT": "",
+            "PLAYWRIGHT_MCP_CONFIG": "",
+            "PLAYWRIGHT_MCP_SECRETS_FILE": "",
+            "PLAYWRIGHT_MCP_ALLOW_UNRESTRICTED_FILE_ACCESS": ""
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@company/dsh-engineering-suite",
+  "version": "1.0.0",
+  "type": "module",
+  "files": ["cordis.patch.yml", "nova.manifest.yaml", "session-note.js"],
+  "exports": { "./session-note": "./session-note.js" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "peerDependencies": { "@deepseek-ai/dsh": ">=0.2.1-alpha.2" }
+}

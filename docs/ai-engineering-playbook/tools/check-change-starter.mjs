@@ -1,0 +1,43 @@
+/** 校验便携工作流的 YAML、资源、AC/TC 对应关系及未验证初始状态；不是业务验收或宿主调用测试。 */
+import assert from 'node:assert/strict';
+import { readFile, stat } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const starter = resolve(root, 'starter/change-workflow');
+const require = createRequire(resolve(root, '../../package.json'));
+const { parse } = require('yaml');
+const skillRoot = resolve(starter, 'skill/requirement-change-workflow');
+const text = await readFile(resolve(skillRoot, 'SKILL.md'), 'utf8');
+const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+assert.ok(match, 'Skill 必须有 YAML frontmatter');
+const skill = parse(match[1]);
+assert.equal(skill.name, 'requirement-change-workflow');
+assert.ok(typeof skill.description === 'string' && skill.description.length > 0);
+assert.ok(skill.name.length <= 64 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skill.name));
+assert.ok(text.length < 8192, '保持技能正文适合当前宿主读取');
+for (const [, file] of text.matchAll(/\]\(([^)]+)\)/g)) await stat(resolve(skillRoot, file));
+const config = parse(await readFile(resolve(starter, 'openspec-config.example.yaml'), 'utf8'));
+assert.equal(config.schema, 'spec-driven');
+for (const artifact of ['proposal', 'specs', 'design', 'tasks']) assert.ok(Array.isArray(config.rules[artifact]));
+const example = resolve(starter, 'example-change');
+const state = JSON.parse(await readFile(resolve(example, 'status.json'), 'utf8'));
+assert.equal(state.status, 'draft');
+assert.equal(state.revision, 1);
+assert.equal(state.approval.revision, null);
+assert.equal(state.verification.result, 'not_run');
+assert.deepEqual(state.verification.evidence, []);
+const spec = await readFile(resolve(example, 'specs/purchase-list/spec.md'), 'utf8');
+const cases = await readFile(resolve(example, 'test-cases/cases.md'), 'utf8');
+const mapping = await readFile(resolve(example, 'test-cases/traceability.md'), 'utf8');
+const criteria = [...spec.matchAll(/^### Requirement: (AC-\d+)/gm)].map((item) => item[1]);
+assert.equal(criteria.length, 2);
+for (const criterion of criteria) {
+  assert.ok(cases.includes(criterion), `规格没有测试设计：${criterion}`);
+  assert.ok(mapping.includes(criterion), `验收条件没有映射：${criterion}`);
+}
+const testCases = [...cases.matchAll(/^\| (TC-\d+) \|/gm)].map((item) => item[1]);
+assert.equal(new Set(testCases).size, 7);
+for (const file of ['proposal.md', 'design.md', 'tasks.md', 'handoff.md', 'evidence/README.md']) await stat(resolve(example, file));
+console.log(JSON.stringify({ status: 'pass', skillFrontmatter: true, linkedResources: true, configYaml: true, criteria: criteria.length, testCaseDesigns: testCases.length, example: 'draft/not_run', scope: '材料结构和对应关系检查；不是第三方 CLI、Nova 宿主或真实采购项目验收' }));

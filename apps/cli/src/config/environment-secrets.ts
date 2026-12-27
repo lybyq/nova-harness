@@ -40,13 +40,14 @@ export class EnvironmentSecrets {
 
 /** 仅在加密回退真正需要时请求 Master Password。 */
 async function masterPassword(): Promise<string> {
-  if (process.env.NOVA_MASTER_PASSWORD) return process.env.NOVA_MASTER_PASSWORD;
+  const configured = process.env.NOVA_HARNESS_MASTER_PASSWORD ?? process.env.NOVA_MASTER_PASSWORD;
+  if (configured) return configured;
   if (!process.stdin.isTTY)
     throw new HarnessError({
       code: 'AUTH_REQUIRED',
-      message: '非交互环境需要设置 NOVA_MASTER_PASSWORD',
+      message: '非交互环境需要设置 NOVA_HARNESS_MASTER_PASSWORD',
     });
-  const value = await password({ message: '请输入 Nova Harness Master Password', mask: '•' });
+  const value = await password({ message: '请输入 Harness Master Password', mask: '•' });
   if (typeof value !== 'string')
     throw new HarnessError({ code: 'AUTH_REQUIRED', message: '已取消输入 Master Password' });
   return value;

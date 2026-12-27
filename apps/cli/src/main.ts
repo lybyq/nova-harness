@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { Command } from 'commander';
+import { readFile } from 'node:fs/promises';
 import { capabilitySchema } from '@nova-cbb/harness-contracts';
 import { EnvironmentSecrets } from './config/environment-secrets.js';
 import { loadDeployment } from './config/load-deployment.js';
@@ -18,6 +19,8 @@ import {
   setCapabilityEnabled,
   updateCapability,
   updateAllCapabilities,
+  capabilityConfiguration,
+  configureCapability,
 } from './commands/capabilities.js';
 import {
   initializeProject,
@@ -61,6 +64,7 @@ import {
   rollbackRevision,
   runtimeDoctor,
   setRoleDesired,
+  setProjectDesired,
   stateIdentity,
 } from './commands/local-state.js';
 
@@ -100,8 +104,8 @@ interface ScopeOptions {
 }
 
 const program = new Command()
-  .name('nova')
-  .description('Nova Harness CLI')
+  .name('harness')
+  .description('Harness CLI')
   .version('1.0.0')
   .option('--config <path>', 'Deployment Profile 路径')
   .option('--json', '仅输出机器可读 JSON')
@@ -192,7 +196,6 @@ hub.command('logout').action(
 program
   .command('search [query]')
   .option('--type <type>', 'mcp|skill|plugin')
-  .option('--status <status>', 'active|needs-review|disabled')
   .option('--role <id>', '按角色包含关系过滤')
   .option('--tag <tag>', '按标签过滤')
   .option('--runtime <id>', '按 Runtime 兼容性过滤')
@@ -207,7 +210,6 @@ program
       });
       if (query) parameters.set('q', query);
       if (options.type) parameters.set('type', options.type);
-      if (options.status) parameters.set('status', options.status);
       if (options.role) parameters.set('role', options.role);
       if (options.tag) parameters.set('tag', options.tag);
       if (options.runtime) parameters.set('runtime', options.runtime);
@@ -291,7 +293,7 @@ program
   .option('--project <path>')
   .option('--mode <mode>', 'integrated|isolated')
   .option('--role <id>', '初始化后解析并安装角色', 'frontend')
-  .option('--runtime <id>', 'Runtime Adapter', 'claude-code')
+  .option('--runtime <id>', 'Runtime Adapter', 'deepseek-harness')
   .action(
     run(
       async (
@@ -500,7 +502,13 @@ const runtime = program.command('runtime').description('Runtime 管理');
 runtime.command('list').action(
   run(async ({ output }) => {
     output.result([
-      { id: 'claude-code', displayName: 'Claude Code', implemented: true },
+      {
+        id: 'deepseek-harness',
+        displayName: 'DeepSeek Harness 资源管理',
+        implemented: true,
+        activation: 'provider-required',
+      },
+      { id: 'claude-code', displayName: 'Claude Code（历史兼容）', implemented: true },
       { id: 'pi', implemented: false },
       { id: 'opencode', implemented: false },
     ]);
@@ -660,7 +668,10 @@ program
   .command('add <capability>')
   .option('--dry-run')
   .option('--type <type>', 'mcp|skill|plugin')
-  .option('--allow-untrusted', '显式信任本地或未审核来源')
+  .option('--allow-untrusted', '显式信任本地目录来源')
+  .option('--source <id>', '限定可信来源 ID，避免跨私有源同名包歧义')
+  .option('--skill <name>', '限定已同步的 Skill 名称或入口目录')
+  .option('--version <version>', '固定安装版本')
   .option('--scope <scope>', 'user|project|local', 'user')
   .option('--project <path>')
   .action(
@@ -672,6 +683,9 @@ program
           dryRun?: boolean;
           type?: 'mcp' | 'skill' | 'plugin';
           allowUntrusted?: boolean;
+          source?: string;
+          skill?: string;
+          version?: string;
         },
       ) => {
         const { profile } = await loadDeployment(global.config);
@@ -680,6 +694,10 @@ program
         const plan = await addCapability(identity, specification, client, {
           ...(options.type ? { type: options.type } : {}),
           allowUntrusted: options.allowUntrusted ?? false,
+          preview: options.dryRun,
+          source: options.source,
+          skill: options.skill,
+          version: options.version,
         });
         output.result(
           options.dryRun ? plan : await applyLocalPlan(profile, identity, client, secrets),
@@ -689,6 +707,7 @@ program
   );
 program
   .command('remove <capability>')
+  .alias('delete')
   .option('--dry-run')
   .option('--scope <scope>', 'user|project|local', 'user')
   .option('--project <path>')
@@ -701,7 +720,9 @@ program
       ) => {
         const { profile } = await loadDeployment(global.config);
         const identity = stateIdentity(profile, options.scope, options.project);
-        const plan = await removeCapability(identity, id);
+        const plan = await removeCapability(identity, id, new HubClient(profile, secrets), {
+          preview: options.dryRun,
+        });
         output.result(
           options.dryRun
             ? plan
@@ -724,7 +745,13 @@ program
       ) => {
         const { profile } = await loadDeployment(global.config);
         const identity = stateIdentity(profile, options.scope, options.project);
-        const plan = await setCapabilityEnabled(identity, id, true);
+        const plan = await setCapabilityEnabled(
+          identity,
+          id,
+          true,
+          new HubClient(profile, secrets),
+          { preview: options.dryRun },
+        );
         output.result(
           options.dryRun
             ? plan
@@ -747,7 +774,13 @@ program
       ) => {
         const { profile } = await loadDeployment(global.config);
         const identity = stateIdentity(profile, options.scope, options.project);
-        const plan = await setCapabilityEnabled(identity, id, false);
+        const plan = await setCapabilityEnabled(
+          identity,
+          id,
+          false,
+          new HubClient(profile, secrets),
+          { preview: options.dryRun },
+        );
         output.result(
           options.dryRun
             ? plan
@@ -758,6 +791,8 @@ program
   );
 program
   .command('update [capability]')
+  .option('--all', '更新当前作用域全部能力')
+  .option('--version <version>', '更新指定能力到固定版本')
   .option('--check')
   .option('--dry-run')
   .option('--role <id>', '按角色重新解析后更新')
@@ -768,13 +803,23 @@ program
       async (
         { output, global, secrets },
         id: string | undefined,
-        options: ScopeOptions & { check?: boolean; dryRun?: boolean; role?: string },
+        options: ScopeOptions & {
+          check?: boolean;
+          dryRun?: boolean;
+          role?: string;
+          all?: boolean;
+          version?: string;
+        },
       ) => {
         const { profile } = await loadDeployment(global.config);
         const identity = stateIdentity(profile, options.scope, options.project);
         const client = new HubClient(profile, secrets);
+        if ((id && options.all) || (options.version && !id))
+          throw new Error('--all 不可与能力 ID 同时使用，--version 必须指定能力 ID');
         if (options.role) {
-          const plan = await setRoleDesired(identity, options.role, client);
+          const plan = await setRoleDesired(identity, options.role, client, {
+            preview: Boolean(options.check || options.dryRun),
+          });
           output.result(
             options.check || options.dryRun
               ? plan
@@ -782,13 +827,56 @@ program
           );
           return;
         }
-        if (options.check || options.dryRun) output.result(await checkUpdates(identity, client));
+        if (options.check) output.result(await checkUpdates(identity, client, id));
         else {
-          await (id
-            ? updateCapability(identity, id, client)
-            : updateAllCapabilities(identity, client));
-          output.result(await applyLocalPlan(profile, identity, client, secrets));
+          const plan = await (id
+            ? updateCapability(identity, id, client, {
+                preview: options.dryRun,
+                version: options.version,
+              })
+            : updateAllCapabilities(identity, client, { preview: options.dryRun }));
+          output.result(
+            options.dryRun ? plan : await applyLocalPlan(profile, identity, client, secrets),
+          );
         }
+      },
+    ),
+  );
+
+program
+  .command('configure <capability>')
+  .description('查看配置声明，或通过 JSON 文件设置非敏感参数')
+  .option('--file <path>', '非敏感参数 JSON；密码/Token 使用 secret set')
+  .option('--dry-run', '仅校验和预览，不写本地状态')
+  .option('--scope <scope>', 'user|project|local', 'user')
+  .option('--project <path>')
+  .action(
+    run(
+      async (
+        { output, global, secrets },
+        id: string,
+        options: ScopeOptions & { file?: string; dryRun?: boolean },
+      ) => {
+        const { profile } = await loadDeployment(global.config);
+        const identity = stateIdentity(profile, options.scope, options.project);
+        const client = new HubClient(profile, secrets);
+        if (!options.file) {
+          output.result(await capabilityConfiguration(identity, id, client));
+          return;
+        }
+        const configuration: unknown = JSON.parse(await readFile(options.file, 'utf8'));
+        if (!configuration || typeof configuration !== 'object' || Array.isArray(configuration))
+          throw new Error('配置文件必须是 JSON 对象');
+        const plan = await configureCapability(
+          identity,
+          id,
+          configuration as Record<string, unknown>,
+          client,
+          { preview: options.dryRun },
+        );
+        output.result(
+          options.dryRun ? plan : await applyLocalPlan(profile, identity, client, secrets),
+        );
       },
     ),
   );
@@ -811,7 +899,6 @@ project.command('status').action(
 project.command('apply').action(
   run(async ({ output, global, secrets }) => {
     const loaded = await readProject(process.cwd());
-    const roleId = loaded.profile.extends[0]!.replace(/^roles\//, '');
     const { profile } = await loadDeployment(global.config);
     const identity = stateIdentity(profile, 'project', process.cwd());
     const storeStatus = await localStatus(identity);
@@ -821,7 +908,7 @@ project.command('apply').action(
         project: process.cwd(),
         mode: profile.runtime.mode,
       });
-    const plan = await setRoleDesired(identity, roleId, new HubClient(profile, secrets));
+    const plan = await setProjectDesired(identity, loaded.profile, new HubClient(profile, secrets));
     output.result({
       plan,
       applied: await applyLocalPlan(profile, identity, new HubClient(profile, secrets), secrets),
@@ -970,7 +1057,7 @@ async function main(): Promise<void> {
           : action === 'search'
             ? ['search']
             : [action];
-    await program.parseAsync(['node', 'nova', ...args]);
+    await program.parseAsync(['node', 'harness', ...args]);
     return;
   }
   await program.parseAsync(process.argv);
@@ -991,7 +1078,6 @@ function run<T extends unknown[]>(
     if (global.hub) process.env.NOVA_HUB_NAME = global.hub;
     if (global.runtime) process.env.NOVA_RUNTIME_ID = global.runtime;
     if (global.scope) process.env.NOVA_SCOPE = global.scope;
-    if (global.yes) process.env.NOVA_APPROVE_HIGH_RISK = 'yes';
     if (global.nonInteractive || process.env.CI) process.env.NOVA_NON_INTERACTIVE = 'yes';
     const output = new Output({
       json: global.json ?? false,

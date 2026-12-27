@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   Box,
   Check,
-  CircleCheck,
   CollectionTag,
   Connection,
   CopyDocument,
@@ -19,6 +18,7 @@ import { computed, shallowRef, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { useRoute, useRouter } from 'vue-router';
 import { useHubApi } from '../composables/useHubApi';
+import CapabilityReadme from '../components/CapabilityReadme.vue';
 import type {
   Capability,
   CapabilityCompatibility,
@@ -34,7 +34,7 @@ const versions = shallowRef<CapabilityVersion[]>([]);
 const dependencies = shallowRef<CapabilityDependencies[]>([]);
 const compatibility = shallowRef<CapabilityCompatibility[]>([]);
 const loading = shallowRef(false);
-const activeTab = shallowRef('guide');
+const activeTab = shallowRef('readme');
 const copied = shallowRef(false);
 const metadataEditor = shallowRef(false);
 const metadataText = shallowRef('');
@@ -43,20 +43,10 @@ const compatibilityVersion = shallowRef('');
 const compatibilityText = shallowRef('{}');
 
 const capabilityId = computed(() => String(route.params.id ?? ''));
-const installCommand = computed(() => `nova add ${capabilityId.value} --yes`);
+const installCommand = computed(() => `harness add ${capabilityId.value} --yes`);
 const recommendedVersion = computed(
   () => versions.value.find((version) => version.recommended) ?? versions.value[0],
 );
-const statusLabel = computed(() => {
-  const labels: Record<string, string> = {
-    active: '已审核',
-    experimental: '实验性',
-    'needs-review': '待审核',
-    disabled: '已停用',
-    deprecated: '已弃用',
-  };
-  return capability.value ? (labels[capability.value.status] ?? capability.value.status) : '';
-});
 const typeIcon = computed(() => {
   const icons = { skill: MagicStick, mcp: Connection, plugin: CollectionTag, agent: Monitor };
   return capability.value ? (icons[capability.value.type as keyof typeof icons] ?? Box) : Box;
@@ -65,28 +55,31 @@ const typeIcon = computed(() => {
 /** 并行读取能力主体、版本、依赖与 Runtime 兼容性，组成完整详情页数据。 */
 async function loadDetail(): Promise<void> {
   if (!capabilityId.value) return;
+  const requestedId = capabilityId.value;
   loading.value = true;
   try {
-    const encodedId = encodeURIComponent(capabilityId.value);
+    const encodedId = encodeURIComponent(requestedId);
     const [detail, versionRows, dependencyRows, compatibilityRows] = await Promise.all([
       request<Capability>(`/capabilities/${encodedId}`),
       request<CapabilityVersion[]>(`/capabilities/${encodedId}/versions`),
       request<CapabilityDependencies[]>(`/capabilities/${encodedId}/dependencies`),
       request<CapabilityCompatibility[]>(`/capabilities/${encodedId}/compatibility`),
     ]);
+    if (requestedId !== capabilityId.value) return;
     capability.value = detail;
     versions.value = versionRows;
     dependencies.value = dependencyRows;
     compatibility.value = compatibilityRows;
   } catch (error) {
+    if (requestedId !== capabilityId.value) return;
     capability.value = undefined;
     ElMessage.error(error instanceof Error ? error.message : '能力详情加载失败');
   } finally {
-    loading.value = false;
+    if (requestedId === capabilityId.value) loading.value = false;
   }
 }
 
-/** 复制可直接执行的 Nova CLI 安装命令，并向用户提供明确反馈。 */
+/** 复制可直接执行的 Harness CLI 安装命令，并向用户提供明确反馈。 */
 async function copyInstallCommand(): Promise<void> {
   await navigator.clipboard.writeText(installCommand.value);
   copied.value = true;
@@ -101,7 +94,6 @@ function editMetadata(): void {
     {
       displayName: capability.value.displayName,
       description: capability.value.description,
-      status: capability.value.status,
       riskLevel: capability.value.riskLevel,
     },
     null,
@@ -122,7 +114,7 @@ async function saveMetadata(): Promise<void> {
   await loadDetail();
 }
 
-/** 将指定版本设为唯一推荐版本，并重新读取版本治理状态。 */
+/** 将指定版本设为唯一推荐版本，并重新读取版本列表。 */
 async function recommend(version: string): Promise<void> {
   await request(
     `/capabilities/${encodeURIComponent(capabilityId.value)}/versions/${encodeURIComponent(version)}/recommend`,
@@ -179,7 +171,15 @@ function formatJson(value: unknown): string {
   return JSON.stringify(value, null, 2);
 }
 
-watch(capabilityId, () => void loadDetail(), { immediate: true });
+watch(
+  capabilityId,
+  () => {
+    activeTab.value = 'readme';
+    capability.value = undefined;
+    void loadDetail();
+  },
+  { immediate: true },
+);
 </script>
 
 <template>
@@ -197,9 +197,6 @@ watch(capabilityId, () => void loadDetail(), { immediate: true });
         <div class="detail-identity__copy">
           <div class="detail-identity__title">
             <h1>{{ capability.displayName }}</h1>
-            <span :class="['catalog-status', `catalog-status--${capability.status}`]">{{
-              statusLabel
-            }}</span>
           </div>
           <div class="detail-byline">
             <span
@@ -219,8 +216,8 @@ watch(capabilityId, () => void loadDetail(), { immediate: true });
       </section>
 
       <el-tabs v-model="activeTab" class="detail-tabs">
-        <el-tab-pane name="guide"
-          ><template #label><Document />指南</template></el-tab-pane
+        <el-tab-pane name="readme"
+          ><template #label><Document />README</template></el-tab-pane
         >
         <el-tab-pane name="versions"
           ><template #label><Refresh />版本 {{ versions.length }}</template></el-tab-pane
@@ -235,65 +232,7 @@ watch(capabilityId, () => void loadDetail(), { immediate: true });
 
       <div class="detail-layout">
         <article class="detail-document">
-          <template v-if="activeTab === 'guide'">
-            <span class="detail-section-kicker">OVERVIEW</span>
-            <h2>{{ capability.displayName }}</h2>
-            <p class="detail-lead">{{ capability.description || '该能力尚未填写说明。' }}</p>
-            <div class="detail-callout">
-              <CircleCheck />
-              <div>
-                <strong>组织内可发现</strong>
-                <p>
-                  该能力已进入统一 Hub 目录，可通过 Nova CLI 在已配置的内网环境中解析、安装与审计。
-                </p>
-              </div>
-            </div>
-            <h3>使用方式</h3>
-            <ol class="usage-steps">
-              <li>
-                <span>01</span>
-                <div>
-                  <strong>确认 Hub</strong>
-                  <p>运行 <code>nova hub status</code> 检查当前组织 Hub 是否可达。</p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <strong>安装能力</strong>
-                  <p>复制右侧命令，将推荐版本加入当前 Profile。</p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <strong>应用配置</strong>
-                  <p>运行 <code>nova plan</code> 预览变更，再使用 <code>nova apply</code> 落地。</p>
-                </div>
-              </li>
-            </ol>
-            <h3>来源与可信边界</h3>
-            <dl class="source-facts">
-              <div>
-                <dt>来源 ID</dt>
-                <dd>{{ capability.sourceId }}</dd>
-              </div>
-              <div>
-                <dt>来源定位符</dt>
-                <dd>
-                  <code>{{ capability.sourceLocator }}</code>
-                </dd>
-              </div>
-              <div>
-                <dt>风险等级</dt>
-                <dd>{{ capability.riskLevel }}</dd>
-              </div>
-              <div>
-                <dt>推荐版本</dt>
-                <dd>{{ recommendedVersion?.version ?? '暂无' }}</dd>
-              </div>
-            </dl>
-          </template>
+          <CapabilityReadme v-if="activeTab === 'readme'" :capability-id="capabilityId" />
 
           <template v-else-if="activeTab === 'versions'">
             <span class="detail-section-kicker">RELEASES</span>
@@ -360,12 +299,12 @@ watch(capabilityId, () => void loadDetail(), { immediate: true });
           <div class="install-version">
             <span>推荐版本</span><strong>{{ recommendedVersion?.version ?? '暂无' }}</strong>
           </div>
-          <label>Nova CLI</label>
+          <label>Harness CLI</label>
           <button class="install-command" type="button" @click="copyInstallCommand">
             <code>{{ installCommand }}</code
             ><el-icon><Check v-if="copied" /><CopyDocument v-else /></el-icon>
           </button>
-          <p>命令只写入期望状态。执行 <code>nova plan</code> 可先检查实际变更。</p>
+          <p>命令会下载安装。追加 <code>--dry-run</code> 可预览；安装后用 <code>harness configure</code> 查看参数配置入口。</p>
           <el-button
             type="primary"
             size="large"
@@ -374,8 +313,7 @@ watch(capabilityId, () => void loadDetail(), { immediate: true });
             >{{ copied ? '已复制' : '复制安装命令' }}</el-button
           >
           <div class="install-facts">
-            <span><CircleCheck /> {{ statusLabel }}</span
-            ><span><Lock /> 风险等级 {{ capability.riskLevel }}</span
+            <span><Lock /> 风险等级 {{ capability.riskLevel }}</span
             ><span><Box /> {{ versions.length }} 个版本</span>
           </div>
         </aside>

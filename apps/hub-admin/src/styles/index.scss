@@ -668,23 +668,6 @@ h1 {
   color: #4d5c54;
   font-size: 10px;
 }
-.status-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: #7c8982;
-  font-size: 10px;
-}
-.status-dot::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #b2bbb6;
-}
-.status-dot--active::before {
-  background: var(--accent);
-}
 
 .dashboard-lower-grid {
   margin-top: 34px;
@@ -907,24 +890,6 @@ h1 {
 .capability-row__heading code {
   color: #8a958f;
   font-size: 10px;
-}
-.catalog-status {
-  padding: 3px 6px;
-  color: #68766e;
-  border: 1px solid #dce3de;
-  border-radius: 4px;
-  background: #f5f7f5;
-  font-size: 9px;
-}
-.catalog-status--active {
-  color: #256e4a;
-  border-color: #cce8d8;
-  background: #eff9f3;
-}
-.catalog-status--needs-review {
-  color: #9a631d;
-  border-color: #ecd9bc;
-  background: #fcf7ee;
 }
 .capability-row__description {
   max-width: 770px;
@@ -1808,23 +1773,6 @@ body {
   white-space: nowrap;
 }
 
-.recommended-badge {
-  margin-left: auto;
-  padding: 2px 5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: #29915a;
-  border-radius: 4px;
-  background: #effaf3;
-  font-size: 8px;
-  white-space: nowrap;
-}
-
-.recommended-badge svg {
-  width: 9px;
-}
-
 .market-card__description {
   margin-top: 9px;
   display: -webkit-box;
@@ -1873,11 +1821,8 @@ body {
   font-family: 'Cascadia Code', monospace;
 }
 
-.market-card__footer .catalog-status {
-  margin-left: auto;
-}
-
 .market-card__arrow {
+  margin-left: auto;
   color: #a4aaa5;
   transition: transform 0.18s ease;
 }

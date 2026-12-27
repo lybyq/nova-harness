@@ -41,6 +41,7 @@ export interface DiscoveredGitLabProject {
   entryExists: boolean;
   defaultBranchCommitSha: string;
   tags: GitLabTag[];
+  tagManifests: Array<{ commitSha: string; manifestContent?: string; entryExists: boolean }>;
   readmeSummary?: string;
   maintainers: Array<{ name: string; username: string }>;
 }
@@ -52,7 +53,7 @@ interface GitLabGroup {
 
 /**
  * GitLab v4 只读来源适配器。递归发现通过 include_subgroups + 分页完成，
- * 404 文件按“缺失待审核”处理，401/403/429/5xx 保留明确语义并执行有界退避。
+ * 404 文件按缺失元数据处理，不引入审核状态；401/403/429/5xx 保留明确语义并执行有界退避。
  */
 export class GitLabSource {
   readonly #config: GitLabSourceConfig;
@@ -68,6 +69,30 @@ export class GitLabSource {
   async ping(): Promise<{ sourceId: string; reachable: true; rootGroupId: number }> {
     const root = await this.#getGroup(this.#config.rootGroup);
     return { sourceId: this.#config.id, reachable: true, rootGroupId: root.id };
+  }
+
+  /**
+   * 读取指定提交的仓库 README，复用来源凭据与重试策略，不安装或执行仓库代码。
+   * @param projectId 已发现的 GitLab 项目编号。
+   * @param ref 固定 Commit SHA，或调用方显式选择的仓库引用。
+   * @returns 首个非空 Markdown 文档；候选文件全部不存在时返回 undefined，认证失败仍抛错。
+   */
+  async readReadme(
+    projectId: number,
+    ref: string,
+  ): Promise<{ content: string; path: string } | undefined> {
+    for (const path of [
+      'README.md',
+      'README.MD',
+      'readme.md',
+      'README.zh-CN.md',
+      'README.zh.md',
+      'README',
+    ]) {
+      const content = await this.#getFile(projectId, path, ref);
+      if (content?.trim()) return { content, path };
+    }
+    return undefined;
   }
 
   async discover(): Promise<DiscoveredGitLabProject[]> {
@@ -88,7 +113,8 @@ export class GitLabSource {
       },
     ];
 
-    const discovered = new Map<number, DiscoveredGitLabProject>();
+    const discovered = new Map<string, DiscoveredGitLabProject>();
+    const visited = new Set<number>();
     for (const group of groups) {
       const target = await this.#getGroup(group.path);
       const projects = await this.#getAll<GitLabProject>(
@@ -104,39 +130,97 @@ export class GitLabSource {
       );
 
       for (const project of projects) {
-        if (project.archived || discovered.has(project.id) || !project.default_branch) continue;
-        const [manifestContent, entryContent, readme, tags, defaultBranchCommitSha, maintainers] =
-          await Promise.all([
-            this.#getFile(project.id, this.#config.manifestPath, project.default_branch),
-            this.#getFile(project.id, group.entryPath, project.default_branch),
-            this.#getFile(project.id, 'README.md', project.default_branch),
-            this.#getAll<GitLabTag>(
-              `/projects/${project.id}/repository/tags`,
-              new URLSearchParams({ order_by: 'updated', sort: 'desc' }),
-            ),
-            this.#getLatestCommit(project.id, project.default_branch),
-            this.#getAll<{ name: string; username: string }>(
-              `/projects/${project.id}/members/all`,
-              new URLSearchParams({ min_access_level: '40' }),
-            ),
-          ]);
+        if (project.archived || visited.has(project.id) || !project.default_branch) continue;
+        visited.add(project.id);
+        const defaultBranchCommitSha = await this.#getLatestCommit(
+          project.id,
+          project.default_branch,
+        );
+        const [manifestContent, entryContent, readme, tags, maintainers] = await Promise.all([
+          this.#getFile(project.id, this.#config.manifestPath, defaultBranchCommitSha),
+          this.#getFile(project.id, group.entryPath, defaultBranchCommitSha),
+          this.#getFile(project.id, 'README.md', defaultBranchCommitSha),
+          this.#getAll<GitLabTag>(
+            `/projects/${project.id}/repository/tags`,
+            new URLSearchParams({ order_by: 'updated', sort: 'desc' }),
+          ),
+          this.#getAll<{ name: string; username: string }>(
+            `/projects/${project.id}/members/all`,
+            new URLSearchParams({ min_access_level: '40' }),
+          ),
+        ]);
 
-        const item: DiscoveredGitLabProject = {
-          capabilityType: group.type,
-          project,
-          entryPath: group.entryPath,
-          entryExists: entryContent !== undefined,
-          defaultBranchCommitSha,
-          tags,
-          maintainers,
-        };
-        const readmeSummary = summarizeReadme(readme);
-        if (readmeSummary) item.readmeSummary = readmeSummary;
-        if (manifestContent !== undefined) {
-          item.manifestContent = manifestContent;
-          item.manifestPath = this.#config.manifestPath;
+        // 原生插件以 package.json/dsh 为入口，旧 Claude 插件保留为明确的兼容资源。
+        let selectedEntry = group.entryPath;
+        let selectedContent = entryContent;
+        if (group.type === 'plugin') {
+          const packageContent = await this.#getFile(
+            project.id,
+            'package.json',
+            defaultBranchCommitSha,
+          );
+          if (packageContent) {
+            const pkg = JSON.parse(packageContent) as { dsh?: unknown };
+            if (pkg.dsh) {
+              selectedEntry = 'package.json';
+              selectedContent = packageContent;
+            }
+          }
         }
-        discovered.set(project.id, item);
+        // 固定 SHA 后遍历多 Skill 仓库，根入口存在时保留原来的 ID。
+        const entries =
+          group.type === 'skill' && !selectedContent
+            ? (
+                await this.#getAll<{ type: string; path: string }>(
+                  `/projects/${project.id}/repository/tree`,
+                  new URLSearchParams({ ref: defaultBranchCommitSha, recursive: 'true' }),
+                )
+              )
+                .filter((file) => file.type === 'blob' && file.path.endsWith('/SKILL.md'))
+                .map((file) => file.path)
+            : [selectedEntry];
+        for (const entryPath of entries) {
+          const nested = entryPath !== 'SKILL.md' && group.type === 'skill';
+          const selectedManifest = nested
+            ? `${entryPath.slice(0, -'SKILL.md'.length)}${this.#config.manifestPath}`
+            : this.#config.manifestPath;
+          const entryManifest = nested
+            ? await this.#getFile(project.id, selectedManifest, defaultBranchCommitSha)
+            : manifestContent;
+          const tagManifests: DiscoveredGitLabProject['tagManifests'] = [];
+          for (const tag of tags.filter((item) =>
+            /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(item.name),
+          )) {
+            const commitSha = tag.commit?.id ?? tag.target;
+            const [manifest, entry] = await Promise.all([
+              this.#getFile(project.id, selectedManifest, commitSha),
+              this.#getFile(project.id, entryPath, commitSha),
+            ]);
+            tagManifests.push({
+              commitSha,
+              entryExists: entry !== undefined,
+              ...(manifest !== undefined ? { manifestContent: manifest } : {}),
+            });
+          }
+
+          const item: DiscoveredGitLabProject = {
+            capabilityType: group.type,
+            project,
+            entryPath,
+            entryExists: nested || selectedContent !== undefined,
+            defaultBranchCommitSha,
+            tags,
+            tagManifests,
+            maintainers,
+          };
+          const readmeSummary = summarizeReadme(readme);
+          if (readmeSummary) item.readmeSummary = readmeSummary;
+          if (entryManifest !== undefined) {
+            item.manifestContent = entryManifest;
+            item.manifestPath = selectedManifest;
+          }
+          discovered.set(`${project.id}:${entryPath}`, item);
+        }
       }
     }
     return [...discovered.values()];

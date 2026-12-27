@@ -1,10 +1,13 @@
 import { Injectable, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common';
-import type { Capability, CatalogSourceConfig } from '@nova-cbb/harness-contracts';
-import { checksumOf, HarnessError, redact } from '@nova-cbb/harness-shared';
-import { GitLabSource, type DiscoveredGitLabProject } from '@nova-cbb/source-gitlab';
+import {
+  capabilitySchema,
+  type Capability,
+  type CatalogSourceConfig,
+} from '@nova-cbb/harness-contracts';
+import { HarnessError, redact } from '@nova-cbb/harness-shared';
+import { GitLabSource, gitLabCapability } from '@nova-cbb/source-gitlab';
 import { NpmSource } from '@nova-cbb/source-npm';
 import type { Prisma } from '@prisma/client';
-import { parse } from 'yaml';
 import { DeploymentService } from '../configuration/deployment.service.js';
 import { EnvironmentSecretResolver } from '../configuration/environment-secret-resolver.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -102,7 +105,7 @@ export class SyncService implements OnModuleInit, OnModuleDestroy {
               (item) => item.capability,
             )
           : (await new GitLabSource({ config: source, secrets: this.secrets }).discover()).map(
-              (item) => gitLabCapability(source.id, item),
+              (item) => gitLabCapability(source, item),
             );
 
       let created = 0;
@@ -195,11 +198,44 @@ export class SyncService implements OnModuleInit, OnModuleDestroy {
 
   async #upsertCapability(capability: Capability, syncRunId: string): Promise<void> {
     const existing = await this.prisma.capability.findUnique({ where: { id: capability.id } });
-    const effective = {
+    // 全局能力 ID 不能被另一来源或同仓库的另一个 Skill 入口静默接管。
+    const oldDocument = capabilitySchema.safeParse(existing?.effectiveData);
+    if (
+      existing &&
+      (existing.sourceId !== capability.source.sourceId ||
+        existing.sourceLocator !== capability.source.locator ||
+        (capability.type === 'skill' &&
+          oldDocument.success &&
+          oldDocument.data.sourceMetadata.entryPath !== capability.sourceMetadata.entryPath))
+    )
+      throw new HarnessError({
+        code: 'PLAN_CONFLICT',
+        message: `能力 ID ${capability.id} 已属于另一个来源或入口`,
+        hint: '为同名能力在清单 metadata.id 中声明不同 ID。',
+      });
+    // 重新准入持久化覆盖层，旧 status 不得重新进入公共目录文档。
+    const effective = capabilitySchema.parse({
       ...capability,
       ...(isRecord(existing?.adminOverrides) ? existing.adminOverrides : {}),
-    };
+      adminOverrides: existing?.adminOverrides ?? {},
+    });
     await this.prisma.$transaction(async (transaction) => {
+      // 同 ID 可能由不同 Source 同时同步；在数据库事务内锁定 ID 后再次核对所有者。
+      await transaction.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${capability.id}))`;
+      const owner = await transaction.capability.findUnique({ where: { id: capability.id } });
+      const ownedDocument = capabilitySchema.safeParse(owner?.effectiveData);
+      if (
+        owner &&
+        (owner.sourceId !== capability.source.sourceId ||
+          owner.sourceLocator !== capability.source.locator ||
+          (capability.type === 'skill' &&
+            ownedDocument.success &&
+            ownedDocument.data.sourceMetadata.entryPath !== capability.sourceMetadata.entryPath))
+      )
+        throw new HarnessError({
+          code: 'PLAN_CONFLICT',
+          message: `能力 ID ${capability.id} 已被另一来源或入口占用`,
+        });
       await transaction.capability.upsert({
         where: { id: capability.id },
         create: {
@@ -211,7 +247,6 @@ export class SyncService implements OnModuleInit, OnModuleDestroy {
           tags: toJson(capability.tags),
           categories: toJson(capability.categories),
           maintainers: toJson(capability.maintainers),
-          status: capability.status.replace('-', '_').toUpperCase() as never,
           riskLevel: capability.riskLevel.toUpperCase() as never,
           sourceId: capability.source.sourceId,
           sourceLocator: capability.source.locator,
@@ -226,7 +261,6 @@ export class SyncService implements OnModuleInit, OnModuleDestroy {
           tags: toJson(capability.tags),
           categories: toJson(capability.categories),
           maintainers: toJson(capability.maintainers),
-          status: capability.status.replace('-', '_').toUpperCase() as never,
           riskLevel: capability.riskLevel.toUpperCase() as never,
           sourceId: capability.source.sourceId,
           sourceLocator: capability.source.locator,
@@ -325,97 +359,6 @@ function scheduleIntervalMs(schedule: string): number {
     if (Number.isInteger(minutes) && minutes >= 1 && minutes <= 59) return minutes * 60_000;
   }
   return 30 * 60_000;
-}
-
-function gitLabCapability(sourceId: string, item: DiscoveredGitLabProject): Capability {
-  const document: unknown = item.manifestContent ? parse(item.manifestContent) : undefined;
-  const metadata = isRecord(document) && isRecord(document.metadata) ? document.metadata : {};
-  const id = typeof metadata.id === 'string' ? metadata.id : item.project.path;
-  const displayName =
-    typeof metadata.displayName === 'string' ? metadata.displayName : item.project.name;
-  const description =
-    typeof metadata.description === 'string'
-      ? metadata.description
-      : (item.project.description ?? item.readmeSummary ?? '');
-  const tags = Array.isArray(metadata.tags)
-    ? metadata.tags.filter((value): value is string => typeof value === 'string')
-    : (item.project.topics ?? []);
-  const taggedVersions = item.tags
-    .map((tag) => ({ tag, version: tag.name.replace(/^v/, '') }))
-    .filter(({ version }) => /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version));
-  const versions =
-    taggedVersions.length > 0
-      ? taggedVersions.map(({ tag, version }, index) => ({
-          version,
-          recommended: index === 0,
-          commitSha: tag.commit?.id ?? tag.target,
-          artifact: {
-            kind: 'gitlab-archive' as const,
-            url: `${sourceBaseUrl(sourceId, item)}/api/v4/projects/${item.project.id}/repository/archive.tar.gz?sha=${encodeURIComponent(tag.commit?.id ?? tag.target)}`,
-            ...(item.entryPath ? { entryPath: item.entryPath } : {}),
-          },
-          manifestChecksum: checksumOf(item.manifestContent ?? {}),
-          dependencies: [],
-          conflicts: [],
-          runtimeBindings: {},
-        }))
-      : [
-          {
-            version: `0.0.0-${item.defaultBranchCommitSha.slice(0, 12)}`,
-            recommended: true,
-            commitSha: item.defaultBranchCommitSha,
-            artifact: {
-              kind: 'gitlab-archive' as const,
-              url: `${sourceBaseUrl(sourceId, item)}/api/v4/projects/${item.project.id}/repository/archive.tar.gz?sha=${encodeURIComponent(item.defaultBranchCommitSha)}`,
-              ...(item.entryPath ? { entryPath: item.entryPath } : {}),
-            },
-            manifestChecksum: checksumOf(item.manifestContent ?? {}),
-            dependencies: [],
-            conflicts: [],
-            runtimeBindings: {},
-          },
-        ];
-
-  return {
-    id,
-    type: item.capabilityType,
-    name: item.project.path,
-    displayName,
-    description,
-    tags,
-    categories: [],
-    maintainers: item.maintainers.map((member) => ({ name: member.name })),
-    status: item.manifestContent && item.entryExists ? 'active' : 'needs-review',
-    riskLevel: 'medium',
-    source: {
-      sourceId,
-      kind: 'gitlab',
-      locator: item.project.path_with_namespace,
-      projectId: item.project.id,
-    },
-    versions,
-    secrets: [],
-    configuration: [],
-    sourceMetadata: {
-      entryPath: item.entryPath,
-      entryExists: item.entryExists,
-      visibility: item.project.visibility,
-      webUrl: item.project.web_url,
-      lastActivityAt: item.project.last_activity_at,
-      maintainers: item.maintainers,
-    },
-    adminOverrides: {},
-  };
-}
-
-function sourceBaseUrl(sourceId: string, item: DiscoveredGitLabProject): string {
-  const webUrl = new URL(item.project.web_url);
-  if (!webUrl.hostname)
-    throw new HarnessError({
-      code: 'CONFIG_INVALID',
-      message: `GitLab source ${sourceId} has no valid origin`,
-    });
-  return webUrl.origin;
 }
 
 function toJson(value: unknown): Prisma.InputJsonValue {

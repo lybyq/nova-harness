@@ -52,11 +52,9 @@ sources:
     staticIndexUrl: https://npm.example.internal/-/nova-harness/index.json
 
 runtime:
-  default: claude-code
+  default: deepseek-harness
   mode: integrated
 
 trust:
-  allowUnreviewed: false
   allowedMaintainerTeams:
     - agent-platform
-  requireApprovalAt: high

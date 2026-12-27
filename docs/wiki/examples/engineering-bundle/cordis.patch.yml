@@ -1,0 +1,4 @@
+# 组合格式示例：加载本包提供的原生事件插件，不依赖 Nova 作者 SDK。
+- insert:
+    - id: company-session-note
+      name: '@company/dsh-engineering-suite/session-note'

@@ -48,26 +48,47 @@ export class AdminService {
     const row = await this.prisma.capability.findUnique({ where: { id } });
     if (!row)
       throw new HarnessError({ code: 'NOT_FOUND', message: `Capability ${id} was not found` });
+    // 只允许编辑展示元数据，旧客户端提交的 status 会被剥离，不能恢复审批。
+    const parsedMetadata = capabilitySchema
+      .pick({
+        displayName: true,
+        description: true,
+        tags: true,
+        categories: true,
+        maintainers: true,
+        riskLevel: true,
+      })
+      .partial()
+      .parse(overrides);
+    // Zod 默认值不能覆盖未提交字段，局部编辑应保留已有覆盖层。
+    const metadata = Object.fromEntries(
+      Object.entries(parsedMetadata).filter(([key]) => Object.hasOwn(overrides, key)),
+    );
     const source = capabilitySchema.parse(row.effectiveData);
     const effective = capabilitySchema.parse({
       ...source,
-      ...overrides,
-      adminOverrides: overrides,
+      ...metadata,
+      adminOverrides: { ...source.adminOverrides, ...metadata },
     });
-    const updated = await this.prisma.capability.update({
+    await this.prisma.capability.update({
       where: { id },
       data: {
-        adminOverrides: toJson(overrides),
+        adminOverrides: toJson(effective.adminOverrides),
         effectiveData: toJson(effective),
         displayName: effective.displayName,
         description: effective.description,
-        status: effective.status.replace('-', '_').toUpperCase() as never,
         riskLevel: effective.riskLevel.toUpperCase() as never,
         rowVersion: { increment: 1 },
       },
     });
-    await this.audit('capability.update', 'capability', id, row.adminOverrides, overrides);
-    return updated;
+    await this.audit(
+      'capability.update',
+      'capability',
+      id,
+      row.adminOverrides,
+      effective.adminOverrides,
+    );
+    return effective;
   }
   /** 设置唯一推荐版本。 */ async recommendVersion(id: string, version: string) {
     const target = await this.prisma.capabilityVersion.findUnique({

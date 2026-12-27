@@ -3,6 +3,16 @@ node_modules
 **/dist
 .git
 .env
+.env.*
+!.env.example
 coverage
 .nova
 *.log
+.playwright-mcp
+*.7z
+*.tgz
+*.tar
+.npmrc
+**/.npmrc
+runtime
+**/runtime/*.env

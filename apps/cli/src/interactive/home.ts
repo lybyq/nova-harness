@@ -2,7 +2,7 @@ import * as p from '@clack/prompts';
 
 /** TTY 无参数时显示循环式首页；取消返回 undefined，非 TTY 由 main 输出 help。 */
 export async function showHome(): Promise<string | undefined> {
-  p.intro('Nova Harness · 内网 Agent 能力控制面');
+  p.intro('Harness Hub · 内网 Agent 能力控制面');
   const action = await p.select({
     message: '请选择操作',
     options: [

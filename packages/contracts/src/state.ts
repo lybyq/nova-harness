@@ -106,6 +106,18 @@ export const executionPlanSchema = z.object({
   warnings: z.array(z.string()),
   requiredSecrets: z.array(z.string()),
   breakingChanges: z.array(z.string()),
+  /** 暂存的用户意图，仅在事务创建 before 快照后提交；预览不写入 Desired。 */
+  desired: desiredStateSchema.optional(),
+  /** 暂存计划基于的旧 Desired 校验和，防止并发命令覆盖新意图。 */
+  baseDesiredChecksum: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/i)
+    .optional(),
+  /** 选定能力的来源、版本元数据和配置声明摘要，阻止确认后 Catalog 漂移。 */
+  catalogFingerprint: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/i)
+    .optional(),
 });
 
 /** 本地状态分区标识类型。 */

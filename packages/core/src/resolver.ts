@@ -57,7 +57,10 @@ export function resolveCapabilities(
     pending.push({ ...requirement, reasonPath: [`role:${role.id}:optional`] });
   }
 
-  const selected = new Map<string, { version: CapabilityVersion; reasons: Set<string> }>();
+  const selected = new Map<
+    string,
+    { version: CapabilityVersion; reasons: Set<string>; configuration: Record<string, unknown> }
+  >();
   const edges = new Map<string, Set<string>>();
   const warnings: string[] = [];
 
@@ -73,7 +76,7 @@ export function resolveCapabilities(
     }
 
     const capability = catalog.get(requirement.id);
-    if (!capability || capability.status === 'disabled') {
+    if (!capability) {
       throw new HarnessError({
         code: 'NOT_FOUND',
         message: `Capability ${requirement.id} is not available`,
@@ -81,8 +84,11 @@ export function resolveCapabilities(
       });
     }
 
-    const version = chooseVersion(capability, requirement.range);
     const current = selected.get(requirement.id);
+    const version =
+      current && satisfies(current.version.version, requirement.range)
+        ? current.version
+        : chooseVersion(capability, requirement.range);
     if (current && current.version.version !== version.version) {
       throw new HarnessError({
         code: 'PLAN_CONFLICT',
@@ -98,10 +104,15 @@ export function resolveCapabilities(
     // 同一版本可能经多条依赖路径再次到达；只聚合来源理由，避免循环依赖在拓扑检测前无限展开队列。
     if (current) {
       for (const reason of requirement.reasonPath) current.reasons.add(reason);
+      Object.assign(current.configuration, requirement.configuration);
       continue;
     }
 
-    const item = { version, reasons: new Set<string>() };
+    const item = {
+      version,
+      reasons: new Set<string>(),
+      configuration: { ...requirement.configuration },
+    };
     for (const reason of requirement.reasonPath) item.reasons.add(reason);
     selected.set(requirement.id, item);
     const dependencyIds = edges.get(requirement.id) ?? new Set<string>();
@@ -137,7 +148,6 @@ export function resolveCapabilities(
   }
 
   for (const [id, item] of selected) {
-    const capability = catalog.get(id)!;
     for (const conflict of item.version.conflicts) {
       const conflicting = selected.get(conflict.id);
       if (conflicting && satisfies(conflicting.version.version, conflict.range)) {
@@ -148,8 +158,6 @@ export function resolveCapabilities(
         });
       }
     }
-    if (capability.status === 'deprecated') warnings.push(`${id} is deprecated`);
-    if (capability.status === 'needs-review') warnings.push(`${id} needs metadata review`);
   }
 
   const installationOrder = topologicalOrder(selected.keys(), edges);
@@ -160,7 +168,7 @@ export function resolveCapabilities(
       version: item.version.version,
       reason: [...item.reasons],
       enabled: !disabled.has(id),
-      configuration: {},
+      configuration: item.configuration,
     } satisfies ResolvedCapability;
   });
 

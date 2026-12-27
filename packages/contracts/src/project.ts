@@ -12,7 +12,7 @@ export const projectProfileSchema = z.object({
     .pick({ add: true, remove: true, disable: true, configuration: true })
     .default({ add: [], remove: [], disable: [], configuration: {} }),
   runtime: z.object({
-    default: identifierSchema.default('claude-code'),
+    default: identifierSchema.default('deepseek-harness'),
     scope: z.literal('project'),
   }),
   versionPolicy: z

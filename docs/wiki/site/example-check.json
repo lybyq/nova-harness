@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-18",
+  "status": "pass",
+  "checks": [
+    "npm 声明契约、适配文件一致性与 bin 对应",
+    "RoleProfile 契约",
+    "Skill、Plugin、Bundle 来源清单契约",
+    "Skill 前言与 Bundle patch/入口引用",
+    "当前桌面动态字段、缺参拒绝和团队成员/DAG 校验"
+  ],
+  "desktopChecks": "pass",
+  "limitations": [
+    "未执行真实 MCP/Plugin/Bundle 安装与激活",
+    "未访问内网",
+    "兼容范围仍需实际运行矩阵验证"
+  ]
+}

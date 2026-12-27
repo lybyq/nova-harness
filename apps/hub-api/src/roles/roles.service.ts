@@ -1,26 +1,42 @@
-import { Injectable } from '@nestjs/common';
-import {
-  capabilitySchema,
-  roleProfileSchema,
-  type Capability,
-  type RoleProfile,
-} from '@nova-cbb/harness-contracts';
+import { Injectable, Inject } from '@nestjs/common';
+import { roleProfileSchema, type RoleProfile } from '@nova-cbb/harness-contracts';
 import { flattenRole, resolveCapabilities } from '@nova-cbb/harness-core';
 import { checksumOf, HarnessError } from '@nova-cbb/harness-shared';
-import type { Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
+import { z } from 'zod';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { governedCatalog } from '../catalog/governed.js';
 
 /** 角色草稿、不可变版本、联合校验与发布服务；历史 RoleVersion 不物理覆盖。 */
 @Injectable()
 /** 角色草稿、版本、联合校验与发布服务；历史 RoleVersion 永不物理覆盖。 */
 export class RolesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
-  list() {
-    return this.prisma.role.findMany({
-      where: { deletedAt: null },
-      include: { versions: { orderBy: { createdAt: 'desc' }, take: 1 } },
+  /** 安装视图只列已发布版本；管理视图仍展示最新草稿，不因草稿遮蔽可用版本。 */
+  async list(publishedOnly = false) {
+    const rows = await this.prisma.role.findMany({
+      where: {
+        deletedAt: null,
+        ...(publishedOnly ? { versions: { some: { published: true } } } : {}),
+      },
+      include: {
+        versions: {
+          ...(publishedOnly ? { where: { published: true } } : {}),
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+        },
+      },
       orderBy: { displayName: 'asc' },
+    });
+    if (!publishedOnly) return rows;
+    return rows.map((row) => {
+      const profile = roleProfileSchema.parse(row.versions[0]?.document);
+      return {
+        ...row,
+        displayName: profile.metadata.displayName,
+        description: profile.metadata.description,
+      };
     });
   }
 
@@ -31,7 +47,7 @@ export class RolesService {
       include: {
         versions: {
           ...(publishedOnly ? { where: { published: true } } : {}),
-          orderBy: [{ published: 'desc' }, { createdAt: 'desc' }],
+          orderBy: { createdAt: 'desc' },
           take: 1,
         },
       },
@@ -46,34 +62,58 @@ export class RolesService {
 
   async save(value: unknown): Promise<RoleProfile> {
     const document = roleProfileSchema.parse(value);
-    await this.prisma.$transaction(async (transaction) => {
-      await transaction.role.upsert({
-        where: { id: document.metadata.id },
-        create: {
-          id: document.metadata.id,
-          displayName: document.metadata.displayName,
-          description: document.metadata.description,
+    const { expectedRowVersion } = z
+      .object({ expectedRowVersion: z.number().int().nonnegative().optional() })
+      .parse(value);
+    try {
+      await this.prisma.$transaction(
+        async (transaction) => {
+          const version = await transaction.roleVersion.findUnique({
+            where: {
+              roleId_version: { roleId: document.metadata.id, version: document.metadata.version },
+            },
+          });
+          if (version?.published && version.checksum !== checksumOf(document))
+            throw new HarnessError({
+              code: 'PLAN_CONFLICT',
+              message: `角色 ${document.metadata.id}@${document.metadata.version} 已发布，修改时必须升级版本号`,
+            });
+          const { id, displayName, description } = document.metadata;
+          const create = { id, displayName, description };
+          const update = {
+            displayName,
+            description,
+            deletedAt: null,
+            rowVersion: { increment: 1 },
+          };
+          if (expectedRowVersion === undefined) {
+            await transaction.role.upsert({ where: { id }, create, update });
+          } else if (expectedRowVersion === 0) {
+            await transaction.role.create({ data: create });
+          } else {
+            await transaction.role.update({
+              where: { id, rowVersion: expectedRowVersion, deletedAt: null },
+              data: update,
+            });
+          }
+          await transaction.roleVersion.upsert({
+            where: {
+              roleId_version: { roleId: document.metadata.id, version: document.metadata.version },
+            },
+            create: {
+              roleId: document.metadata.id,
+              version: document.metadata.version,
+              document: toJson(document),
+              checksum: checksumOf(document),
+            },
+            update: { document: toJson(document), checksum: checksumOf(document) },
+          });
         },
-        update: {
-          displayName: document.metadata.displayName,
-          description: document.metadata.description,
-          deletedAt: null,
-          rowVersion: { increment: 1 },
-        },
-      });
-      await transaction.roleVersion.upsert({
-        where: {
-          roleId_version: { roleId: document.metadata.id, version: document.metadata.version },
-        },
-        create: {
-          roleId: document.metadata.id,
-          version: document.metadata.version,
-          document: toJson(document),
-          checksum: checksumOf(document),
-        },
-        update: { document: toJson(document), checksum: checksumOf(document) },
-      });
-    });
+        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+      );
+    } catch (error) {
+      handleConcurrentEdit(error);
+    }
     return document;
   }
 
@@ -89,23 +129,20 @@ export class RolesService {
     warnings: string[];
   }> {
     const document = roleProfileSchema.parse(value);
-    const [roleRows, capabilityRows] = await Promise.all([
+    const [roleRows, catalog] = await Promise.all([
       this.prisma.role.findMany({
         where: { deletedAt: null },
-        include: { versions: { orderBy: [{ published: 'desc' }, { createdAt: 'desc' }], take: 1 } },
+        include: {
+          versions: { where: { published: true }, orderBy: { createdAt: 'desc' }, take: 1 },
+        },
       }),
-      this.prisma.capability.findMany({ where: { deletedAt: null } }),
+      governedCatalog(this.prisma),
     ]);
     const roles = new Map<string, RoleProfile>([[document.metadata.id, document]]);
     for (const row of roleRows) {
       const parsed = roleProfileSchema.safeParse(row.versions[0]?.document);
       if (parsed.success && !roles.has(parsed.data.metadata.id))
         roles.set(parsed.data.metadata.id, parsed.data);
-    }
-    const catalog = new Map<string, Capability>();
-    for (const row of capabilityRows) {
-      const parsed = capabilitySchema.safeParse(row.effectiveData);
-      if (parsed.success) catalog.set(parsed.data.id, parsed.data);
     }
     const directIds = [
       ...document.capabilities.required,
@@ -136,7 +173,8 @@ export class RolesService {
     }
   }
 
-  async publish(id: string): Promise<RoleProfile> {
+  /** 显式发布不是审批；迁移客户端可锁定版本/校验和，避免发布并发编辑的新草稿。 */
+  async publish(id: string, expected?: unknown): Promise<RoleProfile> {
     const role = await this.prisma.role.findFirst({
       where: { id, deletedAt: null },
       include: { versions: { orderBy: { createdAt: 'desc' }, take: 1 } },
@@ -144,16 +182,55 @@ export class RolesService {
     const latest = role?.versions[0];
     if (!role || !latest)
       throw new HarnessError({ code: 'NOT_FOUND', message: `Role ${id} was not found` });
-    await this.prisma.$transaction([
-      this.prisma.roleVersion.updateMany({ where: { roleId: id }, data: { published: false } }),
-      this.prisma.roleVersion.update({ where: { id: latest.id }, data: { published: true } }),
-      this.prisma.role.update({
-        where: { id },
-        data: { published: true, rowVersion: { increment: 1 } },
-      }),
-    ]);
+    const validation = await this.validate(latest.document);
+    if (!validation.valid)
+      throw new HarnessError({
+        code: 'CONFIG_INVALID',
+        message: `Role ${id} failed validation and cannot be published`,
+        details: { validation },
+      });
+    if (expected !== undefined && expected !== null) {
+      if (typeof expected !== 'object' || Array.isArray(expected))
+        throw new HarnessError({
+          code: 'CONFIG_INVALID',
+          message: 'Invalid role publication expectation',
+        });
+      if (
+        ('expectedVersion' in expected && expected.expectedVersion !== latest.version) ||
+        ('expectedRowVersion' in expected && expected.expectedRowVersion !== role.rowVersion) ||
+        ('expectedChecksum' in expected && expected.expectedChecksum !== latest.checksum)
+      )
+        throw new HarnessError({ code: 'PLAN_STALE', message: 'Role changed after validation' });
+    }
+    try {
+      await this.prisma.$transaction([
+        this.prisma.roleVersion.update({
+          where: { id: latest.id, checksum: latest.checksum },
+          data: { published: true },
+        }),
+        this.prisma.role.update({
+          where: { id, rowVersion: role.rowVersion, deletedAt: null },
+          data: { published: true, rowVersion: { increment: 1 } },
+        }),
+      ]);
+    } catch (error) {
+      handleConcurrentEdit(error);
+    }
     return roleProfileSchema.parse(latest.document);
   }
+}
+
+function handleConcurrentEdit(error: unknown): never {
+  if (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    ['P2002', 'P2025', 'P2034'].includes(error.code)
+  ) {
+    throw new HarnessError({
+      code: 'PLAN_STALE',
+      message: '角色已被其他人修改，请刷新后核对再保存。',
+    });
+  }
+  throw error;
 }
 
 function toJson(value: unknown): Prisma.InputJsonValue {

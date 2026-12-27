@@ -21,6 +21,13 @@ export interface ApplyResult {
   completed: string[];
 }
 
+/** 事务钩子：锁内校验旧状态、提交候选意图以及落盘最终 Lock/Ownership。 */
+export interface ApplyHooks {
+  validate?(): Promise<void>;
+  prepare?(): Promise<void>;
+  commit?(): Promise<void>;
+}
+
 /**
  * 在跨进程锁内执行 Journaled Apply：先建 Revision，成功保存 after，失败逆序回滚。
  * rollback-failed 会升级为独立错误，禁止调用方误认为状态已恢复。
@@ -31,13 +38,16 @@ export class ApplyEngine {
     private readonly executor: OperationExecutor,
   ) {}
 
-  async apply(plan: ExecutionPlan): Promise<ApplyResult> {
+  async apply(plan: ExecutionPlan, hooks: ApplyHooks = {}): Promise<ApplyResult> {
     await this.store.initialize();
     const lock = new ProcessLock(this.store.layout.lock);
     await lock.acquire();
-    const revision = await this.store.createRevision(plan);
+    let revision: { id: string; directory: string } | undefined;
     const completed: Array<{ operation: PlanOperation; receipt: OperationReceipt }> = [];
     try {
+      await hooks.validate?.();
+      revision = await this.store.createRevision(plan);
+      await hooks.prepare?.();
       for (const operation of plan.operations) {
         const receipt = await this.executor.execute(operation);
         completed.push({ operation, receipt });
@@ -46,6 +56,7 @@ export class ApplyEngine {
           completed: completed.map((item) => item.receipt),
         });
       }
+      await hooks.commit?.();
       await this.store.writeRevisionFile(revision.directory, 'rollback.json', {
         operations: [...completed]
           .reverse()
@@ -62,6 +73,8 @@ export class ApplyEngine {
         completed: completed.map((item) => item.operation.id),
       };
     } catch (error) {
+      // 尚未创建快照意味着校验失败，既不改状态也不掩盖 PLAN_STALE 等原始错误。
+      if (!revision) throw error;
       let rollbackFailed = false;
       for (const item of [...completed].reverse()) {
         try {
@@ -69,6 +82,11 @@ export class ApplyEngine {
         } catch {
           rollbackFailed = true;
         }
+      }
+      try {
+        await this.store.restoreRevisionState(revision.id);
+      } catch {
+        rollbackFailed = true;
       }
       await this.store.writeRevisionFile(revision.directory, 'result.json', {
         status: rollbackFailed ? 'rollback-failed' : 'rolled-back',

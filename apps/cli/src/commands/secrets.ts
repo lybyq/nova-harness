@@ -18,7 +18,7 @@ export async function readSecretInput(key: string): Promise<{ value: string; tri
     throw new HarnessError({
       code: 'CONFIG_INVALID',
       message: `非交互模式缺少 Secret：${key}`,
-      hint: `将值通过 stdin 传给 nova secret set ${key}`,
+      hint: `将值通过 stdin 传给 harness secret set ${key}`,
       details: { missing: [key] },
     });
   } else raw = await readStdin();

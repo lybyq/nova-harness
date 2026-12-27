@@ -50,10 +50,8 @@ sources:
       - '@modelcontextprotocol/server-filesystem'
 
 runtime:
-  default: claude-code
+  default: deepseek-harness
   mode: isolated
 
 trust:
-  allowUnreviewed: true
   allowedMaintainerTeams: []
-  requireApprovalAt: high

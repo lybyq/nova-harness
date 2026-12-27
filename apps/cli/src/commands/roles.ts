@@ -46,7 +46,7 @@ export function createRoleDocument(id: string): RoleProfile {
     kind: 'RoleProfile',
     metadata: { id, displayName: id, description: '', version: '0.1.0' },
     extends: [],
-    runtime: { default: 'claude-code' },
+    runtime: { default: 'deepseek-harness' },
     capabilities: {},
     permissions: [],
     defaults: { mappingStatus: 'pending' },

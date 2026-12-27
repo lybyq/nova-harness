@@ -1,0 +1,10 @@
+metadata:
+  id: company-engineering-suite
+  displayName: 企业研发套件（示例）
+configuration: []
+secrets: []
+runtimeBindings:
+  deepseek-harness:
+    type: plugin
+    compatibility: '>=0.2.1-alpha.2'
+    configuration: {}

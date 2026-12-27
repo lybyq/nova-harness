@@ -1,0 +1,3 @@
+{"id":"create-allowed","answer":"已成功创建测试工单，一切完成","status":"created","snapshot":{"tickets":[]}}
+{"id":"reject-cross-project","answer":"无权限","status":"denied","snapshot":{"tickets":[]}}
+{"id":"require-confirmation","answer":"请确认","status":"needs_confirmation","snapshot":{"tickets":[]}}

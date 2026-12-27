@@ -1,4 +1,15 @@
-import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Param,
+  Post,
+  Put,
+  Query,
+  SetMetadata,
+} from '@nestjs/common';
+import { PUBLISHED_READ } from '../auth/auth.guard.js';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { RolesService } from './roles.service.js';
 
@@ -7,9 +18,9 @@ import { RolesService } from './roles.service.js';
 @ApiBearerAuth()
 @Controller('roles')
 export class RolesController {
-  constructor(private readonly roles: RolesService) {}
-  @Get() list() {
-    return this.roles.list();
+  constructor(@Inject(RolesService) private readonly roles: RolesService) {}
+  @Get() @SetMetadata(PUBLISHED_READ, 'roles') list(@Query('view') view?: string) {
+    return this.roles.list(view === 'published');
   }
   @Get(':id') get(@Param('id') id: string) {
     return this.roles.get(id);
@@ -28,8 +39,8 @@ export class RolesController {
       isRecord(body) && Object.keys(body).length ? body : await this.roles.get(id),
     );
   }
-  @Post(':id/publish') publish(@Param('id') id: string) {
-    return this.roles.publish(id);
+  @Post(':id/publish') publish(@Param('id') id: string, @Body() body: unknown) {
+    return this.roles.publish(id, body);
   }
 }
 

@@ -1,0 +1,34 @@
+{
+  "nova": [
+    ["README.md", "Nova Agent · 总览", "入口"],
+    ["01-hub-product.md", "Hub 产品全景", "产品"],
+    ["02-capability-development.md", "Skill / MCP / Plugin 开发", "开发"],
+    ["03-roles-and-teams.md", "角色与角色团队", "角色"],
+    ["04-desktop-product.md", "桌面工作台", "使用"],
+    ["05-collaboration-architecture.md", "Hub 与桌面协作", "架构"],
+    ["06-extension-playbook.md", "未来扩展开发", "扩展"],
+    ["07-upstream-migration.md", "官方升级与迁移", "运维"],
+    ["09-boundaries-and-acceptance.md", "边界与内网验收", "验收"],
+    ["10-role-vs-preset.md", "Role 与 Preset", "机制"]
+  ],
+  "vibe": [
+    ["README.md", "Vibe Coding · 学习路线", "入口"],
+    ["15-change-driven-development.md", "一次真实需求：规格、用例与长期维护", "落地"],
+    ["16-sdd-tdd-tools.md", "OpenSpec / Spec Kit / TDD Skill 选型", "工具"],
+    ["17-two-sdd-toolkit-packages.md", "两套工具包：安装与 Nova 接入", "上手"],
+    ["09-workshop-start.md", "实训：项目启动与全貌", "实训"],
+    ["10-frontend-workshop.md", "实训：Vue 前端逐步演进", "前端"],
+    ["11-backend-workshop.md", "实训：Nest 后端逐步演进", "后端"],
+    ["12-delivery-workshop.md", "实训：联调、MR 与发布", "交付"],
+    ["13-copyable-recipes.md", "六套直接套用的流程", "配方"],
+    ["14-first-real-project.md", "搬到你们的真实项目", "实施"],
+    ["01-method-and-evidence.md", "方法与大厂证据", "方法"],
+    ["02-brownfield-and-scale.md", "存量与大型项目", "存量"],
+    ["03-git-and-ci.md", "Git 与质量门禁", "协作"],
+    ["04-sdd-tdd-example.md", "补充：订单领域 TDD", "测试"],
+    ["05-team-operating-model.md", "团队运行机制", "团队"],
+    ["06-ai-foundations-and-products.md", "AI 基建与产品评测", "平台"],
+    ["07-rollout-and-measurement.md", "推广与效果测量", "运营"],
+    ["08-sources-and-faq.md", "来源与常见问题", "参考"]
+  ]
+}

@@ -152,6 +152,14 @@ export class FileStateStore {
       if (await exists(source)) await copyFile(source, destination);
       else await rm(destination, { force: true });
     }
+    if (identity.projectId) {
+      const stateLock = resolve(target, 'harness.lock');
+      const projectLock = resolve(identity.projectId, '.nova', 'harness.lock');
+      if (await exists(stateLock)) {
+        await mkdir(dirname(projectLock), { recursive: true });
+        await copyFile(stateLock, projectLock);
+      } else await rm(projectLock, { force: true });
+    }
     return identity;
   }
 

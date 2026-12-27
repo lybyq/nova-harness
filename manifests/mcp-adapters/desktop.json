@@ -1,0 +1,197 @@
+{
+  "@nova-cbb/yapi-mcp": {
+    "id": "yapi",
+    "displayName": "YApi",
+    "description": "YApi 项目与接口事实；JSON 配置使用环境变量引用，不能写 Token 明文。",
+    "configuration": [
+      {
+        "key": "REGISTRY_JSON",
+        "required": true,
+        "description": "YApi Registry JSON：包含 baseUrl、auth、projects。auth.tokenEnv 默认 YAPI_MCP_TOKEN；projects 可设置 projectTokenEnv。安全建议 readonly=true、allowApiExecution=false。",
+        "schema": { "type": "string", "minLength": 2 }
+      }
+    ],
+    "secrets": [
+      {
+        "key": "YAPI_MCP_TOKEN",
+        "required": true,
+        "scope": "user",
+        "description": "YApi Cookie Token 或项目 Token；按 Registry 的 auth.mode 使用。"
+      },
+      {
+        "key": "YAPI_MCP_UID",
+        "required": false,
+        "scope": "user",
+        "description": "Cookie 模式需要的用户 UID。"
+      }
+    ],
+    "runtimeBindings": {
+      "deepseek-harness": {
+        "type": "mcp",
+        "compatibility": ">=0.2.1-alpha.2",
+        "configuration": {
+          "bin": "yapi-mcp",
+          "args": ["serve"],
+          "files": [{ "name": "REGISTRY", "field": "REGISTRY_JSON", "format": "json" }],
+          "env": { "YAPI_MCP_REGISTRY_PATH": "${FILE_REGISTRY}" }
+        }
+      }
+    }
+  },
+  "@nova-cbb/memory-mcp": {
+    "id": "memory",
+    "displayName": "项目记忆",
+    "description": "默认 JSONL 项目记忆，数据保存到桌面实例专属目录，无须配置即可启动。",
+    "configuration": [],
+    "secrets": [],
+    "runtimeBindings": {
+      "deepseek-harness": {
+        "type": "mcp",
+        "compatibility": ">=0.2.1-alpha.2",
+        "configuration": {
+          "bin": "memory-mcp",
+          "args": ["serve"],
+          "env": {
+            "NOVA_MEMORY_STORAGE": "jsonl",
+            "NOVA_MEMORY_HOME": "${INSTANCE_HOME}/memory",
+            "NOVA_MEMORY_DEFAULT_SCOPE": "project",
+            "NOVA_MEMORY_REQUIRE_EXPLICIT": "true",
+            "NOVA_MEMORY_FORBID_SECRET": "true"
+          }
+        }
+      }
+    }
+  },
+  "@nova-cbb/nova-ui-plus-mcp": {
+    "id": "nova-ui-plus",
+    "displayName": "Nova UI Plus",
+    "description": "组件事实与源码检索。支持本地组件镜像或内网 GitLab，配置在桌面表单填写。",
+    "configuration": [
+      {
+        "key": "CONFIG_JSON",
+        "required": true,
+        "description": "完整 JSON：nova.sourceMode、localMirrorDir、indexFilePath、cacheDir；GitLab 模式增加 gitlab.baseUrl/projectId/auth.tokenEnv=GITLAB_TOKEN。关闭 autoSyncOnStartup/autoSyncIfStale 可离线加载镜像。cacheDir 请放 E 盘。",
+        "schema": { "type": "string", "minLength": 2 }
+      }
+    ],
+    "secrets": [
+      {
+        "key": "GITLAB_TOKEN",
+        "required": false,
+        "scope": "user",
+        "description": "仅 GitLab 模式填写只读令牌；本地镜像模式不需要。"
+      }
+    ],
+    "runtimeBindings": {
+      "deepseek-harness": {
+        "type": "mcp",
+        "compatibility": ">=0.2.1-alpha.2",
+        "configuration": {
+          "bin": "nova-ui-plus-mcp",
+          "args": ["serve"],
+          "files": [{ "name": "CONFIG", "field": "CONFIG_JSON", "format": "json" }],
+          "env": { "NOVA_MCP_CONFIG": "${FILE_CONFIG}" }
+        }
+      }
+    }
+  },
+  "@nova-cbb/markitdown-mcp": {
+    "id": "markitdown",
+    "displayName": "文档转换",
+    "description": "项目文档转换与 OCR；读取边界、网络白名单和 OCR 资产在配置中控制。",
+    "configuration": [
+      {
+        "key": "CONFIG_JSON",
+        "required": true,
+        "description": "完整或局部 MarkItDown JSON；例如 {\"security\":{\"readonly\":true,\"allowOutsideWorkspace\":false,\"allowHttps\":false},\"ocr\":{\"enabled\":false}}。OCR/音频模型必须使用内网资产，不可默认外网下载。",
+        "schema": { "type": "string", "minLength": 2 }
+      }
+    ],
+    "secrets": [],
+    "runtimeBindings": {
+      "deepseek-harness": {
+        "type": "mcp",
+        "compatibility": ">=0.2.1-alpha.2",
+        "configuration": {
+          "bin": "markitdown",
+          "args": ["serve"],
+          "files": [{ "name": "CONFIG", "field": "CONFIG_JSON", "format": "json" }],
+          "env": {
+            "MARKITDOWN_MCP_CONFIG_PATH": "${FILE_CONFIG}",
+            "MARKITDOWN_MCP_WORKSPACE": "${WORKSPACE_CWD}"
+          }
+        }
+      }
+    }
+  },
+  "@nova-cbb/jira-mcp": {
+    "id": "jira",
+    "displayName": "Jira",
+    "description": "内网 Jira Server / Data Center。必须包含 env-only 配置补丁，避免读取旧 Claude 账号文件。",
+    "configuration": [
+      {
+        "key": "JIRA_BASE_URL",
+        "required": true,
+        "description": "Jira 内网服务根地址，优先 HTTPS；不是看板链接。",
+        "schema": { "type": "string", "format": "uri" }
+      },
+      {
+        "key": "JIRA_USERNAME",
+        "required": true,
+        "description": "当前用户 Jira 账号，不使用管理员共享账号。",
+        "schema": { "type": "string", "minLength": 1 }
+      }
+    ],
+    "secrets": [
+      {
+        "key": "JIRA_API_TOKEN",
+        "required": true,
+        "scope": "user",
+        "description": "当前用户 PAT / API Token。密码认证部署请将此字段改为 JIRA_PASSWORD，不能两套认证混用。"
+      }
+    ],
+    "runtimeBindings": {
+      "deepseek-harness": {
+        "type": "mcp",
+        "compatibility": ">=0.2.1-alpha.2",
+        "configuration": {
+          "bin": "jira",
+          "args": [],
+          "env": { "JIRA_CONFIG_MODE": "env-only", "JIRA_STRICT_SSL": "true" }
+        }
+      }
+    }
+  },
+  "dbhub": {
+    "id": "dbhub",
+    "displayName": "数据库 Hub",
+    "description": "stdio 数据库工具；只读账号和数据库 ACL 是最终权限边界，不能开启无鉴权 HTTP 服务。",
+    "configuration": [
+      {
+        "key": "CONFIG_TOML",
+        "required": true,
+        "description": "DBHub TOML：[[sources]] 配置 id、dsn=\"${DB_DSN}\"；工具声明中配置 readonly=true。不填写密码明文，不使用已废弃的 --readonly 参数。多数据源请添加对应秘密声明。",
+        "schema": { "type": "string", "minLength": 1 }
+      }
+    ],
+    "secrets": [
+      {
+        "key": "DB_DSN",
+        "required": true,
+        "scope": "user",
+        "description": "含账号的数据库 DSN，例如 PostgreSQL 连接串；使用只读账号。"
+      }
+    ],
+    "runtimeBindings": {
+      "deepseek-harness": {
+        "type": "mcp",
+        "compatibility": ">=0.2.1-alpha.2",
+        "configuration": {
+          "bin": "dbhub",
+          "args": ["--transport", "stdio", "--config", "${FILE_CONFIG}"],
+          "files": [{ "name": "CONFIG", "field": "CONFIG_TOML", "format": "text" }]
+        }
+      }
+    }
+  }
+}

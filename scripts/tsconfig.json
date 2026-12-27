@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "types": ["node"] },
+  "include": [
+    "import-desktop-roles.ts",
+    "prepare-mcp-manifest.ts",
+    "registry-materials.ts",
+    "package-role-skills.ts"
+  ]
+}

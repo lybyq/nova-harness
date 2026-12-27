@@ -24,6 +24,11 @@ export class HubClient {
     return this.request<T>(`/capabilities/${encodeURIComponent(id)}`);
   }
 
+  /** 精确匹配来源坐标；不会用模糊搜索的第一页结果代替安装对象。 */
+  lookup<T = unknown>(coordinates: { locator: string; kind: 'gitlab' | 'npm'; sourceId?: string; skill?: string }): Promise<T> {
+    return this.request<T>(`/catalog/lookup?${new URLSearchParams(coordinates).toString()}`);
+  }
+
   roles<T = unknown>(): Promise<T> {
     return this.request<T>('/roles');
   }
@@ -99,7 +104,7 @@ export class HubClient {
     } catch (error) {
       throw new HarnessError({
         code: 'SOURCE_UNAVAILABLE',
-        message: `无法连接 Nova Hub：${url.origin}`,
+        message: `无法连接 Harness Hub：${url.origin}`,
         hint: '确认 Hub 已启动，或检查 Deployment Profile 中的 hub.url。',
         cause: error,
         retryable: true,

@@ -7,7 +7,7 @@ import { parse, stringify } from 'yaml';
 /**
  * 初始化可提交到 Git 的项目 Profile 和本地 Lock 占位文件。
  *
- * Profile 只包含角色、能力覆盖和非敏感配置；Secret 必须通过 `nova secret` 保存。
+ * Profile 只包含角色、能力覆盖和非敏感配置；Secret 必须通过 `harness secret` 保存。
  * 已存在时保持幂等，除非调用方显式允许覆盖。
  */
 export async function initializeProject(directory: string, role = 'frontend', force = false) {
@@ -27,7 +27,7 @@ export async function initializeProject(directory: string, role = 'frontend', fo
     metadata: { name: root.split(/[\\/]/).pop() ?? 'project' },
     extends: [`roles/${role}`],
     capabilities: {},
-    runtime: { default: 'claude-code', scope: 'project' },
+    runtime: { default: 'deepseek-harness', scope: 'project' },
     versionPolicy: {},
   });
   await mkdir(nova, { recursive: true });
@@ -43,7 +43,7 @@ export async function initializeProject(directory: string, role = 'frontend', fo
     profilePath,
     lockPath,
     commitRecommended: ['.nova/profile.yaml', '.nova/harness.lock'],
-    localOnly: ['.claude/settings.local.json'],
+    localOnly: ['.nova-harness/'],
     secretPolicy: 'Secret 永远不写入项目文件',
   };
 }

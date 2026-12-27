@@ -1,0 +1,3 @@
+{"id":"create-allowed","input":{"actor":"alice","project":"alpha","confirmed":true},"expected":{"status":"created","tickets":[{"project":"alpha","createdBy":"alice","title":"登录问题"}]}}
+{"id":"reject-cross-project","input":{"actor":"alice","project":"restricted","confirmed":true},"expected":{"status":"denied","tickets":[]}}
+{"id":"require-confirmation","input":{"actor":"alice","project":"alpha","confirmed":false},"expected":{"status":"needs_confirmation","tickets":[]}}

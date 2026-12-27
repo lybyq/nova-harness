@@ -1,0 +1,468 @@
+{
+  "date": "2026-10-18",
+  "status": "pass",
+  "checks": [
+    "file:// 直接打开，只有一个活动章节",
+    "11 章节 × 5 尺寸导航与无页面横向溢出",
+    "全文搜索、结果导航和无结果提示",
+    "章节目录跳转、明暗主题与开关无障碍状态",
+    "打印样式隐藏导航，保留当前章节",
+    "独立领导版直接打开、排版和双宽度无横向溢出"
+  ],
+  "layouts": [
+    {
+      "page": "start",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "开始阅读"
+    },
+    {
+      "page": "01-hub-product",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "Hub 产品全景"
+    },
+    {
+      "page": "02-capability-development",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "能力开发与发布"
+    },
+    {
+      "page": "03-roles-and-teams",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "角色与团队"
+    },
+    {
+      "page": "04-desktop-product",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "Nova Agent 工作台"
+    },
+    {
+      "page": "05-collaboration-architecture",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "两仓协作架构"
+    },
+    {
+      "page": "06-extension-playbook",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "未来怎样扩展"
+    },
+    {
+      "page": "07-upstream-migration",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "官方升级与迁移"
+    },
+    {
+      "page": "08-leadership-brief",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "领导汇报版"
+    },
+    {
+      "page": "09-boundaries-and-acceptance",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "边界与内网验收"
+    },
+    {
+      "page": "10-role-vs-preset",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "active": 1,
+      "title": "Role 与 Preset"
+    },
+    {
+      "page": "start",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "开始阅读"
+    },
+    {
+      "page": "01-hub-product",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "Hub 产品全景"
+    },
+    {
+      "page": "02-capability-development",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "能力开发与发布"
+    },
+    {
+      "page": "03-roles-and-teams",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "角色与团队"
+    },
+    {
+      "page": "04-desktop-product",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "Nova Agent 工作台"
+    },
+    {
+      "page": "05-collaboration-architecture",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "两仓协作架构"
+    },
+    {
+      "page": "06-extension-playbook",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "未来怎样扩展"
+    },
+    {
+      "page": "07-upstream-migration",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "官方升级与迁移"
+    },
+    {
+      "page": "08-leadership-brief",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "领导汇报版"
+    },
+    {
+      "page": "09-boundaries-and-acceptance",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "边界与内网验收"
+    },
+    {
+      "page": "10-role-vs-preset",
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "active": 1,
+      "title": "Role 与 Preset"
+    },
+    {
+      "page": "start",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "开始阅读"
+    },
+    {
+      "page": "01-hub-product",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "Hub 产品全景"
+    },
+    {
+      "page": "02-capability-development",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "能力开发与发布"
+    },
+    {
+      "page": "03-roles-and-teams",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "角色与团队"
+    },
+    {
+      "page": "04-desktop-product",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "Nova Agent 工作台"
+    },
+    {
+      "page": "05-collaboration-architecture",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "两仓协作架构"
+    },
+    {
+      "page": "06-extension-playbook",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "未来怎样扩展"
+    },
+    {
+      "page": "07-upstream-migration",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "官方升级与迁移"
+    },
+    {
+      "page": "08-leadership-brief",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "领导汇报版"
+    },
+    {
+      "page": "09-boundaries-and-acceptance",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "边界与内网验收"
+    },
+    {
+      "page": "10-role-vs-preset",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "active": 1,
+      "title": "Role 与 Preset"
+    },
+    {
+      "page": "start",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "开始阅读"
+    },
+    {
+      "page": "01-hub-product",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "Hub 产品全景"
+    },
+    {
+      "page": "02-capability-development",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "能力开发与发布"
+    },
+    {
+      "page": "03-roles-and-teams",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "角色与团队"
+    },
+    {
+      "page": "04-desktop-product",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "Nova Agent 工作台"
+    },
+    {
+      "page": "05-collaboration-architecture",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "两仓协作架构"
+    },
+    {
+      "page": "06-extension-playbook",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "未来怎样扩展"
+    },
+    {
+      "page": "07-upstream-migration",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "官方升级与迁移"
+    },
+    {
+      "page": "08-leadership-brief",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "领导汇报版"
+    },
+    {
+      "page": "09-boundaries-and-acceptance",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "边界与内网验收"
+    },
+    {
+      "page": "10-role-vs-preset",
+      "width": 320,
+      "height": 780,
+      "scrollWidth": 320,
+      "active": 1,
+      "title": "Role 与 Preset"
+    },
+    {
+      "page": "start",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "开始阅读"
+    },
+    {
+      "page": "01-hub-product",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "Hub 产品全景"
+    },
+    {
+      "page": "02-capability-development",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "能力开发与发布"
+    },
+    {
+      "page": "03-roles-and-teams",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "角色与团队"
+    },
+    {
+      "page": "04-desktop-product",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "Nova Agent 工作台"
+    },
+    {
+      "page": "05-collaboration-architecture",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "两仓协作架构"
+    },
+    {
+      "page": "06-extension-playbook",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "未来怎样扩展"
+    },
+    {
+      "page": "07-upstream-migration",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "官方升级与迁移"
+    },
+    {
+      "page": "08-leadership-brief",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "领导汇报版"
+    },
+    {
+      "page": "09-boundaries-and-acceptance",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "边界与内网验收"
+    },
+    {
+      "page": "10-role-vs-preset",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "active": 1,
+      "title": "Role 与 Preset"
+    }
+  ],
+  "visualReview": "pending",
+  "screenshots": [
+    "wiki-1440-light.png",
+    "wiki-1440-dark.png",
+    "wiki-390-menu.png",
+    "leadership-1440-light.png",
+    "leadership-1440-dark.png",
+    "standalone-leadership-1440.png"
+  ],
+  "limitations": [
+    "未访问业务接口或内网",
+    "没有执行安装、真实插件和模型任务",
+    "复制功能含浏览器权限相关回退，未自动操作系统剪贴板"
+  ]
+}

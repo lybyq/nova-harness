@@ -26,7 +26,7 @@ describe('deploymentProfileSchema', () => {
     const parsed = deploymentProfileSchema.parse(validProfile);
     expect(parsed.network.rejectUnauthorized).toBe(true);
     expect(parsed.sources[0]?.http.retries).toBe(2);
-    expect(parsed.trust.allowUnreviewed).toBe(false);
+    expect(parsed.trust).toEqual({ allowedMaintainerTeams: [] });
   });
 
   it('rejects duplicate source ids', () => {

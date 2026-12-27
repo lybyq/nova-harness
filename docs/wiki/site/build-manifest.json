@@ -1,0 +1,183 @@
+{
+  "chapters": [
+    {
+      "id": "start",
+      "title": "统一学习入口",
+      "group": "intro",
+      "file": "learning-center/README.md"
+    },
+    {
+      "id": "nova-start",
+      "title": "Nova Agent · 总览",
+      "group": "nova",
+      "file": "wiki/README.md"
+    },
+    {
+      "id": "nova-01-hub-product",
+      "title": "Hub 产品全景",
+      "group": "nova",
+      "file": "wiki/01-hub-product.md"
+    },
+    {
+      "id": "nova-02-capability-development",
+      "title": "Skill / MCP / Plugin 开发",
+      "group": "nova",
+      "file": "wiki/02-capability-development.md"
+    },
+    {
+      "id": "nova-03-roles-and-teams",
+      "title": "角色与角色团队",
+      "group": "nova",
+      "file": "wiki/03-roles-and-teams.md"
+    },
+    {
+      "id": "nova-04-desktop-product",
+      "title": "桌面工作台",
+      "group": "nova",
+      "file": "wiki/04-desktop-product.md"
+    },
+    {
+      "id": "nova-05-collaboration-architecture",
+      "title": "Hub 与桌面协作",
+      "group": "nova",
+      "file": "wiki/05-collaboration-architecture.md"
+    },
+    {
+      "id": "nova-06-extension-playbook",
+      "title": "未来扩展开发",
+      "group": "nova",
+      "file": "wiki/06-extension-playbook.md"
+    },
+    {
+      "id": "nova-07-upstream-migration",
+      "title": "官方升级与迁移",
+      "group": "nova",
+      "file": "wiki/07-upstream-migration.md"
+    },
+    {
+      "id": "nova-09-boundaries-and-acceptance",
+      "title": "边界与内网验收",
+      "group": "nova",
+      "file": "wiki/09-boundaries-and-acceptance.md"
+    },
+    {
+      "id": "nova-10-role-vs-preset",
+      "title": "Role 与 Preset",
+      "group": "nova",
+      "file": "wiki/10-role-vs-preset.md"
+    },
+    {
+      "id": "vibe-start",
+      "title": "Vibe Coding · 学习路线",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/README.md"
+    },
+    {
+      "id": "vibe-15-change-driven-development",
+      "title": "一次真实需求：规格、用例与长期维护",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/15-change-driven-development.md"
+    },
+    {
+      "id": "vibe-16-sdd-tdd-tools",
+      "title": "OpenSpec / Spec Kit / TDD Skill 选型",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/16-sdd-tdd-tools.md"
+    },
+    {
+      "id": "vibe-17-two-sdd-toolkit-packages",
+      "title": "两套工具包：安装与 Nova 接入",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/17-two-sdd-toolkit-packages.md"
+    },
+    {
+      "id": "vibe-09-workshop-start",
+      "title": "实训：项目启动与全貌",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/09-workshop-start.md"
+    },
+    {
+      "id": "vibe-10-frontend-workshop",
+      "title": "实训：Vue 前端逐步演进",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/10-frontend-workshop.md"
+    },
+    {
+      "id": "vibe-11-backend-workshop",
+      "title": "实训：Nest 后端逐步演进",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/11-backend-workshop.md"
+    },
+    {
+      "id": "vibe-12-delivery-workshop",
+      "title": "实训：联调、MR 与发布",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/12-delivery-workshop.md"
+    },
+    {
+      "id": "vibe-13-copyable-recipes",
+      "title": "六套直接套用的流程",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/13-copyable-recipes.md"
+    },
+    {
+      "id": "vibe-14-first-real-project",
+      "title": "搬到你们的真实项目",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/14-first-real-project.md"
+    },
+    {
+      "id": "vibe-01-method-and-evidence",
+      "title": "方法与大厂证据",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/01-method-and-evidence.md"
+    },
+    {
+      "id": "vibe-02-brownfield-and-scale",
+      "title": "存量与大型项目",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/02-brownfield-and-scale.md"
+    },
+    {
+      "id": "vibe-03-git-and-ci",
+      "title": "Git 与质量门禁",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/03-git-and-ci.md"
+    },
+    {
+      "id": "vibe-04-sdd-tdd-example",
+      "title": "补充：订单领域 TDD",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/04-sdd-tdd-example.md"
+    },
+    {
+      "id": "vibe-05-team-operating-model",
+      "title": "团队运行机制",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/05-team-operating-model.md"
+    },
+    {
+      "id": "vibe-06-ai-foundations-and-products",
+      "title": "AI 基建与产品评测",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/06-ai-foundations-and-products.md"
+    },
+    {
+      "id": "vibe-07-rollout-and-measurement",
+      "title": "推广与效果测量",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/07-rollout-and-measurement.md"
+    },
+    {
+      "id": "vibe-08-sources-and-faq",
+      "title": "来源与常见问题",
+      "group": "vibe",
+      "file": "ai-engineering-playbook/08-sources-and-faq.md"
+    }
+  ],
+  "excludedFromMain": [
+    "Nova 管理汇报"
+  ],
+  "project": "ai-engineering-playbook/workshop/service-desk",
+  "offlineRuntime": true
+}

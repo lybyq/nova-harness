@@ -1,0 +1,36 @@
+{
+  "name": "enterprise-ticket-workshop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.34.6",
+  "engines": { "node": ">=22.20.0" },
+  "scripts": {
+    "dev:api": "node node_modules/tsx/dist/cli.mjs --tsconfig tsconfig.api.json api/main.ts",
+    "dev:web": "node node_modules/vite/bin/vite.js --config vite.config.ts",
+    "test": "node node_modules/vitest/vitest.mjs run --config vitest.config.ts",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.api.json && node node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p tsconfig.web.json",
+    "build": "node node_modules/typescript/bin/tsc -p tsconfig.api.json && node node_modules/vite/bin/vite.js build --config vite.config.ts",
+    "start": "node dist/api/main.js",
+    "verify:evolution": "node node_modules/tsx/dist/cli.mjs tools/verify-evolution.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.1.28",
+    "@nestjs/core": "11.1.28",
+    "@nestjs/platform-express": "11.1.28",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "vue": "3.5.41",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "@vitejs/plugin-vue": "6.0.8",
+    "happy-dom": "20.11.6",
+    "tsx": "4.23.9",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "vitest": "3.2.7",
+    "vue-tsc": "3.3.9"
+  }
+}

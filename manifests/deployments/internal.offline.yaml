@@ -64,11 +64,9 @@ sync:
   concurrency: 4
 
 runtime:
-  default: claude-code
+  default: deepseek-harness
   mode: integrated
 
 trust:
-  allowUnreviewed: false
   allowedMaintainerTeams:
     - agent-platform
-  requireApprovalAt: high
